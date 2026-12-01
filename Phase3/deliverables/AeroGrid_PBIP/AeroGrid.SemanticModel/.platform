@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "AeroGrid"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "870f27cf-c67d-56db-8a81-5c493c232d8e"
+  }
+}

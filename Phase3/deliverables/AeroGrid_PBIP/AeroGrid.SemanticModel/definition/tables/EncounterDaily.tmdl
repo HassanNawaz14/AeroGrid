@@ -1,0 +1,79 @@
+table EncounterDaily
+	lineageTag: 2f62c452-4573-517a-a1a1-3c70200099e8
+
+	column encounter_day_utc
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c18bfacb-cf99-5920-bf7d-061452980482
+		summarizeBy: none
+		sourceColumn: encounter_day_utc
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column site_key
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 5e0aa1eb-d0d8-5ec5-9773-419a93a9abc0
+		summarizeBy: none
+		sourceColumn: site_key
+
+	column site_code
+		dataType: string
+		lineageTag: 92cca2ee-7625-5daa-91c8-cd2bb309a1fb
+		summarizeBy: none
+		sourceColumn: site_code
+
+	column grid_key
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 7a68d260-d895-560d-90f2-2beb75de6fae
+		summarizeBy: none
+		sourceColumn: grid_key
+
+	column grid_cell_id
+		dataType: string
+		lineageTag: 8b0dc47f-91f1-5ae3-8d98-d263bc1b2045
+		summarizeBy: none
+		sourceColumn: grid_cell_id
+
+	column algorithm_version
+		dataType: string
+		lineageTag: 5564493e-5411-5cba-a227-ebaa5bfe535d
+		summarizeBy: none
+		sourceColumn: algorithm_version
+
+	column detected_encounters
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f365437f-ef80-577b-b62f-0b09c3b47b11
+		summarizeBy: none
+		sourceColumn: detected_encounters
+
+	column severe_encounters
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 7defa2f0-fc76-5a86-ad98-a2c94a35eddd
+		summarizeBy: none
+		sourceColumn: severe_encounters
+
+	column proximity_encounters
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f890cd63-dc78-5863-8dc8-30ea8a65f084
+		summarizeBy: none
+		sourceColumn: proximity_encounters
+
+	partition EncounterDaily = m
+		mode: import
+		source =
+				let
+				    Source = PgDb,
+				    Nav = Source{[Schema="project_reporting",Item="vw_daily_encounter_hotspots"]}[Data],
+				    Typed = Table.TransformColumnTypes(Nav, {{"encounter_day_utc", type date}, {"site_key", Int64.Type}, {"site_code", type text}, {"grid_key", Int64.Type}, {"grid_cell_id", type text}, {"algorithm_version", type text}, {"detected_encounters", Int64.Type}, {"severe_encounters", Int64.Type}, {"proximity_encounters", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

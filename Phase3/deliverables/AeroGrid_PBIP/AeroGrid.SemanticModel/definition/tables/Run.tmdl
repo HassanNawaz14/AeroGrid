@@ -1,0 +1,96 @@
+table Run
+	lineageTag: a3dc09f6-1d30-5c8a-bf74-e17165c1f357
+
+	column etl_run_id
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 5714fd75-aa7f-597e-a9b4-360c536c40eb
+		summarizeBy: none
+		sourceColumn: etl_run_id
+
+	column run_mode
+		dataType: string
+		lineageTag: 2bdc5d0f-08b7-5855-87e8-d74a8e8a01da
+		summarizeBy: none
+		sourceColumn: run_mode
+
+	column started_at
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:mm:ss
+		lineageTag: e9b0d840-cb49-5269-b343-b24a8d7b40c0
+		summarizeBy: none
+		sourceColumn: started_at
+
+	column finished_at
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:mm:ss
+		lineageTag: 9d6e2868-7126-5e5e-915c-d1307a12b264
+		summarizeBy: none
+		sourceColumn: finished_at
+
+	column status
+		dataType: string
+		lineageTag: c7625b9b-6d66-5798-b802-0eba413c6179
+		summarizeBy: none
+		sourceColumn: status
+
+	column code_version
+		dataType: string
+		lineageTag: 2afa7913-51c3-5876-8874-614bd15ea8d3
+		summarizeBy: none
+		sourceColumn: code_version
+
+	column rows_read
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 26d2ea65-0167-5c09-bf36-9b10986b24f5
+		summarizeBy: none
+		sourceColumn: rows_read
+
+	column rows_accepted
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f45ed63b-44a3-5fce-8483-c3e346c13904
+		summarizeBy: none
+		sourceColumn: rows_accepted
+
+	column rows_rejected
+		dataType: int64
+		formatString: #,##0
+		lineageTag: d7e9b4bf-54e6-591e-9023-c1cef822c5ad
+		summarizeBy: none
+		sourceColumn: rows_rejected
+
+	column rows_duplicate
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4b7d4c48-779f-51d3-a02e-0169ddddfbd1
+		summarizeBy: none
+		sourceColumn: rows_duplicate
+
+	column facts_inserted
+		dataType: int64
+		formatString: #,##0
+		lineageTag: b4f7085f-9df3-5b7e-9105-986fe599ed56
+		summarizeBy: none
+		sourceColumn: facts_inserted
+
+	column critical_dq_failures
+		dataType: int64
+		formatString: #,##0
+		lineageTag: c9e2ea68-0f94-5730-8fc4-d3ebbabde6b8
+		summarizeBy: none
+		sourceColumn: critical_dq_failures
+
+	partition Run = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase, [Query="SELECT r.etl_run_id, r.run_mode, r.started_at, r.finished_at, r.status, r.code_version, r.rows_read, r.rows_accepted, r.rows_rejected, r.rows_duplicate, r.facts_inserted, r.critical_dq_failures FROM project_staging.etl_run_log r WHERE r.etl_run_id = (SELECT r.etl_run_id FROM project_staging.etl_run_log r WHERE r.status = 'SUCCESS' AND EXISTS (SELECT 1 FROM project_staging.dq_result d WHERE d.etl_run_id = r.etl_run_id) ORDER BY r.etl_run_id DESC LIMIT 1)"]),
+				    Utc = Table.TransformColumns(Source, {{"started_at", fnToUtc, type datetime}, {"finished_at", fnToUtc, type datetime}}),
+				    Typed = Table.TransformColumnTypes(Utc, {{"etl_run_id", Int64.Type}, {"run_mode", type text}, {"status", type text}, {"code_version", type text}, {"rows_read", Int64.Type}, {"rows_accepted", Int64.Type}, {"rows_rejected", Int64.Type}, {"rows_duplicate", Int64.Type}, {"facts_inserted", Int64.Type}, {"critical_dq_failures", Int64.Type}, {"started_at", type datetime}, {"finished_at", type datetime}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

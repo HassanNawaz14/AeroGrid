@@ -2,7 +2,7 @@
 
 Course deliverables (from `Phase3/DWBI Lab Phase 3.pdf`) mapped to WPs, owners, and
 evidence. Statuses: `PLANNED` / `IN_PROGRESS` / `READY_FOR_REVIEW` / `DONE` /
-`BLOCKED`.
+`BLOCKED` / `SKIPPED`.
 
 | # | Course deliverable | Marks | Phase 3 artifact | WP | Owner | Evidence | Status |
 |---|---|---|---|---|---|---|---|
@@ -12,8 +12,8 @@ evidence. Statuses: `PLANNED` / `IN_PROGRESS` / `READY_FOR_REVIEW` / `DONE` /
 | 4 | Indexing report (PDF) | — | `Phase3/reports/Indexing_Report.pdf` | WP-P3-05 | D | before/after EXPLAIN ANALYZE pairs | DONE (Reviewed; run 44397831286; all pairs NEUTRAL; no apply per `D3-011`) |
 | 5 | Power BI dashboard (PBIX) | 10 | `Phase3/deliverables/AeroGrid_Dashboard.pbix` (or artifact if ≥ 10 MB) | WP-P3-06 | E | KPI traceability table (DQ3-A-002) | IN_PROGRESS (spec approved 2026-11-20; PBIX build starting) |
 | 6 | Dashboard screenshots (PDF) | — | `Phase3/reports/Dashboard_Screenshots.pdf` | WP-P3-06 | E | per-page captures with data-as-of | IN_PROGRESS (spec approved 2026-11-20) |
-| 7 | Business insights report (PDF) | 5 | `Phase3/reports/Business_Insights_Report.pdf` | WP-P3-07 | E | claim → query → check citation map | PLANNED |
-| 8 | Final presentation (PPT) | — | `Phase3/deliverables/Final_Presentation.pptx` | WP-P3-08 | E | reviewer approvals; citation check | PLANNED |
+| 7 | Business insights report (PDF) | 5 | `Phase3/reports/Business_Insights_Report.pdf` | WP-P3-07 | E | claim → query → check citation map | READY_FOR_REVIEW (13-page PDF generated 2026-12-01; evidence `Phase3/evidence/business_insights_report_20261201T194409Z.md`; reviewers B/A pending) |
+| 8 | Final presentation (PPT) | — | — | WP-P3-08 | E | — | SKIPPED (no course marks; final report is the evaluation document per `D3-020`) |
 | 9 | Repository link | — | repo URL at release tag/branch | WP-P3-09/10 | A | release notes | IN_PROGRESS (template, packaging workflow and dry-run done 2026-11-21, run 44871649279 green on `main`; final `Phase3/RELEASE_NOTES.md` is written at release, `H3-009`) |
 
 ## Marks guardrail
@@ -34,7 +34,7 @@ evidence. Statuses: `PLANNED` / `IN_PROGRESS` / `READY_FOR_REVIEW` / `DONE` /
 
 ## Final submission checklist
 
-- [ ] All rows above `DONE` with evidence links
+- [ ] All rows above `DONE` or explicitly `SKIPPED` with evidence links
 - [ ] Zero-valued KPIs labeled (DQ3-A-003 pass)
 - [ ] No secrets, raw data, or oversized binaries committed
 - [ ] Reader role can still read everything new

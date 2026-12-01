@@ -18,9 +18,10 @@ access model is unchanged and remains authoritative for the warehouse.
 1. **BI connections use the reader role only.** No writer credentials in Power BI,
    no shared dataset with embed keys. The `.pbix` file itself may cache data; treat
    it like a derived artifact and keep it under the size guard (`D3-008`).
-2. **Artifact handling.** `.sql` files live in Git. `.pdf`/`.pptx`/`.pbix`
-   deliverables are committed if < 10 MB each; larger files are published as
-   GitHub Actions artifacts instead of being committed.
+2. **Artifact handling.** `.sql` files live in Git. `.pdf`/`.pbix` deliverables are
+   committed if < 10 MB each; larger files are published as GitHub Actions
+   artifacts instead of being committed. The skipped final presentation (`D3-020`)
+   has no artifact and is not treated as missing.
 3. **Packaging.** `Phase3/scripts/package_artifacts.py` enforces `D3-008` for the
    release (`D3-015`). Files under 10 MiB go to the `bundle` artifact; files of 10 MiB
    or more go to a separate `oversize` Actions artifact and must not be committed.
@@ -48,6 +49,5 @@ work package before apply.
 ## Human-only actions
 
 Creating accounts (including any Power BI Service workspace), accepting terms,
-managing Neon/GitHub secrets, changing roles or visibility, submitting course
-deliverables, and presenting the final deck. Agents stop and queue these in
-[../PROGRESS.md](../PROGRESS.md).
+managing Neon/GitHub secrets, changing roles or visibility, and submitting course
+deliverables. Agents stop and queue these in [../PROGRESS.md](../PROGRESS.md).

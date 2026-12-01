@@ -65,11 +65,12 @@ The first response after receiving a Phase 3 task must state:
 
 ## BI ownership rule
 
-All BI deliverables — the Power BI dashboard (`.pbix`), dashboard screenshots,
-business insights report, and final presentation — belong to **one owner**
-(Member E; see [docs/08_team_work_division.md](docs/08_team_work_division.md)).
-Other members review; only Member E authors BI artifacts. Member A owns CI plumbing
-(workflows, artifact packaging), not BI content.
+All graded BI deliverables — the Power BI dashboard (`.pbix`), dashboard
+screenshots, and business insights report — belong to **one owner** (Member E; see
+[docs/08_team_work_division.md](docs/08_team_work_division.md)). The final
+presentation is skipped per `D3-020`; the business insights report is the final
+evaluation document. Other members review; only Member E authors BI artifacts.
+Member A owns CI plumbing (workflows, artifact packaging), not BI content.
 
 ## Work discipline
 
@@ -107,7 +108,7 @@ Stop and request through the human action queue in [PROGRESS.md](PROGRESS.md):
 - Inviting members, changing repository visibility, or changing branch protection.
 - Running destructive SQL, dropping objects, or any production write outside CI.
 - Approving scope, source, model, cadence, or threshold changes.
-- Presenting the final deck or submitting the course deliverables.
+- Submitting the course deliverables.
 
 ## Stop-and-ask triggers
 

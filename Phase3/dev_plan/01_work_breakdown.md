@@ -67,14 +67,16 @@ owner, reviewers, prerequisites, gate, scope, deliverables, and acceptance.
 - **Scope:** decision narrative answering "based on the dashboard, what should
   management do?"; every claim cites its query and check ID.
 - **Acceptance:** DQ3-A-005 passes (dashboard numbers match cited queries at capture
-  time); coverage labels present; PDF delivered.
+  time); coverage labels present; PDF delivered at
+  `Phase3/reports/Business_Insights_Report.pdf`.
+- **Status:** `READY_FOR_REVIEW` (2026-12-01): PDF and evidence record generated;
+  reviewers B and A pending.
 
-## WP-P3-08 — Final presentation
+## WP-P3-08 — Final presentation (skipped)
 
-- **Owner:** E (authors); presenter chosen by human (H3-003). **Reviewers:** all. **Prerequisites:** P3-G4. **Gate:** P3-G4.
-- **Scope:** PPTX covering architecture, pipeline strength, analytics, dashboard,
-  decision; consistent with all evidence documents.
-- **Acceptance:** no number in the deck lacks a citation; reviewers approve.
+- **Status:** `CANCELLED` per `D3-020` (2026-12-01); no marks are attached to this
+  deliverable and the business insights report is the final evaluation document.
+- **Scope:** none. No PPTX is required, authored, reviewed, or packaged.
 
 ## WP-P3-09 — CI packaging + artifacts
 

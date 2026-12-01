@@ -1,0 +1,30 @@
+table DqNotes
+	lineageTag: dcd3922b-24a5-5d8d-bcf2-7d97fa1fe765
+
+	column check_id
+		dataType: string
+		lineageTag: 8251ebce-fb98-5a7f-bd20-7a9eb0db10c5
+		summarizeBy: none
+		sourceColumn: check_id
+
+	column meaning
+		dataType: string
+		lineageTag: 34bdeaf8-51d0-58a5-b4d7-ead54de83b38
+		summarizeBy: none
+		sourceColumn: meaning
+
+	partition DqNotes = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [check_id = text, meaning = text], {
+				        {"DQ-C-003", "Tracking weather keys unknown; dim_weather[-1] is not an observation"},
+				        {"DQ-C-008", "Ground state unknown; WP07-AIR-01 is inferred"},
+				        {"DQ-A-008", "Wind-direction warning; do not invent an observed count; show WARN and cite the run"},
+				        {"DQ-T-003", "No accepted restriction snapshot; not one missing flight"}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

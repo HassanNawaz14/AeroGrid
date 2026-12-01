@@ -9,7 +9,7 @@ authoritative manual remains `Phase2/docs/10_human_operating_manual.md`.
 |---|---|---|
 | Authorize Phase 3 start | Before any WP beyond P3-G0 | Reply in chat; record approval (H3-001) |
 | Confirm Power BI Desktop availability | Before WP-P3-06 | Free Desktop install; report back (H3-002) |
-| Decide the presenter | Before WP-P3-08 | Team decision; record in DECISIONS.md (H3-003) |
+| Presenter decision | Not required | Final presentation skipped per `D3-020`; no presenter or deck needed |
 | Optional: create a Power BI Service account/workspace | Only if cloud publishing is wanted | Human-owned account; then record a decision (`D3-005`) |
 | Submit course deliverables | At P3-G5 | Human submits; agents prepare the package |
 

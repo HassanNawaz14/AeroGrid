@@ -17,7 +17,7 @@ changes or must respect.
 
 ## Phase 3-specific rules
 
-1. **Attribution travels with artifacts.** Every PDF/PPTX dashboard artifact that
+1. **Attribution travels with artifacts.** Every PDF dashboard artifact that
    shows source-derived numbers carries the attribution lines from
    `Phase2/docs/03_data_sources_and_licensing.md`.
 2. **Screenshots are evidence, not data.** Dashboard screenshots are derivative

@@ -1,0 +1,42 @@
+table Robustness
+	lineageTag: e9d89577-35b0-5bb8-9783-82301ec8406e
+
+	column control
+		dataType: string
+		lineageTag: 6eaec885-8e15-5072-8fbb-93b5b9b98e48
+		summarizeBy: none
+		sourceColumn: control
+
+	column status
+		dataType: string
+		lineageTag: c1aaa855-23b0-5ebc-be4d-292d30c22447
+		summarizeBy: none
+		sourceColumn: status
+
+	column evidence
+		dataType: string
+		lineageTag: 210ec5b0-e409-57ca-b220-d916e21a7ee2
+		summarizeBy: none
+		sourceColumn: evidence
+
+	partition Robustness = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [control = text, status = text, evidence = text], {
+				        {"Single transaction for apply", "PASS", "etl/run.py; rollback on critical DQ"},
+				        {"Reconciliation read = accepted + rejected + duplicate", "PASS", "etl_run_log"},
+				        {"Fail closed on critical DQ", "PASS", "0 FAIL; failure-path tests"},
+				        {"Idempotent reruns", "PASS (design/tests)", "ON CONFLICT; second apply proof H-018 remains open"},
+				        {"Retry/backoff for transient fetch", "PASS", "PR #27; run 43502710978"},
+				        {"Reader-only access", "PASS (recorded)", "WP-11 reader proof; per-member H-017 open"},
+				        {"Capacity guard", "PASS", "71.78 MiB vs 700 MB"},
+				        {"No secrets in artifacts", "REQUIRED", "Screenshot review; no connection strings"},
+				        {"Weekly/manual cadence", "PASS", "Schedule gated; no polling"},
+				        {"Raw archive", "OPEN", "L-010; manifest only"}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

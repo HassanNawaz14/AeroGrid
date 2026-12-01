@@ -1,0 +1,40 @@
+table HourBand
+	lineageTag: 05a51002-93cc-5340-8c18-bdb1cf9bd4ee
+
+	column Band
+		dataType: string
+		lineageTag: d557e353-494a-5ec2-9097-6f83fc59167b
+		summarizeBy: none
+		sourceColumn: Band
+		sortByColumn: BandOrder
+
+	column BandOrder
+		dataType: int64
+		formatString: #,##0
+		lineageTag: eefe9b20-c21a-5d59-85f4-5ef5f470bd2a
+		summarizeBy: none
+		sourceColumn: BandOrder
+
+	column HourRange
+		dataType: string
+		lineageTag: e4149723-3dfd-5890-9580-3a7f9b35d860
+		summarizeBy: none
+		sourceColumn: HourRange
+
+	partition HourBand = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Band = text, BandOrder = Int64.Type, HourRange = text], {
+				        {"00–03", 1, "00:00–03:59"},
+				        {"04–07", 2, "04:00–07:59"},
+				        {"08–11", 3, "08:00–11:59"},
+				        {"12–15", 4, "12:00–15:59"},
+				        {"16–19", 5, "16:00–19:59"},
+				        {"20–23", 6, "20:00–23:59"}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
