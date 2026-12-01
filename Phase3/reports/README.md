@@ -8,7 +8,7 @@ publish it as a GitHub Actions artifact (see [`../deliverables/README.md`](../de
 |---|---|---|
 | `Indexing_Report.pdf` | Query optimization and indexing report, built from recorded `EXPLAIN` evidence | D (`WP-P3-05`) |
 | `Dashboard_Screenshots.pdf` | Per-page dashboard captures with data-as-of date | E (`WP-P3-06`) |
-| `Business_Insights_Report.pdf` | Business insights report and decision narrative | E (`WP-P3-07`) |
+| `Business_Insights_Report.pdf` | Final business insights report and decision narrative (13 pages; evidence-recorded) | E (`WP-P3-07`) |
 
 `Dashboard_Screenshots.pdf` may instead live next to the dashboard as
 `../deliverables/AeroGrid_Report/screenshots.pdf`; the packaging script accepts both.

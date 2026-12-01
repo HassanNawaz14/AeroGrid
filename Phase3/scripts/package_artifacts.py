@@ -10,9 +10,11 @@ path, size, SHA-256 and routing:
   Actions artifact instead (D3-008).
 
 Missing deliverables are reported as ``MISSING``. They only fail the run with
-``--strict`` (the final release run). A secret-pattern hit or an oversized file that
-is tracked by Git always fails the run. Nothing here creates, edits or fabricates a
-deliverable: files are only read and, outside ``--dry-run``, copied into ``dist/``.
+``--strict`` (the final release run). A deliverable explicitly waived by a decision
+is reported as ``SKIPPED`` and is never treated as missing. A secret-pattern hit or
+an oversized file that is tracked by Git always fails the run. Nothing here creates,
+edits or fabricates a deliverable: files are only read and, outside ``--dry-run``,
+copied into ``dist/``.
 """
 from __future__ import annotations
 
@@ -53,6 +55,8 @@ class Deliverable:
     patterns: tuple[str, ...]
     required: bool = True
     kind: str = "deliverable"
+    skipped: bool = False
+    skip_reason: str = ""
 
 
 DELIVERABLES: tuple[Deliverable, ...] = (
@@ -75,6 +79,8 @@ DELIVERABLES: tuple[Deliverable, ...] = (
     Deliverable(
         "final_presentation", "Final presentation (PPTX)", "WP-P3-08", "E",
         ("Phase3/deliverables/Final_Presentation.pptx",),
+        required=False, skipped=True,
+        skip_reason="D3-017: final presentation skipped; the business insights report is the final evaluation document",
     ),
     Deliverable(
         "release_notes", "Release notes", "WP-P3-09", "A",
@@ -177,12 +183,13 @@ def build_manifest(
     violations: list[str] = []
 
     for spec in DELIVERABLES:
-        files = resolve_files(repo_root, spec)
+        files = [] if spec.skipped else resolve_files(repo_root, spec)
         summary.append(
             {
                 "key": spec.key, "title": spec.title, "wp": spec.wp, "owner": spec.owner,
-                "kind": spec.kind, "required": spec.required,
-                "status": "PRESENT" if files else "MISSING",
+                "kind": spec.kind, "required": spec.required, "skipped": spec.skipped,
+                "skip_reason": spec.skip_reason,
+                "status": "SKIPPED" if spec.skipped else ("PRESENT" if files else "MISSING"),
                 "file_count": len(files),
             }
         )
@@ -285,6 +292,15 @@ def render_markdown(manifest: dict) -> str:
         lines += [f"- VIOLATION: {item}" for item in manifest["violations"]]
     else:
         lines.append("- No secret-pattern hits and no oversized tracked files.")
+    skipped = [item for item in manifest["deliverables"] if item["skipped"]]
+    if skipped:
+        lines.append(
+            "- Skipped by decision: "
+            + "; ".join(
+                f"`{item['key']}` ({item['skip_reason']})" for item in skipped
+            )
+            + "."
+        )
     if manifest["missing_required"]:
         lines.append(
             "- Required deliverables not yet present: "

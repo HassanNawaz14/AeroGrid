@@ -6,7 +6,7 @@
 **Owner:** Member E (`HassanNawaz14`)  
 **Reviewers:** Member A, Member D  
 **Gate:** P3-G4  
-**Companion artifacts:** `.pbix`, dashboard screenshots PDF, business insights report (WP-P3-07), final presentation (WP-P3-08)  
+**Companion artifacts:** `.pbix`, dashboard screenshots PDF, business insights report (WP-P3-07). The final presentation (WP-P3-08) is skipped per `D3-017`.
 **Canonical contracts:** [`AGENTS.md`](../../AGENTS.md), [`Phase3/AGENTS.md`](../AGENTS.md), [`Phase3/PROGRESS.md`](../PROGRESS.md), [`Phase3/DECISIONS.md`](../DECISIONS.md), [`Phase3/docs/04_data_model.md`](04_data_model.md), [`Phase3/docs/06_data_quality_and_reports.md`](06_data_quality_and_reports.md), [`Phase3/docs/13_accepted_data_limitations.md`](13_accepted_data_limitations.md)
 
 > **Read this first.** AeroGrid has a small, real, single-site, single-source, single-month sample. The dashboard must make the pipeline and its coverage limits visible. It must never turn missing coverage into a zero-activity claim, a safety claim, a capacity claim, or a forecast.

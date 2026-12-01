@@ -29,7 +29,7 @@ One row per course deliverable (see `Phase3/dev_plan/03_deliverables_matrix.md`)
 | 5 | Power BI dashboard (PBIX) | WP-P3-06 | E | `<path>` | `<>` | `<committed / Actions artifact>` | `<>` |
 | 6 | Dashboard screenshots (PDF) | WP-P3-06 | E | `<path>` | `<>` | `<committed / Actions artifact>` | `<>` |
 | 7 | Business insights report (PDF) | WP-P3-07 | E | `Phase3/reports/Business_Insights_Report.pdf` | `<>` | `<committed / Actions artifact>` | `<>` |
-| 8 | Final presentation (PPTX) | WP-P3-08 | E | `Phase3/deliverables/Final_Presentation.pptx` | `<>` | `<committed / Actions artifact>` | `<>` |
+| 8 | Final presentation (PPTX) | WP-P3-08 | — | `SKIPPED` per `D3-017` | n/a | not applicable | n/a |
 | 9 | Repository link | WP-P3-09/10 | A | this file | n/a | committed | n/a |
 
 Copy the size, route and SHA-256 values from the packaging manifest
@@ -37,8 +37,9 @@ Copy the size, route and SHA-256 values from the packaging manifest
 
 ## Size guard (D3-008)
 
-- Rule: `.pbix`, PDF and PPTX files are committed only when each is under 10 MiB;
-  larger files are published as GitHub Actions artifacts instead.
+- Rule: `.pbix` and PDF files are committed only when each is under 10 MiB; larger
+  files are published as GitHub Actions artifacts instead. The skipped final
+  presentation (`D3-017`) has no file and is not a missing deliverable.
 - Oversize artifacts in this release: `<none / list with Actions artifact name and run ID>`.
 - Packaging result: `<PASS / PASS_WITH_PENDING / FAIL>` (strict run: `<yes / no>`).
 

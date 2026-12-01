@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "AeroGrid"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "eee089af-e070-5afe-b38f-5783e6609735"
+  }
+}

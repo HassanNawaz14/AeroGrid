@@ -36,7 +36,7 @@ project_dw (star schema, Phase 2, unchanged)
     -> project_reporting Phase 3 gold views (analytics + OLAP)
     -> optional materialized marts (only with EXPLAIN evidence, D3-007)
     -> Power BI Desktop (reader role) -> dashboard pages
-    -> insights report + final presentation (evidence-cited)
+    -> insights report (evidence-cited; final evaluation document per D3-017)
 ```
 
 The Phase 2 pipeline (sources → staging → DW → DQ) continues unchanged underneath;
@@ -57,7 +57,7 @@ Phase 3 sits strictly above `project_reporting`.
 |---|---|---|
 | 7. Warehouse performance (indexes, views, EXPLAIN ANALYZE) | **Built in Phase 3** | WP-P3-05 with a before/after evidence report |
 | 8. Gold layer / data marts | **Built in Phase 3** | Three gold views first; physical marts only if evidence demands it (`D3-007`) |
-| 9. Analytics & BI (semantic model, KPIs, slicers, decision page) | **Built in Phase 3** | WP-P3-06 … WP-P3-08 |
+| 9. Analytics & BI (semantic model, KPIs, slicers, decision page) | **Built in Phase 3** | WP-P3-06, WP-P3-07 |
 | 12. Business glossary & data dictionary | **Extended** | KPI dictionary in [04](04_data_model.md); terms in [12](12_glossary.md) |
 | 10–11. Auditing, monitoring, lineage | Carried unchanged | Phase 2 run log, DQ results, and provenance IDs continue to back every KPI |
 

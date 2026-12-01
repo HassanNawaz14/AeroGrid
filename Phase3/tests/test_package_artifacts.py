@@ -60,6 +60,28 @@ def test_strict_fails_when_required_deliverable_is_missing(tmp_path: Path) -> No
     assert _manifest(tmp_path, strict=True)["result"] == "FAIL"
 
 
+def test_final_presentation_is_skipped_not_missing(tmp_path: Path) -> None:
+    manifest = _manifest(tmp_path, strict=True)
+    presentation = next(
+        item for item in manifest["deliverables"] if item["key"] == "final_presentation"
+    )
+    assert presentation["status"] == "SKIPPED"
+    assert presentation["required"] is False
+    assert presentation["skipped"] is True
+    assert "D3-017" in presentation["skip_reason"]
+    assert "final_presentation" not in manifest["missing_required"]
+    rendered = pkg.render_markdown(manifest)
+    assert "Skipped by decision" in rendered
+    assert "D3-017" in rendered
+
+
+def test_skipped_presentation_file_is_not_packaged(tmp_path: Path) -> None:
+    _write(tmp_path, "Phase3/deliverables/Final_Presentation.pptx")
+    manifest = _manifest(tmp_path)
+    assert all(item["key"] != "final_presentation" for item in manifest["files"])
+    assert "final_presentation" not in manifest["missing_required"]
+
+
 def test_strict_passes_when_every_required_deliverable_exists(tmp_path: Path) -> None:
     for spec in pkg.DELIVERABLES:
         if spec.required:

@@ -1,0 +1,269 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "BM_2A_Traffic",
+  "name": "BM_2A_Traffic",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "P02B-KPI-01",
+      "P02B-KPI-01-BAR",
+      "P02B-KPI-02",
+      "P02B-KPI-02-BAR",
+      "P02B-KPI-03",
+      "P02B-KPI-03-BAR",
+      "P02B-KPI-04",
+      "P02B-KPI-04-BAR",
+      "P02B-KPI-05",
+      "P02B-KPI-05-BAR",
+      "P02B-KPI-06",
+      "P02B-KPI-06-BAR",
+      "P02B-V01",
+      "P02B-V02",
+      "P02B-V03",
+      "P02B-V04",
+      "P02B-QCARD",
+      "P02A-KPI-01",
+      "P02A-KPI-02",
+      "P02A-KPI-03",
+      "P02A-KPI-04",
+      "P02A-KPI-05",
+      "P02A-KPI-06",
+      "P02A-V01",
+      "P02A-V02",
+      "P02A-V03",
+      "P02A-V04",
+      "P02A-KPI-01-BAR",
+      "P02A-KPI-02-BAR",
+      "P02A-KPI-03-BAR",
+      "P02A-KPI-04-BAR",
+      "P02A-KPI-05-BAR",
+      "P02A-KPI-06-BAR"
+    ]
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "P02",
+    "sections": {
+      "P02": {
+        "visualContainers": {
+          "P02B-KPI-01": {
+            "singleVisual": {
+              "visualType": "card",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "P02B-KPI-01-BAR": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "P02B-KPI-02": {
+            "singleVisual": {
+              "visualType": "card",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "P02B-KPI-02-BAR": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "P02B-KPI-03": {
+            "singleVisual": {
+              "visualType": "card",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "P02B-KPI-03-BAR": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "P02B-KPI-04": {
+            "singleVisual": {
+              "visualType": "card",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "P02B-KPI-04-BAR": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "P02B-KPI-05": {
+            "singleVisual": {
+              "visualType": "card",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "P02B-KPI-05-BAR": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "P02B-KPI-06": {
+            "singleVisual": {
+              "visualType": "card",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "P02B-KPI-06-BAR": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "P02B-V01": {
+            "singleVisual": {
+              "visualType": "lineClusteredColumnComboChart",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "P02B-V02": {
+            "singleVisual": {
+              "visualType": "scatterChart",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "P02B-V03": {
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "P02B-V04": {
+            "singleVisual": {
+              "visualType": "tableEx",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "P02B-QCARD": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "P02A-KPI-01": {
+            "singleVisual": {
+              "visualType": "card"
+            }
+          },
+          "P02A-KPI-02": {
+            "singleVisual": {
+              "visualType": "card"
+            }
+          },
+          "P02A-KPI-03": {
+            "singleVisual": {
+              "visualType": "card"
+            }
+          },
+          "P02A-KPI-04": {
+            "singleVisual": {
+              "visualType": "card"
+            }
+          },
+          "P02A-KPI-05": {
+            "singleVisual": {
+              "visualType": "card"
+            }
+          },
+          "P02A-KPI-06": {
+            "singleVisual": {
+              "visualType": "card"
+            }
+          },
+          "P02A-V01": {
+            "singleVisual": {
+              "visualType": "pivotTable"
+            }
+          },
+          "P02A-V02": {
+            "singleVisual": {
+              "visualType": "barChart"
+            }
+          },
+          "P02A-V03": {
+            "singleVisual": {
+              "visualType": "pivotTable"
+            }
+          },
+          "P02A-V04": {
+            "singleVisual": {
+              "visualType": "textbox"
+            }
+          },
+          "P02A-KPI-01-BAR": {
+            "singleVisual": {
+              "visualType": "textbox"
+            }
+          },
+          "P02A-KPI-02-BAR": {
+            "singleVisual": {
+              "visualType": "textbox"
+            }
+          },
+          "P02A-KPI-03-BAR": {
+            "singleVisual": {
+              "visualType": "textbox"
+            }
+          },
+          "P02A-KPI-04-BAR": {
+            "singleVisual": {
+              "visualType": "textbox"
+            }
+          },
+          "P02A-KPI-05-BAR": {
+            "singleVisual": {
+              "visualType": "textbox"
+            }
+          },
+          "P02A-KPI-06-BAR": {
+            "singleVisual": {
+              "visualType": "textbox"
+            }
+          }
+        }
+      }
+    }
+  }
+}

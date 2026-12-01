@@ -1,0 +1,99 @@
+table Traceability
+	lineageTag: 98d223b0-955e-5add-9efe-b7ef84af2b5d
+
+	column visual_id
+		dataType: string
+		lineageTag: 56bf6015-a8ff-5aa0-8420-8a31259335e1
+		summarizeBy: none
+		sourceColumn: visual_id
+
+	column page
+		dataType: string
+		lineageTag: 8f71a5f7-a6c9-5d8e-a83b-4c6d23e6afce
+		summarizeBy: none
+		sourceColumn: page
+
+	column source_query_view
+		dataType: string
+		lineageTag: f9b836c8-e62c-5b38-b0e3-c78707817b5a
+		summarizeBy: none
+		sourceColumn: source_query_view
+
+	column dq_check
+		dataType: string
+		lineageTag: 4cac45af-cf89-51ba-8e60-829d1dfc7e90
+		summarizeBy: none
+		sourceColumn: dq_check
+
+	column evidence
+		dataType: string
+		lineageTag: fa8e7452-94b7-574c-8a6d-ebc9279aa780
+		summarizeBy: none
+		sourceColumn: evidence
+
+	partition Traceability = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [visual_id = text, page = text, source_query_view = text, dq_check = text, evidence = text], {
+				        {"P00-SCOPE", "0", "QW-P3-02-02, QW-P3-02-07", "DQ3-A-002", "analytics evidence"},
+				        {"P00-EVID", "0", "recorded evidence / Phase 3 docs", "DQ3-A-002", "docs"},
+				        {"P01-KPI-01", "1", "QW-P3-02-02", "DQ3-A-002", "analytics evidence"},
+				        {"P01-KPI-02", "1", "QW-P3-02-02 / vw_vehicle_analysis", "DQ3-A-001", "analytics + gold evidence"},
+				        {"P01-KPI-03", "1", "QW-P3-02-02", "DQ3-A-002", "analytics evidence"},
+				        {"P01-KPI-04", "1", "QW-P3-02-02 / vw_occupied_grid_hours", "L-003, DQ3-A-003", "analytics evidence"},
+				        {"P01-KPI-05", "1", "fact_close_encounter", "L-004, L-008", "analytics evidence"},
+				        {"P01-KPI-06", "1", "QW-P3-02-03 / vw_monthly_traffic_growth", "DQ3-A-003", "analytics evidence"},
+				        {"P01-V01", "1", "vw_monthly_traffic_growth / QW-P3-02-01", "DQ3-A-001", "gold evidence"},
+				        {"P01-V02", "1", "vw_traffic_density_hour_grid / QW-P3-02-06", "DQ3-A-003", "analytics evidence"},
+				        {"P01-V03", "1", "vw_monthly_traffic_growth / vw_occupied_grid_hours / QW-P3-02-03", "DQ3-A-003", "analytics + gold evidence"},
+				        {"P01-V04", "1", "vw_source_performance / QW-P3-02-05", "DQ3-A-001", "gold evidence"},
+				        {"P01-V05", "1", "QW-P3-02-02, QW-P3-02-06, vw_vehicle_analysis", "DQ3-A-002", "analytics + gold evidence"},
+				        {"P02A-KPI-01", "2A", "QW-P3-02-02", "DQ3-A-002", "analytics evidence"},
+				        {"P02A-KPI-02", "2A", "QW-P3-02-02 / vw_vehicle_analysis", "DQ3-A-001", "analytics + gold evidence"},
+				        {"P02A-KPI-03", "2A", "QW-P3-02-02", "DQ3-A-002", "analytics evidence"},
+				        {"P02A-KPI-04", "2A", "vw_occupied_grid_hours / QW-P3-02-02", "L-003", "analytics evidence"},
+				        {"P02A-KPI-05", "2A", "vw_peak_site_hours / QW-P3-02-06", "DQ3-A-003", "analytics evidence"},
+				        {"P02A-KPI-06", "2A", "vw_traffic_density_hour_grid / QW-P3-02-06", "DQ3-A-003", "analytics evidence"},
+				        {"P02A-V01", "2A", "vw_traffic_density_hour_grid", "DQ3-A-003", "analytics evidence"},
+				        {"P02A-V02", "2A", "vw_corridor_capacity_inputs", "L-003, L-007", "analytics evidence"},
+				        {"P02A-V03", "2A", "vw_traffic_density_hour_grid / vw_occupied_grid_hours / QW-P3-02-03", "DQ3-A-003", "analytics evidence"},
+				        {"P02B-KPI-01", "2B", "vw_source_performance", "DQ3-A-001", "gold evidence"},
+				        {"P02B-KPI-02", "2B", "vw_vehicle_analysis", "DQ3-A-001", "gold evidence"},
+				        {"P02B-KPI-03", "2B", "QW-P3-02-02 / vw_vehicle_analysis", "DQ3-A-002", "analytics + gold evidence"},
+				        {"P02B-KPI-04", "2B", "vw_vehicle_analysis / QW-P3-02-02", "DQ3-A-002", "analytics + gold evidence"},
+				        {"P02B-KPI-05", "2B", "vw_vehicle_analysis / QW-P3-02-02", "DQ3-A-002", "analytics + gold evidence"},
+				        {"P02B-KPI-06", "2B", "vw_vehicle_analysis", "L3-003", "gold evidence"},
+				        {"P02B-V01", "2B", "vw_vehicle_analysis", "DQ3-A-001", "gold evidence"},
+				        {"P02B-V02", "2B", "vw_vehicle_analysis", "L3-003", "gold evidence"},
+				        {"P02B-V03", "2B", "vw_source_performance", "DQ3-A-001", "gold evidence"},
+				        {"P02B-V04", "2B", "vw_vehicle_analysis", "L3-003", "gold evidence"},
+				        {"P03-D1", "3", "Phase3/evidence/analytics_run_20261118T110136Z.md; Phase3/PROGRESS.md", "DQ3-A-004", "analytics evidence"},
+				        {"P03-D2", "3", "QW-P3-02-02; limitations docs", "L-001, L-004, L-005, L-008", "analytics evidence"},
+				        {"P03-D3", "3", "Phase3/reports/Indexing_Report.pdf", "DQ3-A-006, D3-011", "indexing evidence"},
+				        {"P03-V01", "3", "Question scorecard", "DQ3-A-002", "Phase 1 + Phase 3 docs"},
+				        {"P03-V02", "3", "Phase 3 recommended actions", "DQ3-A-002", "Phase 3 docs"},
+				        {"P04-V01", "4", "QW-P3-02-07 + coverage views", "DQ3-A-003", "analytics evidence"},
+				        {"P04-ZEROS", "4", "fact_close_encounter, fact_restriction_activation, staging, vw_weather_operations", "L-001, L-004, L-005, L-008", "analytics + docs"},
+				        {"P04-V02", "4", "Question scorecard", "DQ3-A-002", "Phase 1 + Phase 3 docs"},
+				        {"P05-KPI-01", "5", "Run / QW-P3-02-02", "DQ3-A-002", "WP-11 run"},
+				        {"P05-KPI-02", "5", "Run", "DQ3-A-002", "WP-11 run"},
+				        {"P05-KPI-03", "5", "Run", "DQ3-A-002", "WP-11 run"},
+				        {"P05-KPI-04", "5", "Run / RejectSummary", "DQ3-A-002", "WP-11 run"},
+				        {"P05-KPI-05", "5", "DQ", "DQ3-A-002", "WP-11 run"},
+				        {"P05-KPI-06", "5", "Evidence / WP-11 reader proof", "H-017 caveat", "WP-11 run"},
+				        {"P05-V01", "5", "Run, Manifest, DQ", "DQ3-A-002", "WP-11 run"},
+				        {"P05-V02", "5", "project_staging.dq_result", "DQ3-A-002", "WP-11 run"},
+				        {"P05-V03", "5", "project_staging.stg_reject", "L-006", "WP-11 run"},
+				        {"P05-V04", "5", "gold/index evidence", "DQ3-A-001, DQ3-A-006", "gold + indexing evidence"},
+				        {"P05-V05", "5", "Manifest, Run, staging counts", "DQ3-A-002", "WP-11 run"},
+				        {"P06-V01", "6", "Phase 3 architecture docs", "DQ3-A-002", "docs"},
+				        {"P06-V02", "6", "KPI dictionary (Section 7.1)", "DQ3-A-002", "this spec"},
+				        {"P06-V03", "6", "this traceability table", "DQ3-A-002", "this spec"},
+				        {"P06-V04", "6", "attribution/refresh docs", "DQ3-A-002", "docs"}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,64 @@
+table Time
+	lineageTag: 8ddef70e-8449-5366-9bde-463b62b212d2
+
+	column time_key
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 4f593189-9362-5536-b8a7-aeddd650c0fb
+		summarizeBy: none
+		sourceColumn: time_key
+
+	column hour_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:mm:ss
+		lineageTag: d807e3e2-0b95-54c9-af52-76010d3c300e
+		summarizeBy: none
+		sourceColumn: hour_ts
+
+	column date_utc
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 0ca339fa-085f-5582-a231-8010d3c16a8e
+		summarizeBy: none
+		sourceColumn: date_utc
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column hour_utc
+		dataType: int64
+		formatString: 0
+		lineageTag: e3ac9457-5078-5148-b60d-82dd566880b5
+		summarizeBy: none
+		sourceColumn: hour_utc
+
+	column hour_band
+		dataType: string
+		lineageTag: 2a3fcef7-cea5-542e-afe0-92bbc385bd86
+		summarizeBy: none
+		sourceColumn: hour_band
+		sortByColumn: band_order
+
+	column band_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a4be53fc-bd61-5c6a-8b2a-0282c633b750
+		summarizeBy: none
+		sourceColumn: band_order
+
+	partition Time = m
+		mode: import
+		source =
+				let
+				    Source = PgDb,
+				    Nav = Source{[Schema="project_dw",Item="dim_time"]}[Data],
+				    Utc = Table.TransformColumns(Nav, {{"hour_ts", fnToUtc, type datetime}}),
+				    Filtered = Table.SelectRows(Utc, each [time_key] > 0),
+				    Post = Table.AddColumn(Table.AddColumn(Filtered, "hour_band", each if [hour_utc] < 4 then "00–03" else if [hour_utc] < 8 then "04–07" else if [hour_utc] < 12 then "08–11" else if [hour_utc] < 16 then "12–15" else if [hour_utc] < 20 then "16–19" else "20–23", type text), "band_order", each Number.IntegerDivide([hour_utc], 4) + 1, Int64.Type),
+				    Typed = Table.TransformColumnTypes(Post, {{"time_key", Int64.Type}, {"date_utc", type date}, {"hour_utc", Int64.Type}, {"hour_band", type text}, {"band_order", Int64.Type}, {"hour_ts", type datetime}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

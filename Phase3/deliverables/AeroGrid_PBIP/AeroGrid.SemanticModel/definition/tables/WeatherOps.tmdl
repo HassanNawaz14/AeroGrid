@@ -1,0 +1,99 @@
+table WeatherOps
+	lineageTag: 0af4fc9b-b59d-5457-a981-15db732a2b14
+
+	column site_key
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 9e201867-247e-5be0-8288-ca2c8565a6fe
+		summarizeBy: none
+		sourceColumn: site_key
+
+	column site_code
+		dataType: string
+		lineageTag: 78ab8396-aad5-52a4-83aa-3051c60fd369
+		summarizeBy: none
+		sourceColumn: site_code
+
+	column weather_key
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: b918822a-4b42-52fa-9af1-65c953e8649f
+		summarizeBy: none
+		sourceColumn: weather_key
+
+	column station_icao
+		dataType: string
+		lineageTag: 68eb51c6-7287-5290-b02b-dbe76a862792
+		summarizeBy: none
+		sourceColumn: station_icao
+
+	column observation_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:mm:ss
+		lineageTag: f1ec8a36-0041-5ca2-bdf8-8779d4509c2a
+		summarizeBy: none
+		sourceColumn: observation_ts
+
+	column temperature_c
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: ea064f2f-8fb5-5cab-a249-c8f6e1f8d0e0
+		summarizeBy: none
+		sourceColumn: temperature_c
+
+	column wind_speed_kts
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 3e84a0e8-dc05-5c2d-b28b-fa3fc06365cb
+		summarizeBy: none
+		sourceColumn: wind_speed_kts
+
+	column visibility_m
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: de18ce09-9ae7-56df-9f0a-02576ecf1aaf
+		summarizeBy: none
+		sourceColumn: visibility_m
+
+	column tracking_positions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 0d73d77a-332a-546c-b86f-9329bb7f6aab
+		summarizeBy: none
+		sourceColumn: tracking_positions
+
+	column observed_vehicles
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 2806960f-16d3-5cb3-8f20-eb63cec5edef
+		summarizeBy: none
+		sourceColumn: observed_vehicles
+
+	column detected_encounters
+		dataType: int64
+		formatString: #,##0
+		lineageTag: fd160304-32b7-5826-965c-5ea1aa4460a8
+		summarizeBy: none
+		sourceColumn: detected_encounters
+
+	column weather_unknown
+		dataType: boolean
+		lineageTag: 47991acd-d36f-502e-9075-a5f96cc19784
+		summarizeBy: none
+		sourceColumn: weather_unknown
+
+	partition WeatherOps = m
+		mode: import
+		source =
+				let
+				    Source = PgDb,
+				    Nav = Source{[Schema="project_reporting",Item="vw_weather_operations"]}[Data],
+				    Utc = Table.TransformColumns(Nav, {{"observation_ts", fnToUtc, type datetime}}),
+				    Typed = Table.TransformColumnTypes(Utc, {{"site_key", Int64.Type}, {"site_code", type text}, {"weather_key", Int64.Type}, {"station_icao", type text}, {"temperature_c", type number}, {"wind_speed_kts", type number}, {"visibility_m", type number}, {"tracking_positions", Int64.Type}, {"observed_vehicles", Int64.Type}, {"detected_encounters", Int64.Type}, {"weather_unknown", type logical}, {"observation_ts", type datetime}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

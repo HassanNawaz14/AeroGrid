@@ -1,40 +1,40 @@
 {
-  "name": "AeroGrid Observatory",
+  "name": "AeroGrid Dark Purple",
   "dataColors": [
-    "#2E86C1",
-    "#6FD3E8",
-    "#F2A900",
-    "#7B61FF",
-    "#2E8B57",
-    "#D64545",
-    "#5B6B7C",
-    "#8EA9C1",
-    "#C9A227",
-    "#4C9F70"
+    "#8B5CF6",
+    "#2DD4BF",
+    "#FBBF24",
+    "#FB7185",
+    "#38BDF8",
+    "#E879F9",
+    "#A3E635",
+    "#C4B5FD",
+    "#34D399",
+    "#F97316"
   ],
-  "background": "#F5F7FA",
-  "foreground": "#1B2A38",
-  "tableAccent": "#0B1F33",
+  "background": "#1B1540",
+  "foreground": "#F3EEFF",
+  "tableAccent": "#3B2A8F",
   "textClasses": {
     "callout": {
       "fontSize": 32,
       "fontFace": "Segoe UI Semibold",
-      "color": "#0B1F33"
+      "color": "#FFFFFF"
     },
     "title": {
       "fontSize": 20,
       "fontFace": "Segoe UI Semibold",
-      "color": "#0B1F33"
+      "color": "#FFFFFF"
     },
     "header": {
       "fontSize": 12,
       "fontFace": "Segoe UI Semibold",
-      "color": "#1B2A38"
+      "color": "#F3EEFF"
     },
     "label": {
       "fontSize": 10,
       "fontFace": "Segoe UI",
-      "color": "#5B6B7C"
+      "color": "#B8AAE8"
     }
   },
   "visualStyles": {
@@ -45,7 +45,7 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#F5F7FA"
+                "color": "#0F0B24"
               }
             },
             "transparency": 0
@@ -56,7 +56,7 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#F5F7FA"
+                "color": "#0F0B24"
               }
             },
             "transparency": 0
@@ -71,7 +71,7 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#FFFFFF"
+                "color": "#1B1540"
               }
             },
             "transparency": 0
@@ -82,7 +82,7 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#D9E2EC"
+                "color": "#3A2E78"
               }
             },
             "radius": 8
@@ -90,10 +90,10 @@
         ],
         "dropShadow": [
           {
-            "show": true,
+            "show": false,
             "color": {
               "solid": {
-                "color": "#0B1F33"
+                "color": "#2A1366"
               }
             },
             "position": "BottomRight",
