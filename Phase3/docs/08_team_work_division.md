@@ -1,6 +1,6 @@
 # Phase 3 Team Work Division
 
-**Status:** active; P3-G1 is closed. `D3-002` governs BI ownership, and `D3-017` skips the final presentation.
+**Status:** active; P3-G1 is closed. `D3-002` governs BI ownership, and `D3-020` skips the final presentation.
 
 ## Members
 
@@ -15,10 +15,10 @@ when assigned. Member E is assigned.
 | D | (unassigned) | facts & performance — query optimization + indexing report, hardening H4 |
 | E | HassanNawaz14 | analytics & BI — **all BI deliverables** (see below) |
 
-## BI ownership rule (`D3-002`, `D3-017`)
+## BI ownership rule (`D3-002`, `D3-020`)
 
 **Member E owns and authors every BI deliverable.** One accountable owner, no split
-responsibility. The final presentation is skipped per `D3-017`; the business
+responsibility. The final presentation is skipped per `D3-020`; the business
 insights report is the final evaluation document.
 
 | Deliverable | Owner | Reviewers |
@@ -29,7 +29,7 @@ insights report is the final evaluation document.
 | Power BI dashboard `.pbix` (WP-P3-06) | E | A, D |
 | Dashboard screenshots PDF (WP-P3-06) | E | A, D |
 | Business insights report PDF (WP-P3-07) | E | B, A |
-| Final presentation PPTX (WP-P3-08) | — | `SKIPPED` per `D3-017`; no artifact |
+| Final presentation PPTX (WP-P3-08) | — | `SKIPPED` per `D3-020`; no artifact |
 
 Other members may **review** BI artifacts but must not author or edit them. Member A
 owns the CI plumbing that packages BI artifacts, not their content. The indexing

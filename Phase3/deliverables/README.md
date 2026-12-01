@@ -13,7 +13,7 @@ and size guard (`WP-P3-09`), never the content of a BI artifact (`D3-002`).
 
 The packaging script looks for the `.pbix` in either of the two locations above, so
 the final path can be settled by Member E without changing the workflow. The final
-presentation is skipped per `D3-017`; there is no `Final_Presentation.pptx`.
+presentation is skipped per `D3-020`; there is no `Final_Presentation.pptx`.
 
 ## Size guard (`D3-008`)
 

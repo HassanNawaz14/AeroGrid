@@ -1,10 +1,10 @@
 # Business Insights Report evidence
 
-- Captured at (UTC): 2026-12-01T18:09:43Z
+- Captured at (UTC): 2026-12-01T19:44:09Z
 - Report: `Phase3/reports/Business_Insights_Report.pdf`
 - Report bytes: 153893
 - Report pages: 13
-- Report SHA-256: `4fde6beede268e716c5c47fb22d16f6039589d2b62818c28b2cd2a2c937992a0`
+- Report SHA-256: `a4e4a8960685a9cbfeb61ce15997f6d432dea9e5692655fa8cde6caa59fb7e15`
 - Analytics evidence SHA-256: `ae32e09f5be12dd50ddbcda2f9609c95deab6d5e47a92fde3069a29e1b9fc012`
 - Gold-view evidence SHA-256: `79c2199f8c00e1d150ddbb169c7b5a17de03ff7a184c82a7a65ed8212c970296`
 - Data as-of (UTC): 2026-11-13 12:37:21.639884+00:00
@@ -44,7 +44,7 @@
 ## Status
 
 - WP-P3-07: READY_FOR_REVIEW.
-- WP-P3-08 (final presentation): SKIPPED per D3-017; this report is the final evaluation document.
+- WP-P3-08 (final presentation): SKIPPED per D3-020; this report is the final evaluation document.
 - Reviewer sign-off: pending for Member B and Member A.
 
 ## Reproduction

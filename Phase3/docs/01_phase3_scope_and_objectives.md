@@ -1,6 +1,6 @@
 # Phase 3 Scope and Objectives
 
-**Status:** Phase 3 implementation in progress; P3-G1–P3-G3 are closed and P3-G4 is in progress. The final presentation is skipped per `D3-017`.
+**Status:** Phase 3 implementation in progress; P3-G1–P3-G3 are closed and P3-G4 is in progress. The final presentation is skipped per `D3-020`.
 
 ## Objective
 
@@ -46,7 +46,7 @@ see the KPI dictionary in [04_data_model.md](04_data_model.md).
 6. **Business insights report** — the decision narrative with evidence citations
    (WP-P3-07).
 7. **Release packaging** (WP-P3-09) and acceptance (WP-P3-10). The final
-   presentation (WP-P3-08) is skipped per `D3-017`; the business insights report is
+   presentation (WP-P3-08) is skipped per `D3-020`; the business insights report is
    the final evaluation document.
 
 ## Out of scope
@@ -68,7 +68,7 @@ see the KPI dictionary in [04_data_model.md](04_data_model.md).
 | Power BI dashboard (`.pbix`) | 10 | WP-P3-06 |
 | Dashboard screenshots (`.pdf`) | — | WP-P3-06 |
 | Business insights report (`.pdf`) | 5 | WP-P3-07 |
-| Final presentation (`.pptx`) | — | WP-P3-08 — `SKIPPED` per `D3-017` |
+| Final presentation (`.pptx`) | — | WP-P3-08 — `SKIPPED` per `D3-020` |
 
 ## Success criteria
 

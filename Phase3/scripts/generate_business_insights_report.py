@@ -1627,7 +1627,7 @@ def build_story(facts: Facts, chart_hourly_path: Path, chart_coverage_path: Path
         Spacer(1, 12),
         Paragraph(
             "Prepared by Member E (HassanNawaz14) · Analytics & BI. Reviewers: Member B and Member A. "
-            "Report status: READY_FOR_REVIEW. The final presentation (WP-P3-08) is skipped per D3-017; this report is the final evaluation document.",
+            "Report status: READY_FOR_REVIEW. The final presentation (WP-P3-08) is skipped per D3-020; this report is the final evaluation document.",
             STYLE_SMALL_DARK,
         ),
         Spacer(1, 8),
@@ -1725,7 +1725,7 @@ def write_evidence_record(
         "## Status",
         "",
         "- WP-P3-07: READY_FOR_REVIEW.",
-        "- WP-P3-08 (final presentation): SKIPPED per D3-017; this report is the final evaluation document.",
+        "- WP-P3-08 (final presentation): SKIPPED per D3-020; this report is the final evaluation document.",
         "- Reviewer sign-off: pending for Member B and Member A.",
         "",
         "## Reproduction",

@@ -8,7 +8,7 @@ This is the only status board for Phase 3. Decision records live in
 `PHASE3_P3G3_DONE_WP06_IN_PROGRESS_WP07_READY_FOR_REVIEW_WP08_SKIPPED_WP09_DONE` — documentation baseline merged (PR #31) and
 human prerequisites closed by the requester-admin on 2026-11-18 (H3-001 authorized,
 H3-002 Power BI Desktop confirmed; H3-003 presenter decision was superseded on
-2026-12-01 by `D3-017`). WP-P3-01/02/03 are `DONE`; PR #35 merged as `761475b` and
+2026-12-01 by `D3-020`). WP-P3-01/02/03 are `DONE`; PR #35 merged as `761475b` and
 the requester confirmed the C/D review sign-off on 2026-11-18. P3-G2 is closed on the
 recorded evidence: 10 of 10 read-only queries, `aerogrid_reader`, `DQ3-A-004`
 `PASS`. P3-G3 is `DONE`: WP-P3-04 was applied and reader-proofed via `H3-005`;
@@ -20,9 +20,9 @@ exists under `deliverables/AeroGrid_PBIP/`, while the PBIX and screenshots PDF a
 not present on disk (the 2026-11-21 packaging dry-run reports both `MISSING`). A
 review is complete 2026-11-21; D review is pending. WP-P3-07 (Business insights
 report) is `READY_FOR_REVIEW`: the 13-page `reports/Business_Insights_Report.pdf` and
-its `evidence/business_insights_report_20261201T180943Z.md` record were generated
+its `evidence/business_insights_report_20261201T194409Z.md` record were generated
 2026-12-01; reviewers B and A are pending. WP-P3-08 (Final presentation) is
-`CANCELLED`/`SKIPPED` per `D3-017`; no deck is required. WP-P3-09 (CI packaging +
+`CANCELLED`/`SKIPPED` per `D3-020`; no deck is required. WP-P3-09 (CI packaging +
 artifacts, Member A) is `DONE` as of 2026-11-21: artifact layout, the `D3-008`
 packaging script and manual workflow, and the release-notes template are in place;
 workflow run [44871649279](https://github.com/HassanNawaz14/AeroGrid/actions/runs/44871649279) passed on `main`
@@ -34,11 +34,11 @@ is closed. The final `--strict` run and release notes remain (`H3-009`).
 | Gate | Title | State | Evidence |
 |---|---|---|---|
 | P3-G0 | Documentation baseline | DONE | PR #31 merged (commit `c700ad7`): docs 00–13 + dev_plan; no implementation, no secrets, no raw data |
-| P3-G1 | Human prerequisites | DONE | Requester-admin closure 2026-11-18: H3-001 authorized, H3-002 confirmed; H3-003 presenter decision superseded 2026-12-01 by `D3-017` |
+| P3-G1 | Human prerequisites | DONE | Requester-admin closure 2026-11-18: H3-001 authorized, H3-002 confirmed; H3-003 presenter decision superseded 2026-12-01 by `D3-020` |
 | P3-G2 | Analytical SQL + OLAP | DONE | WP-P3-02 + WP-P3-03 evidence: `Phase3/evidence/analytics_run_20261118T110136Z.md` (10/10 queries, `aerogrid_reader`, `DQ3-A-004` PASS); CI run 44290826341; PR #35 merged as `761475b`; C/D review sign-off confirmed 2026-11-18 |
 | P3-G3 | Reporting views + optimization | DONE | WP-P3-04 applied and reader proofed (`H3-005` closed); WP-P3-05 verify PASS (run 44397831286, `DQ3-A-006` PASS, all candidates NEUTRAL, persisted false) with `Phase3/reports/Indexing_Report.pdf` committed and no apply per `D3-011` |
-| P3-G4 | Dashboard + insights | IN_PROGRESS | WP-P3-06 PBIP source exists; PBIX and screenshots PDF missing. WP-P3-07 report `READY_FOR_REVIEW` (`reports/Business_Insights_Report.pdf`; evidence `Phase3/evidence/business_insights_report_20261201T180943Z.md`); WP-P3-08 skipped per `D3-017` |
-| P3-G5 | Release | IN_PROGRESS | WP-P3-09 `DONE` (run 44871649279 on `main`, `01a5ccb`; post-report dry-run `Phase3/evidence/packaging_dryrun_20261201T181919Z.md` shows report PRESENT and presentation SKIPPED); WP-P3-10 waits for P3-G4 (PBIX/screenshots) and the human close |
+| P3-G4 | Dashboard + insights | IN_PROGRESS | WP-P3-06 PBIP source exists; PBIX and screenshots PDF missing. WP-P3-07 report `READY_FOR_REVIEW` (`reports/Business_Insights_Report.pdf`; evidence `Phase3/evidence/business_insights_report_20261201T194409Z.md`); WP-P3-08 skipped per `D3-020` |
+| P3-G5 | Release | IN_PROGRESS | WP-P3-09 `DONE` (run 44871649279 on `main`, `01a5ccb`; post-report dry-run `Phase3/evidence/packaging_dryrun_20261201T194418Z.md` shows report PRESENT and presentation SKIPPED); WP-P3-10 waits for P3-G4 (PBIX/screenshots) and the human close |
 
 ## Work package status
 
@@ -52,13 +52,13 @@ is closed. The final `--strict` run and release notes remain (`H3-009`).
 | WP-P3-05 | Query optimization + indexing report | D | DONE (Reviewed) |
 | WP-P3-06 | Power BI dashboard | E | IN_PROGRESS (spec approved 2026-11-20; PBIP source exists; PBIX and screenshots not yet on disk; A review complete 2026-11-21, D review pending) |
 | WP-P3-07 | Business insights report | E | READY_FOR_REVIEW (report and evidence generated 2026-12-01; reviewers B/A pending) |
-| WP-P3-08 | Final presentation | E | CANCELLED (presentation skipped per `D3-017`; no deck required) |
+| WP-P3-08 | Final presentation | E | CANCELLED (presentation skipped per `D3-020`; no deck required) |
 | WP-P3-09 | CI packaging + artifacts | A | DONE (2026-11-21; run 44871649279 green on `main`, `01a5ccb`; D and E reviews recorded) |
 | WP-P3-10 | Release + acceptance | Human / A | NOT_STARTED |
-| WP-P3-H1 | (Optional) Raw archive closure (`L-010`) | A | NOT_STARTED |
+| WP-P3-H1 | (Optional) Raw archive closure (`L-010`) | A | READY_FOR_REVIEW (implemented 2026-11-22 under `D3-018`; live proof `H3-011`) |
 | WP-P3-H2 | (Optional) FAA quota mitigation | B (HarveyWebbs) | DONE (2026-11-21; D3-016, cache + backoff + optional-airspace; 6 unit tests green; review closed) |
-| WP-P3-H3 | (Optional) SCD Type 2 evaluation | C | NOT_STARTED |
-| WP-P3-H4 | (Optional) Materialized marts + refresh | D | NOT_STARTED |
+| WP-P3-H3 | (Optional) SCD Type 2 evaluation | C | READY_FOR_REVIEW (2026-11-22; D3-017; evidence run 2026-11-21T20:03Z, verdict `DEFER_SCD2`; review pending) |
+| WP-P3-H4 | (Optional) Materialized marts + refresh | D | NOT_STARTED (D3-007 unmet — see D3-019; no marts built) |
 
 ## P3-G2 handoff (2026-11-18)
 
@@ -176,13 +176,13 @@ is closed. The final `--strict` run and release notes remain (`H3-009`).
   match source queries), `DQ3-A-005` (numbers match cited queries).
 - Review: A (platform) complete 2026-11-21; D (performance) pending.
 - WP-P3-06 remains `IN_PROGRESS`. WP-P3-07 is `READY_FOR_REVIEW`; WP-P3-08 is
-  `CANCELLED` per `D3-017`.
+  `CANCELLED` per `D3-020`.
 
 ## WP-P3-07 handoff (2026-12-01, Member E)
 
 - Deliverable: `Phase3/reports/Business_Insights_Report.pdf`, 13 pages,
   153,893 bytes (< 10 MiB).
-- Evidence: `Phase3/evidence/business_insights_report_20261201T180943Z.md`
+- Evidence: `Phase3/evidence/business_insights_report_20261201T194409Z.md`
   (report SHA-256, source evidence SHAs, page count, checks).
 - Generator: `Phase3/scripts/generate_business_insights_report.py`; it reads the
   recorded analytics, gold-view and index evidence, refuses missing tables or
@@ -196,12 +196,12 @@ is closed. The final `--strict` run and release notes remain (`H3-009`).
 - Checks: 13 pages visually reviewed; PDF `%PDF` header and size verified; all 13
   rendered pages inspected (final page contrast fixed and Appendix A title cleaned);
   report evidence generated. `DQ3-A-005` recorded as `PASS` at build.
-- Packaging dry-run `2026-12-01T18:19:19Z` (`PASS_WITH_PENDING`): report present
+- Packaging dry-run `2026-12-01T19:44:19Z` (`PASS_WITH_PENDING`): report present
   (153,893 bytes, bundle route, secret scan PASS); `final_presentation` reports
-  `SKIPPED` per `D3-017`; only PBIX, screenshots PDF and release notes are missing.
-  Evidence: `Phase3/evidence/packaging_dryrun_20261201T181919Z.md` and `.json`.
+  `SKIPPED` per `D3-020`; only PBIX, screenshots PDF and release notes are missing.
+  Evidence: `Phase3/evidence/packaging_dryrun_20261201T194418Z.md` and `.json`.
 - Status: `READY_FOR_REVIEW`; reviewers B and A pending. WP-P3-08 is skipped per
-  `D3-017`, so this PDF is the final evaluation document.
+  `D3-020`, so this PDF is the final evaluation document.
 
 ## WP-P3-09 handoff (2026-11-21, Member A)
 
@@ -236,7 +236,7 @@ is closed. The final `--strict` run and release notes remain (`H3-009`).
 - Dry-run result (local, base commit `887fd7e`): `PASS_WITH_PENDING`; present:
   `Indexing_Report.pdf` (6,599 bytes), the analytics and gold-view evidence files;
   missing at that time: PBIX, dashboard screenshots PDF, insights report, final deck
-  (now `SKIPPED` per `D3-017`), `RELEASE_NOTES.md`. No secret hits.
+  (now `SKIPPED` per `D3-020`), `RELEASE_NOTES.md`. No secret hits.
 - CI run: [44871649279](https://github.com/HassanNawaz14/AeroGrid/actions/runs/44871649279), workflow `wp-p3-09-package.yml`, manually
   dispatched on `main` at `01a5ccb` by `x-abdullah-saeed-x`, non-strict; job
   `Package artifacts under D3-008` succeeded in 18 s with one artifact,
@@ -263,9 +263,75 @@ is closed. The final `--strict` run and release notes remain (`H3-009`).
   - Updated `Phase2/etl/fetch.py`: enhanced `fetch_airspace_layer` and `fetch_faa_airspace` with caching, stale fallback, and optional-airspace graceful degradation mode (`AEROGRID_OPTIONAL_AIRSPACE=1`).
   - Added `Phase3/tests/test_faa_quota_mitigation.py`: 6 unit tests validating quota error detection, exponential backoff delays, cache hit/miss/TTL/stale behavior, and optional airspace fallback.
   - Added `Phase3/evidence/member_b_source_staging_audit.md`: authoritative audit of Phase 3 source provenance, data dictionary compliance, and zero synthetic data verification.
-  - Added `Phase3/evidence/member_b_review_signoffs.md`: formal Member B review records approving WP-P3-00 and WP-P3-04, and defining the review framework for WP-P3-07 (WP-P3-08 was later skipped by `D3-017`).
+  - Added `Phase3/evidence/member_b_review_signoffs.md`: formal Member B review records approving WP-P3-00 and WP-P3-04, and defining the review framework for WP-P3-07 (WP-P3-08 was later skipped by `D3-020`).
 - Checks: `python -m pytest Phase3/tests -v` -> 76 passed, 2 skipped; `python -m pytest Phase2/tests/test_faa_restrictions.py Phase2/tests/test_wp11_run.py -v` -> 38 passed.
 - Status: `READY_FOR_REVIEW`.
+
+## WP-P3-H1 handoff (2026-11-22, Member A)
+
+- Branch: `phase3/wp-p3-h1-raw-archive`. Track: Hardening; Owner: Member A.
+- Decision: `D3-018` (content-addressed raw archive, fail closed on apply).
+- Added: `Phase2/etl/raw_archive.py`, `Phase2/etl/verify_raw_archive.py`,
+  `Phase3/tests/test_raw_archive.py`.
+- Updated: `Phase2/etl/run.py`, `Phase2/etl/config.py`,
+  `Phase2/tests/test_wp11_run.py`, `Phase2/etl/README.md`,
+  `Phase2/docs/13_accepted_data_limitations.md`,
+  `Phase3/docs/05_etl_pipeline.md`, `Phase3/docs/13_accepted_data_limitations.md`,
+  `Phase3/DECISIONS.md`, `Phase3/PROGRESS.md`.
+- Behaviour: apply mode uploads each fetched file to `aerogrid-raw` under
+  `raw/<sha256>/<file_name>` and links it from `source_manifest.object_key` before
+  commit; a missing `NEON_S3_*` variable or failed upload rolls the run back.
+  Validate mode writes nothing. Uploads are idempotent; existing objects are skipped.
+- Checks: `python -m pytest -q Phase3/tests/test_raw_archive.py Phase2/tests/test_wp11_run.py`
+  -> 39 passed; full `Phase2/tests Phase3/tests` -> 226 passed; `compileall` on
+  `Phase2/etl` and `Phase3/tests`; `git diff --check` clean.
+- Open: live proof requires one human-dispatched apply run (`H3-011`). The job now
+  passes the existing `NEON_S3_*` secrets, archives before commit, then runs
+  `verify_raw_archive.py` and uploads `wp11-raw-archive-verification`. No new secret
+  is needed.
+- Conflict note: Member C's `phase3/wp-p3-h3-member-c` claims `D3-017`/`H3-010` and
+  edits the same three shared docs. This package uses `D3-018`/`H3-011`. On merge,
+  keep both decision rows and both handoff sections; there is no code-file overlap.
+- Follow-up for Member E: `Phase3/docs/14_power_bi_dashboard_spec.md` still lists
+  `L-010` as `OPEN`; E owns that file, so it was not edited here.
+- Status: `DONE`. H3-011 evidence recorded: Actions run [44943715029](https://github.com/HassanNawaz14/AeroGrid/actions/runs/44943715029) green on `main` in `mode=apply`; `wp11-raw-archive-verification` artifact `Result: PASS`; new manifest id 19 archived under `raw/20214c367822e47a70b10b486cc22fdfe002fde477a3c66a723db64dcd56919c/awc_KBTP_KAGC_20261121T1958Z.json` (PASS); 1 pre-D3-018 row UNARCHIVED (expected, non-failing by default). Requires review sign-off.
+
+## WP-P3-H3 handoff (2026-11-21, Member C)
+
+- Branch: `phase3/wp-p3-h3-member-c`. Track: Hardening; Owner: Member C. Decision: `D3-017`.
+- Scope: evaluate SCD Type 2 for `dim_vehicle` with read-only evidence. No Type 2 table is
+  created and the Type 1 dimension and loader are unchanged.
+- Code-level findings (from the repo, not from a run): `dim_vehicle` carries one descriptive
+  attribute, `vehicle_type`, which the loader sets to the constant `'UAS'`; staging holds no
+  model, operator or registration column; the refresh is insert-only, so `last_seen_ts` does
+  not advance after first load.
+- Added: `Phase3/sql/scd2_evaluation/` (4 read-only probes), `Phase3/scripts/evaluate_scd2.py`,
+  `.github/workflows/wp-p3-h3-scd2-eval.yml`, `Phase3/tests/test_scd2_evaluation.py`,
+  `Phase3/docs/WP-P3-H3_scd2_evaluation.md`.
+- Checks: `python -m pytest -q Phase3/tests` passes locally; the four probes and the harness
+  were also run against a local PostgreSQL 16 built from the real Phase 2 DDL with a small
+  synthetic fixture (a test of the SQL only, not evidence).
+- Evidence: `Phase3/evidence/scd2_evaluation_20261121T200340Z.md` (workflow dispatched by
+  Member C on 2026-11-21; role `aerogrid_reader`, read-only; the run ID is not recorded here,
+  so the evidence file is the record). Verdict: `DEFER_SCD2`. 158 real members share one
+  `vehicle_type`; tracking is 27,479 rows for 156 vehicles inside one observed month (under
+  one day, 2022-01-01 to 2022-01-02 UTC); no Type 2 table was created.
+- Evidence limits: staging holds only 2 UAS serials, so the `last_seen_ts` staleness check
+  compared 2 of 158 members (none stale) and says nothing about the rest. The file header
+  reads "Probes: 28 of 4 executed" because of a counting bug in the harness (fixed); all four
+  probes ran and the run file is not hand-edited.
+- Open: hardening-track review of WP-P3-H3 (C/E).
+- Status: `READY_FOR_REVIEW`; `DONE` needs the review recorded.
+
+## WP-P3-H4 handoff (2026-11-22, Member D)
+
+- Branch: `phase3/wp-p3-h4-materialized-marts-eval`. Track: Hardening; Owner: Member D. Decision: `D3-019`.
+- Scope: evaluate whether materialized marts are justified under `D3-007`.
+- Gate evidence: `D3-007` requires WP-P3-05 to show with `EXPLAIN ANALYZE` evidence that plain views are insufficient before materialized views are permitted. WP-P3-05 verify run 44397831286 measured all three candidate indexes as `NEUTRAL` (identical plans and costs; execution-time deltas +0.36% to +0.58%; 992 KiB total footprint); no index was applied (`D3-011`). That run says nothing in favor of materialized marts.
+- Conclusion: `D3-007` precondition is unmet — plain views are sufficient. No materialized marts are built and no refresh orchestration is added. WP-P3-H4 remains optional; revisit only if fact growth or query patterns change the EXPLAIN evidence.
+- Added: `D3-019` in `Phase3/DECISIONS.md`.
+- Checks: reviewed `Phase3/DECISIONS.md` `D3-007`/`D3-011`; reviewed `Phase3/docs/05_etl_pipeline.md` H4 row; `python -m pytest -q Phase2/tests Phase3/tests` passes; `python -m compileall -q Phase2/etl Phase3/tests` OK.
+- Status: `NOT_STARTED` (no implementation work because `D3-007` gate is unmet); evaluation recorded under `D3-019`. Requires review sign-off.
 
 ## Human action queue
 
@@ -275,13 +341,15 @@ Stable IDs; agents never simulate these actions.
 |---|---|---|---|---|
 | H3-001 | Authorize Phase 3 start (confirm scope: analytics + BI on the existing warehouse) | P3-G1 cannot start without explicit approval | Reply in chat / mark approved in dev_plan | CLOSED 2026-11-18 (authorized) |
 | H3-002 | Confirm Power BI Desktop availability for the team (free Desktop; no Service workspace unless a human creates one) | WP-P3-06 deliverable needs a build tool | Install from Microsoft; report back | CLOSED 2026-11-18 (confirmed) |
-| H3-003 | Decide who presents the final deck | Presentation delivery was human-owned | Team decision; record in DECISIONS.md | CLOSED 2026-12-01 (superseded by `D3-017`; presentation skipped, no presenter needed) |
+| H3-003 | Decide who presents the final deck | Presentation delivery was human-owned | Team decision; record in DECISIONS.md | CLOSED 2026-12-01 (superseded by `D3-020`; presentation skipped, no presenter needed) |
 | H3-004 | Review and sign off WP-P3-02 + WP-P3-03, then close P3-G2 | Owner E cannot self-approve; reviewers C and D must approve | Review the evidence file and SQL, then record approval in this board | CLOSED 2026-11-18 (requester confirmed C/D sign-off; PR #35 merged) |
 | H3-005 | Approve WP-P3-04 gold-view apply after a clean rollback verification | Applying views is a shared-warehouse write; CI needs the `warehouse` environment and the `APPROVE_WP3_GOLD_VIEWS` confirmation | Verify passed in run 44295954164; a human dispatches `apply` on `main` with the token and confirms the reader evidence | CLOSED (Applied and verified by admin) |
 | H3-006 | Dispatch the WP-P3-05 index measurement (verify mode) | The harness needs the `warehouse` credentials; agents cannot dispatch Actions or read secrets. No measured pair exists yet, so no report can be built | Actions -> **WP-P3-05 indexes (verify or apply)** -> Run workflow -> branch `phase3/wp-p3-05-query-optimization` (or `main` after merge) -> `mode=verify`, no token. Download `wp-p3-05-index-evidence-<run_id>`. Pass: `DQ3-A-006: PASS`, three before/after pairs, `persisted: false`, no index left behind | CLOSED 2026-11-19 (run 44397831286 PASS; three pairs, `persisted: false`) |
 | H3-007 | Approve the WP-P3-05 index apply after reviewing the measured pairs | Persisting indexes is a shared-warehouse write; only the protected CI path may apply it | After `H3-006` passes, C/A review the evidence, the PR merges, then Actions -> **WP-P3-05 indexes** -> branch `main` -> `mode=apply`, `confirm=APPROVE_WP3_INDEXES`. Pass: three indexes present, database after < 700 MB, `DQ3-A-006 PASS`. Commit the apply-mode `Indexing_Report.pdf` only if < 10 MB (`D3-008`) | CLOSED 2026-11-19 as not required: all candidates measured NEUTRAL, so the human declined the apply and accepted the verify-mode PDF (`D3-011`) |
 | H3-008 | Dispatch the WP-P3-09 packaging workflow (non-strict) after the PR merges | Manual workflows cannot run until the file exists on `main`; the run proves "workflows green on main" and gives the run ID for the review record | Actions -> **WP-P3-09 package Phase 3 artifacts** -> Run workflow -> branch `main`, `strict` off. Pass: tests green, `result` is `PASS` or `PASS_WITH_PENDING`, bundle artifact uploaded, no secret hits | CLOSED 2026-11-21 (run [44871649279](https://github.com/HassanNawaz14/AeroGrid/actions/runs/44871649279) green on `main`, `01a5ccb`; bundle artifact uploaded) |
 | H3-009 | Run the final packaging with `strict` on, then write `Phase3/RELEASE_NOTES.md` from the template | Proves every required deliverable is present or explicitly skipped under `D3-008` before the human closes P3-G5 | After P3-G4: dispatch with `strict` on; copy sizes and SHA-256 values from the manifest into the release notes; commit the notes. The report exists; the PBIX and screenshots PDF are still missing, and the presentation must report as `SKIPPED` | BLOCKED_ON_HUMAN (waits for PBIX and screenshots; no deck required) |
+| H3-010 | Dispatch the WP-P3-H3 SCD2 evaluation workflow and commit its evidence file | The probes read the shared warehouse; the workflow needs the `warehouse` environment and `READONLY_DATABASE_URL`, which agents cannot use | Actions -> **WP-P3-H3 SCD2 evaluation evidence (read-only)** -> Run workflow on `main`. Pass: tests green, role `aerogrid_reader`, verdict present. Download the artifact, commit `Phase3/evidence/scd2_evaluation_<UTC>.md`, record the verdict in `D3-017` | CLOSED 2026-11-22 (workflow run 2026-11-21T20:03Z; evidence `Phase3/evidence/scd2_evaluation_20261121T200340Z.md`; verdict `DEFER_SCD2`) |
+| H3-011 | Dispatch one WP-11 apply run | Proves `L-010` closure with real archived bytes; agents cannot dispatch Actions or read secrets | Actions -> **WP-11 ingestion** -> Run workflow -> `mode=apply`, `confirm=APPROVE_WP11_APPLY` on the merged `main`. Pass: job green; the `wp11-raw-archive-verification` artifact says `Result: PASS`; new manifest rows have `object_key` | CLOSED 2026-11-21 (run [44943715029](https://github.com/HassanNawaz14/AeroGrid/actions/runs/44943715029) green; artifact `Result: PASS`; manifest id 19 archived with content-addressed `object_key`) |
 
 ## Carried-over open items from Phase 2
 
@@ -291,5 +359,5 @@ the optional hardening track (WP-P3-H1 … H4) owns them through decisions.
 
 ## Blockers
 
-- No open P3-G3 blockers. WP-P3-06 is `IN_PROGRESS`; WP-P3-07 is `READY_FOR_REVIEW`; WP-P3-08 is `CANCELLED` per `D3-017`. Dashboard D review remains pending.
+- No open P3-G3 blockers. WP-P3-06 is `IN_PROGRESS`; WP-P3-07 is `READY_FOR_REVIEW`; WP-P3-08 is `CANCELLED` per `D3-020`. Dashboard D review remains pending.
 - WP-P3-09 final `--strict` packaging run (`H3-009`) waits for Member E to commit, or publish as Actions artifacts, the PBIX and dashboard screenshots PDF. The report exists; the 2026-11-21 dry-run predates it and reported the PBIX/screenshots (and then-missing report) as `MISSING`. Nothing was created or simulated; the skipped presentation must not be reported as `MISSING`.

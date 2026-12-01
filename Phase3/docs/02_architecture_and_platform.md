@@ -36,7 +36,7 @@ project_dw (star schema, Phase 2, unchanged)
     -> project_reporting Phase 3 gold views (analytics + OLAP)
     -> optional materialized marts (only with EXPLAIN evidence, D3-007)
     -> Power BI Desktop (reader role) -> dashboard pages
-    -> insights report (evidence-cited; final evaluation document per D3-017)
+    -> insights report (evidence-cited; final evaluation document per D3-020)
 ```
 
 The Phase 2 pipeline (sources → staging → DW → DQ) continues unchanged underneath;

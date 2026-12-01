@@ -1,6 +1,6 @@
 {
-  "captured_utc": "2026-12-01T18:19:19Z",
-  "commit": "b751c4b99e8cfc27ba95d5dc7dc86f22515afec2",
+  "captured_utc": "2026-12-01T19:44:19Z",
+  "commit": "5a42d6a0c7369eed61d64daae9d8d226d6b84431",
   "deliverables": [
     {
       "file_count": 1,
@@ -56,7 +56,7 @@
       "kind": "deliverable",
       "owner": "E",
       "required": false,
-      "skip_reason": "D3-017: final presentation skipped; the business insights report is the final evaluation document",
+      "skip_reason": "D3-020: final presentation skipped; the business insights report is the final evaluation document",
       "skipped": true,
       "status": "SKIPPED",
       "title": "Final presentation (PPTX)",
@@ -131,8 +131,8 @@
       "path": "Phase3/reports/Business_Insights_Report.pdf",
       "route": "bundle",
       "secret_scan": "PASS",
-      "sha256": "4fde6beede268e716c5c47fb22d16f6039589d2b62818c28b2cd2a2c937992a0",
-      "tracked_by_git": false,
+      "sha256": "a4e4a8960685a9cbfeb61ce15997f6d432dea9e5692655fa8cde6caa59fb7e15",
+      "tracked_by_git": true,
       "wp": "WP-P3-07"
     },
     {

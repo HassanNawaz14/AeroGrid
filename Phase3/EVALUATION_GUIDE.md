@@ -2,7 +2,7 @@
 
 **Purpose:** a fast, honest reference for the Phase 3 evaluation. Use the quick-answer map to jump to any section, then quote the evidence file named there.
 
-**Status note:** this guide is a summary. If anything conflicts, the canonical documents in [`docs/00_documentation_map.md`](docs/00_documentation_map.md) win. The final business insights report is generated at [`reports/Business_Insights_Report.pdf`](reports/Business_Insights_Report.pdf); the dashboard PBIP source is in [`deliverables/AeroGrid_PBIP/`](deliverables/AeroGrid_PBIP/). The PBIX and screenshots PDF are not present in the working tree, and the final presentation is skipped per `D3-017`.
+**Status note:** this guide is a summary. If anything conflicts, the canonical documents in [`docs/00_documentation_map.md`](docs/00_documentation_map.md) win. The final business insights report is generated at [`reports/Business_Insights_Report.pdf`](reports/Business_Insights_Report.pdf); the dashboard PBIP source is in [`deliverables/AeroGrid_PBIP/`](deliverables/AeroGrid_PBIP/). The PBIX and screenshots PDF are not present in the working tree, and the final presentation is skipped per `D3-020`.
 
 ---
 
@@ -33,7 +33,7 @@ The one rule repeated everywhere: **zero means missing coverage, not zero activi
 | How do you know the numbers are trustworthy? | Six analytics DQ checks, row-count reconciliation, coverage labels | [§9](#9-data-quality-coverage-and-limitations) |
 | What is the FAA hardening item? | Cache + backoff + optional-airspace fallback for ArcGIS rate limits | [§10](#10-optional-hardening-faa-quota-wp-p3-h2) |
 | What are the headline numbers? | See the one-table snapshot | [§11](#11-numbers-to-know) |
-| What is still open? | PBIX/screenshots, final strict packaging, release acceptance; presentation skipped per `D3-017` | [§12](#12-what-remains-and-how-to-answer-status-questions) |
+| What is still open? | PBIX/screenshots, final strict packaging, release acceptance; presentation skipped per `D3-020` | [§12](#12-what-remains-and-how-to-answer-status-questions) |
 | Where is the evidence? | Evidence index with exact file names | [§13](#13-evidence-index) |
 | Who did what? | Member roles and ownership table | [§14](#14-team-ownership) |
 
@@ -45,7 +45,7 @@ The one rule repeated everywhere: **zero means missing coverage, not zero activi
 
 **What was done**
 
-- Defined Phase 3 scope: analytical SQL, OLAP queries, three reporting views, query optimization, Power BI dashboard, business insights report, and release packaging. The final presentation is skipped per `D3-017`.
+- Defined Phase 3 scope: analytical SQL, OLAP queries, three reporting views, query optimization, Power BI dashboard, business insights report, and release packaging. The final presentation is skipped per `D3-020`.
 - Mapped the retail-style course brief to AeroGrid meaning: revenue → observed traffic, orders → journeys, customers → vehicles/operators, products → sources, region → site, channel → source system.
 - Kept the Phase 2 star schema, six dimensions, five facts, sources, cadence, and access model unchanged.
 - Set the marks map: analytical SQL 10, OLAP 5, dashboard 10, insights 5 = 30%.
@@ -272,9 +272,9 @@ Power BI Desktop with the PostgreSQL connector, manual refresh, no auto date/tim
 - Generated the PDF from the recorded analytics, gold-view, index, and dashboard evidence; no number was typed outside the evidence set.
 - Covers the executive summary, findings, coverage, Q1–Q10 scorecard, decision brief, actions, data trust, method, limits, traceability, and KPI dictionary.
 - Applies the same honesty rules as the dashboard: 4 partial, 1 screening-only, 5 not-answerable questions; no safety, capacity, weather-impact, restriction-impact, or corridor claims.
-- Status: `READY_FOR_REVIEW`; reviewers B and A pending. The final presentation is skipped per `D3-017`, so the report is the final evaluation document.
+- Status: `READY_FOR_REVIEW`; reviewers B and A pending. The final presentation is skipped per `D3-020`, so the report is the final evaluation document.
 
-**Evidence:** [`reports/Business_Insights_Report.pdf`](reports/Business_Insights_Report.pdf), [`evidence/business_insights_report_20261201T180943Z.md`](evidence/business_insights_report_20261201T180943Z.md), `scripts/generate_business_insights_report.py`
+**Evidence:** [`reports/Business_Insights_Report.pdf`](reports/Business_Insights_Report.pdf), [`evidence/business_insights_report_20261201T194409Z.md`](evidence/business_insights_report_20261201T194409Z.md), `scripts/generate_business_insights_report.py`
 
 **If asked, say:** "The report is evidence-generated, not hand-written; every headline number is traceable to a stored query or check, and the conclusion is to expand coverage before making operational claims."
 
@@ -292,7 +292,7 @@ Power BI Desktop with the PostgreSQL connector, manual refresh, no auto date/tim
 - Added the release-notes template and artifact layout READMEs.
 - Ran a dry run: `PASS_WITH_PENDING` (only the indexing report and evidence files existed at the time; BI files were honestly reported missing).
 - Ran the non-strict workflow on `main`: **run 44871649279 passed** at `01a5ccb`, producing a 20.1 KB release bundle.
-- Post-report dry run `2026-12-01T18:19:19Z` returned `PASS_WITH_PENDING`: the report is present and scanned clean, `final_presentation` is `SKIPPED` per `D3-017`, and only the PBIX, screenshots PDF, and release notes are missing.
+- Post-report dry run `2026-12-01T19:44:19Z` returned `PASS_WITH_PENDING`: the report is present and scanned clean, `final_presentation` is `SKIPPED` per `D3-020`, and only the PBIX, screenshots PDF, and release notes are missing.
 
 **Why**
 
@@ -306,7 +306,7 @@ Owner: Member A. Reviewers: Members D and E.
 
 Manual GitHub Actions dispatch, no database connection, no `warehouse` secrets for packaging. Strict mode is reserved for the final release run.
 
-**Evidence:** [`evidence/packaging_dryrun_20261201T181919Z.md`](evidence/packaging_dryrun_20261201T181919Z.md), `Phase3/scripts/package_artifacts.py`, `Phase3/templates/RELEASE_NOTES.md`
+**Evidence:** [`evidence/packaging_dryrun_20261201T194418Z.md`](evidence/packaging_dryrun_20261201T194418Z.md), `Phase3/scripts/package_artifacts.py`, `Phase3/templates/RELEASE_NOTES.md`
 
 **If asked, say:** "The packaging run on `main` is green, and the script refuses to commit oversized or secret-bearing files."
 
@@ -429,12 +429,12 @@ All values come from the recorded evidence snapshot (data as-of 2026-11-13; anal
 
 - DONE: WP-P3-00, 01, 02, 03, 04, 05, 09, and optional H2.
 - Dashboard WP-P3-06: PBIP source built; PBIX and screenshots PDF remain uncommitted.
-- WP-P3-07 insights report: `READY_FOR_REVIEW` (`reports/Business_Insights_Report.pdf`; evidence `evidence/business_insights_report_20261201T180943Z.md`).
-- WP-P3-08 final presentation: `CANCELLED` per `D3-017`; no deck is required.
+- WP-P3-07 insights report: `READY_FOR_REVIEW` (`reports/Business_Insights_Report.pdf`; evidence `evidence/business_insights_report_20261201T194409Z.md`).
+- WP-P3-08 final presentation: `CANCELLED` per `D3-020`; no deck is required.
 - NOT_STARTED: WP-P3-10 release acceptance, optional H1/H3/H4.
 - Human follow-up: `H3-009` final `--strict` packaging and `Phase3/RELEASE_NOTES.md`.
 
-**How to answer honestly:** "The analytical, view, optimization, and packaging work is complete. The dashboard source and final business insights report are ready; the remaining formal steps are the PBIX/screenshots, the final strict packaging run, and the human release sign-off. The final presentation is skipped per D3-017."
+**How to answer honestly:** "The analytical, view, optimization, and packaging work is complete. The dashboard source and final business insights report are ready; the remaining formal steps are the PBIX/screenshots, the final strict packaging run, and the human release sign-off. The final presentation is skipped per D3-020."
 
 Do not claim the repo contains files it does not contain. Point to the local artifacts and the canonical record.
 
@@ -448,8 +448,8 @@ Do not claim the repo contains files it does not contain. Point to the local art
 | Gold views verify + reconciliation (`DQ3-A-001 PASS`) | [`evidence/gold_views_20261118T113454Z.md`](evidence/gold_views_20261118T113454Z.md) |
 | Indexing report | [`reports/Indexing_Report.pdf`](reports/Indexing_Report.pdf) |
 | Business insights report | [`reports/Business_Insights_Report.pdf`](reports/Business_Insights_Report.pdf) |
-| Business insights report evidence | [`evidence/business_insights_report_20261201T180943Z.md`](evidence/business_insights_report_20261201T180943Z.md) |
-| Packaging dry run (post-report) | [`evidence/packaging_dryrun_20261201T181919Z.md`](evidence/packaging_dryrun_20261201T181919Z.md) |
+| Business insights report evidence | [`evidence/business_insights_report_20261201T194409Z.md`](evidence/business_insights_report_20261201T194409Z.md) |
+| Packaging dry run (post-report) | [`evidence/packaging_dryrun_20261201T194418Z.md`](evidence/packaging_dryrun_20261201T194418Z.md) |
 | Source/licence/staging audit | [`evidence/member_b_source_staging_audit.md`](evidence/member_b_source_staging_audit.md) |
 | Review sign-offs | [`evidence/member_b_review_signoffs.md`](evidence/member_b_review_signoffs.md) |
 | Dashboard specification | [`docs/14_power_bi_dashboard_spec.md`](docs/14_power_bi_dashboard_spec.md) |
@@ -492,7 +492,7 @@ python Phase3/scripts/package_artifacts.py --dry-run
 7. **Final report** — open `Business_Insights_Report.pdf`; show the decision brief, traceability appendix, and limits page ([§7](#7-power-bi-dashboard-wp-p3-06)).
 8. **Trust** — show DQ checks, limitations, and the reader role ([§9](#9-data-quality-coverage-and-limitations)).
 9. **Release** — show the green packaging run and size guard ([§8](#8-ci-and-release-packaging-wp-p3-09)).
-10. **Close** — state what remains honestly and note the presentation is skipped per `D3-017` ([§12](#12-what-remains-and-how-to-answer-status-questions)).
+10. **Close** — state what remains honestly and note the presentation is skipped per `D3-020` ([§12](#12-what-remains-and-how-to-answer-status-questions)).
 
 ---
 
@@ -504,5 +504,5 @@ python Phase3/scripts/package_artifacts.py --dry-run
 - Do not claim the indexes improved performance; they measured neutral and were not applied.
 - Do not claim the dashboard is real-time; refresh is manual.
 - Do not claim all 10 Phase 1 business questions are answered; 4 are partial, 1 screening-only, 5 not answerable.
-- Do not claim a final presentation was delivered; it is skipped per `D3-017`, and the business insights report is the final evaluation document.
+- Do not claim a final presentation was delivered; it is skipped per `D3-020`, and the business insights report is the final evaluation document.
 - Do not claim the repo contains BI binaries if it does not; point to the team-held artifacts and the record.

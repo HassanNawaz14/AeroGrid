@@ -80,7 +80,7 @@ DELIVERABLES: tuple[Deliverable, ...] = (
         "final_presentation", "Final presentation (PPTX)", "WP-P3-08", "E",
         ("Phase3/deliverables/Final_Presentation.pptx",),
         required=False, skipped=True,
-        skip_reason="D3-017: final presentation skipped; the business insights report is the final evaluation document",
+        skip_reason="D3-020: final presentation skipped; the business insights report is the final evaluation document",
     ),
     Deliverable(
         "release_notes", "Release notes", "WP-P3-09", "A",

@@ -34,7 +34,7 @@ A work package is `DONE` only when all of the following hold:
 - Retail brief names are used as real view names (mapping rule `D3-004` broken).
 - A claim in the insights report cannot be re-run from its citation.
 - The skipped presentation is reported as a missing required artifact instead of the
-  recorded `D3-017` skip.
+  recorded `D3-020` skip.
 - Documentation disagrees with the artifact and no decision reconciles them.
 
 ## Capacity rule

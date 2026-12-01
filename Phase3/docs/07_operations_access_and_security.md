@@ -20,7 +20,7 @@ access model is unchanged and remains authoritative for the warehouse.
    it like a derived artifact and keep it under the size guard (`D3-008`).
 2. **Artifact handling.** `.sql` files live in Git. `.pdf`/`.pbix` deliverables are
    committed if < 10 MB each; larger files are published as GitHub Actions
-   artifacts instead of being committed. The skipped final presentation (`D3-017`)
+   artifacts instead of being committed. The skipped final presentation (`D3-020`)
    has no artifact and is not treated as missing.
 3. **Packaging.** `Phase3/scripts/package_artifacts.py` enforces `D3-008` for the
    release (`D3-015`). Files under 10 MiB go to the `bundle` artifact; files of 10 MiB

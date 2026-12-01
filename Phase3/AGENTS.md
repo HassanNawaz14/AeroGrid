@@ -68,7 +68,7 @@ The first response after receiving a Phase 3 task must state:
 All graded BI deliverables — the Power BI dashboard (`.pbix`), dashboard
 screenshots, and business insights report — belong to **one owner** (Member E; see
 [docs/08_team_work_division.md](docs/08_team_work_division.md)). The final
-presentation is skipped per `D3-017`; the business insights report is the final
+presentation is skipped per `D3-020`; the business insights report is the final
 evaluation document. Other members review; only Member E authors BI artifacts.
 Member A owns CI plumbing (workflows, artifact packaging), not BI content.
 

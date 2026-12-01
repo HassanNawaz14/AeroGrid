@@ -19,7 +19,7 @@ that produces it.
   PBIX and screenshots PDF are not yet on disk. WP-P3-07 (Business insights report)
   is `READY_FOR_REVIEW`: `reports/Business_Insights_Report.pdf` is a 13-page PDF
   generated from recorded evidence on 2026-12-01. WP-P3-08 (Final presentation) is
-  `CANCELLED` per `D3-017`; the report is the final evaluation document. WP-P3-09
+  `CANCELLED` per `D3-020`; the report is the final evaluation document. WP-P3-09
   (CI packaging + artifacts, Member A) is `DONE`: the artifact layout, the `D3-008`
   packaging script and workflow, and the release-notes template are in place,
   workflow run 44871649279 passed on `main`, and the D/E reviews are recorded.
@@ -38,7 +38,7 @@ that produces it.
 | Query optimization: EXPLAIN ANALYZE before/after, indexes | WP-P3-05 |
 | Power BI dashboard (3 pages: executive, detailed, decision) | WP-P3-06 |
 | Business insights report + decision narrative | WP-P3-07 (final evaluation document) |
-| Final presentation | WP-P3-08 — `SKIPPED` per `D3-017` |
+| Final presentation | WP-P3-08 — `SKIPPED` per `D3-020` |
 | Release packaging | WP-P3-09, WP-P3-10 |
 
 Marks: analytical SQL 10, OLAP 5, dashboard 10, business insights 5 (total 30%).

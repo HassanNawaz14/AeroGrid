@@ -68,11 +68,11 @@ def test_final_presentation_is_skipped_not_missing(tmp_path: Path) -> None:
     assert presentation["status"] == "SKIPPED"
     assert presentation["required"] is False
     assert presentation["skipped"] is True
-    assert "D3-017" in presentation["skip_reason"]
+    assert "D3-020" in presentation["skip_reason"]
     assert "final_presentation" not in manifest["missing_required"]
     rendered = pkg.render_markdown(manifest)
     assert "Skipped by decision" in rendered
-    assert "D3-017" in rendered
+    assert "D3-020" in rendered
 
 
 def test_skipped_presentation_file_is_not_packaged(tmp_path: Path) -> None:
