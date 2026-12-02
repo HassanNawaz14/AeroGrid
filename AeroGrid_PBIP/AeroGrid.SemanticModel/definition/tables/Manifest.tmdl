@@ -1,0 +1,84 @@
+table Manifest
+	lineageTag: 05ae1c68-d771-575a-bc14-ed3f37b9e7c1
+
+	column source_manifest_id
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 3265dd6e-06ef-59c2-b2cf-2643805dbd7b
+		summarizeBy: none
+		sourceColumn: source_manifest_id
+
+	column source_name
+		dataType: string
+		lineageTag: 73c6833b-79de-5a65-9de7-e514f4675803
+		summarizeBy: none
+		sourceColumn: source_name
+
+	column source_url
+		dataType: string
+		lineageTag: 72a7b3c7-d24f-5b46-9679-e5b6674f8c58
+		summarizeBy: none
+		sourceColumn: source_url
+
+	column license_name
+		dataType: string
+		lineageTag: af70b090-5930-5e47-a367-61f837495b63
+		summarizeBy: none
+		sourceColumn: license_name
+
+	column attribution
+		dataType: string
+		lineageTag: 24978563-ee95-5358-8503-9a95234f3720
+		summarizeBy: none
+		sourceColumn: attribution
+
+	column fetched_at
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:mm:ss
+		lineageTag: 729f96db-2ee3-58e7-b35f-f50c30b66b66
+		summarizeBy: none
+		sourceColumn: fetched_at
+
+	column file_name
+		dataType: string
+		lineageTag: 2f032a93-a616-51d1-813e-d31c480d4e2a
+		summarizeBy: none
+		sourceColumn: file_name
+
+	column byte_size
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 5a02a6cc-a870-57b4-8a7f-dba62d48aeba
+		summarizeBy: none
+		sourceColumn: byte_size
+
+	column sha256
+		dataType: string
+		lineageTag: 4e70152b-b1f5-553c-944e-9ad883ff8a97
+		summarizeBy: none
+		sourceColumn: sha256
+
+	column content_type
+		dataType: string
+		lineageTag: 79d8d061-e585-5fa2-8622-2b9f4eddfd17
+		summarizeBy: none
+		sourceColumn: content_type
+
+	column source_version
+		dataType: string
+		lineageTag: 45d39c72-898e-5087-851d-fb3836865622
+		summarizeBy: none
+		sourceColumn: source_version
+
+	partition Manifest = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase, [Query="SELECT source_manifest_id, source_name, source_url, license_name, attribution, fetched_at, file_name, byte_size, sha256, content_type, source_version FROM project_staging.source_manifest"]),
+				    Utc = Table.TransformColumns(Source, {{"fetched_at", fnToUtc, type datetime}}),
+				    Typed = Table.TransformColumnTypes(Utc, {{"source_manifest_id", Int64.Type}, {"source_name", type text}, {"source_url", type text}, {"license_name", type text}, {"attribution", type text}, {"file_name", type text}, {"byte_size", Int64.Type}, {"sha256", type text}, {"content_type", type text}, {"source_version", type text}, {"fetched_at", type datetime}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

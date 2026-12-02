@@ -1,0 +1,61 @@
+table RejectSummary
+	lineageTag: f9a1a3fa-7569-58c1-9d07-60fbde4aebef
+
+	column etl_run_id
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 8185ff47-d28c-52c9-b710-097dd0a76b91
+		summarizeBy: none
+		sourceColumn: etl_run_id
+
+	column source_system
+		dataType: string
+		lineageTag: 245d0a91-0423-5efb-81c1-93bac190c6b7
+		summarizeBy: none
+		sourceColumn: source_system
+
+	column reason_code
+		dataType: string
+		lineageTag: 31632ec2-8f49-5f6b-bd79-b76d40941dab
+		summarizeBy: none
+		sourceColumn: reason_code
+
+	column reject_count
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 256c8ab7-e732-58c9-a837-a6da6f3982b2
+		summarizeBy: none
+		sourceColumn: reject_count
+
+	column first_reject_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:mm:ss
+		lineageTag: 39378e80-7224-5ade-a550-88ab4377b486
+		summarizeBy: none
+		sourceColumn: first_reject_ts
+
+	column last_reject_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:mm:ss
+		lineageTag: 5a612931-8c2c-5c94-b31d-a63f2dcacdde
+		summarizeBy: none
+		sourceColumn: last_reject_ts
+
+	column is_latest_run
+		dataType: boolean
+		lineageTag: 81c1818f-6c11-5140-a103-c62945374ec5
+		summarizeBy: none
+		sourceColumn: is_latest_run
+
+	partition RejectSummary = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase, [Query="SELECT s.etl_run_id, s.source_system, s.reason_code, COUNT(*)::bigint AS reject_count, MIN(s.created_at) AS first_reject_ts, MAX(s.created_at) AS last_reject_ts, (s.etl_run_id = (SELECT r.etl_run_id FROM project_staging.etl_run_log r WHERE r.status = 'SUCCESS' AND EXISTS (SELECT 1 FROM project_staging.dq_result d WHERE d.etl_run_id = r.etl_run_id) ORDER BY r.etl_run_id DESC LIMIT 1)) AS is_latest_run FROM project_staging.stg_reject s GROUP BY s.etl_run_id, s.source_system, s.reason_code"]),
+				    Utc = Table.TransformColumns(Source, {{"first_reject_ts", fnToUtc, type datetime}, {"last_reject_ts", fnToUtc, type datetime}}),
+				    Typed = Table.TransformColumnTypes(Utc, {{"etl_run_id", Int64.Type}, {"source_system", type text}, {"reason_code", type text}, {"reject_count", Int64.Type}, {"is_latest_run", type logical}, {"first_reject_ts", type datetime}, {"last_reject_ts", type datetime}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

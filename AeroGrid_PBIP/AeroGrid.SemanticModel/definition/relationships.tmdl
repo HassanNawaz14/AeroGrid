@@ -1,0 +1,84 @@
+relationship a81ee68d-eb81-54ff-b9c1-73696171bb1c
+	fromColumn: Monthly.site_key
+	toColumn: Site.site_key
+
+relationship 7df8be1f-f12d-5fe4-b008-f4f129c7c4d3
+	fromColumn: Monthly.month_utc
+	toColumn: Month.MonthStart
+
+relationship fc5e0be3-fbc3-5496-b0e5-519c523a3428
+	fromColumn: HourlyGrid.time_key
+	toColumn: Time.time_key
+
+relationship 8fd2716e-9c25-5d82-b6aa-fb439d945eca
+	fromColumn: HourlyGrid.site_key
+	toColumn: Site.site_key
+
+relationship 92e7c8f5-5d29-553d-a176-dfb4d701fa0a
+	fromColumn: HourlyGrid.grid_key
+	toColumn: Grid.grid_key
+
+relationship 37c95bad-b706-5818-83ff-37f648f8a7a7
+	fromColumn: Occupancy.time_key
+	toColumn: Time.time_key
+
+relationship 677e6117-10fd-532e-bdb6-3f11b056dcb8
+	fromColumn: Occupancy.site_key
+	toColumn: Site.site_key
+
+relationship 5d40c49c-1f9b-5ebb-84c6-9b5ca95e86b6
+	fromColumn: Occupancy.grid_key
+	toColumn: Grid.grid_key
+
+relationship 2ca1bf99-438b-5931-b9ef-0d47d3565661
+	fromColumn: PeakHours.site_key
+	toColumn: Site.site_key
+
+relationship a6715d75-9854-5b1b-9f42-2cb9c09bae0c
+	fromColumn: Corridor.site_key
+	toColumn: Site.site_key
+
+relationship f0934585-d1a9-5294-b87d-f6e06e9804cd
+	fromColumn: Corridor.grid_key
+	toColumn: Grid.grid_key
+
+relationship 5f75b429-3781-52cb-bf15-ff89b38a3518
+	fromColumn: Candidate.site_key
+	toColumn: Site.site_key
+
+relationship ea97fc4c-0863-5f09-8ce5-dd3363a3c7b9
+	fromColumn: Candidate.grid_key
+	toColumn: Grid.grid_key
+
+relationship 8d6e5b2c-fd57-57cf-b861-56343b4c7c51
+	fromColumn: WeatherOps.site_key
+	toColumn: Site.site_key
+
+relationship c781bf01-7d54-52a2-99de-78c1f9af57e6
+	fromColumn: Vehicle.source_system
+	toColumn: SourceDim.source_system
+
+relationship 9a3434d7-cfe8-51f3-9e4b-92546ad325de
+	fromColumn: Source.source_system
+	toColumn: SourceDim.source_system
+
+relationship d34418fa-27c3-5b6a-80b3-1a0d9dd88e9e
+	fromColumn: Time.date_utc
+	toColumn: Date.Date
+
+relationship bf1db90b-6f34-5200-af6e-5de2576889f5
+	fromColumn: Time.hour_band
+	toColumn: HourBand.Band
+
+relationship 4b757fcd-5bc6-54ef-827d-8710d8196461
+	fromColumn: DQ.etl_run_id
+	toColumn: Run.etl_run_id
+
+relationship 0b593a7d-e289-5f95-a5d3-dd44a9b20e1a
+	fromColumn: RejectSummary.etl_run_id
+	toColumn: Run.etl_run_id
+
+relationship c8e412a9-0f81-4b35-a1a7-94d3f58e21c3
+	fromColumn: DQ.check_id
+	toColumn: DqNotes.check_id
+

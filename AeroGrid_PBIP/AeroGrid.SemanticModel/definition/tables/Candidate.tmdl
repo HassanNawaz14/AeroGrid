@@ -1,0 +1,98 @@
+table Candidate
+	lineageTag: 0e229d4f-c076-5045-8a49-763f0fbc8bd1
+
+	column screening_rank_within_site
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 42d5dc38-b703-5ffe-bd5e-ffb94a890acc
+		summarizeBy: none
+		sourceColumn: screening_rank_within_site
+
+	column site_key
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 4a0a9ce0-878c-59bd-ab22-26e28ca310fb
+		summarizeBy: none
+		sourceColumn: site_key
+
+	column site_code
+		dataType: string
+		lineageTag: ac79e2e3-7552-5f30-90f2-7f96627c9d1d
+		summarizeBy: none
+		sourceColumn: site_code
+
+	column grid_key
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 3d9629d5-b796-5473-a492-704d187f7079
+		summarizeBy: none
+		sourceColumn: grid_key
+
+	column grid_cell_id
+		dataType: string
+		lineageTag: df985d11-1647-5e0e-a726-eab0b0fa1bcd
+		summarizeBy: none
+		sourceColumn: grid_cell_id
+
+	column grid_center_lat
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 077eb905-35e4-5324-a444-62dfd7b78475
+		summarizeBy: none
+		sourceColumn: grid_center_lat
+
+	column grid_center_lon
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 69f20c49-ced8-5048-ad84-8ebc1f0acd2b
+		summarizeBy: none
+		sourceColumn: grid_center_lon
+
+	column observed_cell_hours
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 1f491ecb-6bda-520e-975d-5b0fda374838
+		summarizeBy: none
+		sourceColumn: observed_cell_hours
+
+	column avg_hourly_active_vehicles
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: ffce2e7d-312c-5aab-84fa-dd2fe5dead9a
+		summarizeBy: none
+		sourceColumn: avg_hourly_active_vehicles
+
+	column peak_hourly_active_vehicles
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 1e7dab3a-a6a5-5e94-a217-f5e80985c2be
+		summarizeBy: none
+		sourceColumn: peak_hourly_active_vehicles
+
+	column detected_encounters
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 9ca7485e-347a-53d2-aba4-3747ea4cfa82
+		summarizeBy: none
+		sourceColumn: detected_encounters
+
+	column limitation
+		dataType: string
+		lineageTag: cfd2059b-e7ce-5aaf-a32d-4f7e432070fc
+		summarizeBy: none
+		sourceColumn: limitation
+
+	partition Candidate = m
+		mode: import
+		source =
+				let
+				    Source = PgDb,
+				    Nav = Source{[Schema="project_reporting",Item="vw_candidate_corridor_cells"]}[Data],
+				    Typed = Table.TransformColumnTypes(Nav, {{"screening_rank_within_site", Int64.Type}, {"site_key", Int64.Type}, {"site_code", type text}, {"grid_key", Int64.Type}, {"grid_cell_id", type text}, {"grid_center_lat", type number}, {"grid_center_lon", type number}, {"observed_cell_hours", Int64.Type}, {"avg_hourly_active_vehicles", type number}, {"peak_hourly_active_vehicles", Int64.Type}, {"detected_encounters", Int64.Type}, {"limitation", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

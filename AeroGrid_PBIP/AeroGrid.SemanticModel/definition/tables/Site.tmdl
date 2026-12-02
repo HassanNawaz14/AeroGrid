@@ -1,0 +1,38 @@
+table Site
+	lineageTag: 8a3e5db3-3056-58a5-a9b2-bb4417148542
+
+	column site_key
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 2e16e301-507e-5d7f-92bb-78d7b5994ea9
+		summarizeBy: none
+		sourceColumn: site_key
+
+	column site_code
+		dataType: string
+		lineageTag: 465fa3c1-178d-591d-87b7-7d6b49930e64
+		summarizeBy: none
+		sourceColumn: site_code
+
+	column site_name
+		dataType: string
+		lineageTag: b51aa2f0-3f40-5590-a16f-60f880caa73f
+		summarizeBy: none
+		sourceColumn: site_name
+
+	partition Site = m
+		mode: import
+		source =
+				let
+				    Source = PgDb,
+				    Nav = Source{[Schema="project_dw",Item="dim_site"]}[Data],
+				    Post = Table.SelectRows(Nav, each [site_key] > 0),
+				    Typed = Table.TransformColumnTypes(Post, {{"site_key", Int64.Type}, {"site_code", type text}, {"site_name", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

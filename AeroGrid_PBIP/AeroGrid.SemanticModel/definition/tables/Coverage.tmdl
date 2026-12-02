@@ -1,0 +1,159 @@
+table Coverage
+	lineageTag: 1018132a-dabd-586f-91fa-9a66467eefea
+
+	column tracking_positions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: d77a8611-b31b-569e-991b-7898b5c160a1
+		summarizeBy: none
+		sourceColumn: tracking_positions
+
+	column unknown_site_positions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: c4747ab9-e4cf-590d-99a7-589253946627
+		summarizeBy: none
+		sourceColumn: unknown_site_positions
+
+	column unknown_vehicle_positions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 795b23d8-f8e3-5265-a073-3937d89e4e3f
+		summarizeBy: none
+		sourceColumn: unknown_vehicle_positions
+
+	column unknown_grid_positions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: e66bbe10-9b3e-5802-b70d-37a9b2f6e769
+		summarizeBy: none
+		sourceColumn: unknown_grid_positions
+
+	column unknown_weather_positions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4f1116bd-ef50-589d-82da-5e7812e3951a
+		summarizeBy: none
+		sourceColumn: unknown_weather_positions
+
+	column journeys_observed
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 949214de-4866-5a2b-85a3-0d35dba05626
+		summarizeBy: none
+		sourceColumn: journeys_observed
+
+	column unknown_vehicle_journeys
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 14f6355f-0efb-5950-a7ba-836b16b7b7cf
+		summarizeBy: none
+		sourceColumn: unknown_vehicle_journeys
+
+	column unknown_site_journeys
+		dataType: int64
+		formatString: #,##0
+		lineageTag: d0741833-b487-5226-b6e2-ddda79c63fc1
+		summarizeBy: none
+		sourceColumn: unknown_site_journeys
+
+	column occupied_cell_hours
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 9c49c2ab-d55e-5510-875a-4a6346fe1f54
+		summarizeBy: none
+		sourceColumn: occupied_cell_hours
+
+	column unknown_grid_occupancy_rows
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 3f0db97c-28ea-54ee-8d03-82a3cacb3f49
+		summarizeBy: none
+		sourceColumn: unknown_grid_occupancy_rows
+
+	column detected_encounters
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f54e4b54-31c0-5736-9c04-e49301cfc9db
+		summarizeBy: none
+		sourceColumn: detected_encounters
+
+	column real_sites
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4c4c380c-648b-5cc8-8b1c-9fa040eb63d4
+		summarizeBy: none
+		sourceColumn: real_sites
+
+	column real_vehicles
+		dataType: int64
+		formatString: #,##0
+		lineageTag: af3ba265-15ec-5156-971a-aaf4215a310a
+		summarizeBy: none
+		sourceColumn: real_vehicles
+
+	column real_grid_cells
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 8abb5642-3f97-54e2-8504-1eab289e04d1
+		summarizeBy: none
+		sourceColumn: real_grid_cells
+
+	column real_hour_members
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 50b65f6b-b1c0-5a6b-82b0-f30f200b773e
+		summarizeBy: none
+		sourceColumn: real_hour_members
+
+	column first_event_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:mm:ss
+		lineageTag: 63baa214-f91e-5ae8-ab52-a2c654beeab4
+		summarizeBy: none
+		sourceColumn: first_event_ts
+
+	column last_event_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:mm:ss
+		lineageTag: bbebe206-c4ee-564f-a2c8-26571d956a13
+		summarizeBy: none
+		sourceColumn: last_event_ts
+
+	column months_observed
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 23256e29-5551-5a0a-81ea-ad784fdf4da6
+		summarizeBy: none
+		sourceColumn: months_observed
+
+	column growth_coverage_note
+		dataType: string
+		lineageTag: ab12b360-463f-56e5-9d7b-f18a60f1cba9
+		summarizeBy: none
+		sourceColumn: growth_coverage_note
+
+	column tracking_coverage
+		dataType: string
+		lineageTag: 85e1e780-f452-585f-aec5-81b5f7a1afa9
+		summarizeBy: none
+		sourceColumn: tracking_coverage
+
+	column unknown_member_status
+		dataType: string
+		lineageTag: f5e5da82-6ba7-5e99-911d-da7e6da364e7
+		summarizeBy: none
+		sourceColumn: unknown_member_status
+
+	partition Coverage = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase, [Query="WITH tracking AS ( SELECT COUNT(*)::bigint AS tracking_positions, COUNT(*) FILTER (WHERE site_key <= 0)::bigint AS unknown_site_positions, COUNT(*) FILTER (WHERE vehicle_key <= 0)::bigint AS unknown_vehicle_positions, COUNT(*) FILTER (WHERE grid_key <= 0)::bigint AS unknown_grid_positions, COUNT(*) FILTER (WHERE weather_key <= 0)::bigint AS unknown_weather_positions, MIN(event_ts) AS first_event_ts, MAX(event_ts) AS last_event_ts, COUNT(DISTINCT date_trunc('month', event_ts AT TIME ZONE 'UTC')::date)::bigint AS months_observed FROM project_dw.fact_vehicle_tracking ), journeys AS ( SELECT COUNT(*)::bigint AS journeys_observed, COUNT(*) FILTER (WHERE vehicle_key <= 0)::bigint AS unknown_vehicle_journeys, COUNT(*) FILTER (WHERE site_key <= 0)::bigint AS unknown_site_journeys FROM project_dw.fact_flight_journey ), occupancy AS ( SELECT COUNT(*)::bigint AS occupied_cell_hours, COUNT(*) FILTER (WHERE grid_key <= 0)::bigint AS unknown_grid_occupancy_rows FROM project_dw.fact_airspace_occupancy ), encounters AS ( SELECT COUNT(*)::bigint AS detected_encounters FROM project_dw.fact_close_encounter ), dimensions AS ( SELECT (SELECT COUNT(*) FROM project_dw.dim_site WHERE site_key > 0)::bigint AS real_sites, (SELECT COUNT(*) FROM project_dw.dim_vehicle WHERE vehicle_key > 0)::bigint AS real_vehicles, (SELECT COUNT(*) FROM project_dw.dim_spatial_grid WHERE grid_key > 0)::bigint AS real_grid_cells, (SELECT COUNT(*) FROM project_dw.dim_time WHERE time_key > 0)::bigint AS real_hour_members ) SELECT t.tracking_positions, t.unknown_site_positions, t.unknown_vehicle_positions, t.unknown_grid_positions, t.unknown_weather_positions, j.journeys_observed, j.unknown_vehicle_journeys, j.unknown_site_journeys, o.occupied_cell_hours, o.unknown_grid_occupancy_rows, e.detected_encounters, d.real_sites, d.real_vehicles, d.real_grid_cells, d.real_hour_members, t.first_event_ts, t.last_event_ts, t.months_observed, CASE WHEN t.months_observed = 0 THEN 'NO_OBSERVED_MONTHS - missing coverage' WHEN t.months_observed = 1 THEN 'SINGLE_OBSERVED_MONTH - month-over-month growth cannot be computed until a second month is loaded' ELSE 'MULTI_MONTH_COVERAGE' END AS growth_coverage_note, CASE WHEN t.tracking_positions = 0 THEN 'ZERO - missing tracking coverage; not proof of no activity' ELSE 'OBSERVED' END AS tracking_coverage, CASE WHEN t.unknown_site_positions + t.unknown_vehicle_positions + o.unknown_grid_occupancy_rows = 0 THEN 'NO_UNKNOWN_MEMBERS_IN_KEY_MEASURES' ELSE 'UNKNOWN_MEMBERS_PRESENT - exclude from business averages; see counts' END AS unknown_member_status FROM tracking t CROSS JOIN journeys j CROSS JOIN occupancy o CROSS JOIN encounters e CROSS JOIN dimensions d"]),
+				    Utc = Table.TransformColumns(Source, {{"first_event_ts", fnToUtc, type datetime}, {"last_event_ts", fnToUtc, type datetime}}),
+				    Typed = Table.TransformColumnTypes(Utc, {{"tracking_positions", Int64.Type}, {"unknown_site_positions", Int64.Type}, {"unknown_vehicle_positions", Int64.Type}, {"unknown_grid_positions", Int64.Type}, {"unknown_weather_positions", Int64.Type}, {"journeys_observed", Int64.Type}, {"unknown_vehicle_journeys", Int64.Type}, {"unknown_site_journeys", Int64.Type}, {"occupied_cell_hours", Int64.Type}, {"unknown_grid_occupancy_rows", Int64.Type}, {"detected_encounters", Int64.Type}, {"real_sites", Int64.Type}, {"real_vehicles", Int64.Type}, {"real_grid_cells", Int64.Type}, {"real_hour_members", Int64.Type}, {"months_observed", Int64.Type}, {"growth_coverage_note", type text}, {"tracking_coverage", type text}, {"unknown_member_status", type text}, {"first_event_ts", type datetime}, {"last_event_ts", type datetime}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
