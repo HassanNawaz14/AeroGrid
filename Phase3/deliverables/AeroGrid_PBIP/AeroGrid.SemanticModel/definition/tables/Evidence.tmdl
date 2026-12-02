@@ -1,0 +1,58 @@
+table Evidence
+	lineageTag: fc73618c-3a62-5edf-94ba-ec10f2e86613
+
+	column evidence_id
+		dataType: string
+		lineageTag: f03340c9-f017-5230-9f65-bcda5274331d
+		summarizeBy: none
+		sourceColumn: evidence_id
+
+	column captured_at_utc
+		dataType: string
+		lineageTag: f7ec3961-fa72-5ed2-9c72-8b8a88971ac0
+		summarizeBy: none
+		sourceColumn: captured_at_utc
+
+	column evidence
+		dataType: string
+		lineageTag: d8f2ba8d-5c90-5488-8f36-6993d6f6e70c
+		summarizeBy: none
+		sourceColumn: evidence
+
+	column value
+		dataType: string
+		lineageTag: c1a45eb5-f8c7-5a00-ab3f-5d6d2ae2eee3
+		summarizeBy: none
+		sourceColumn: value
+
+	column status
+		dataType: string
+		lineageTag: a59cbc12-55fd-53b4-b11f-9617d4693af6
+		summarizeBy: none
+		sourceColumn: status
+
+	column source
+		dataType: string
+		lineageTag: 1f367573-34fd-595c-859c-bdc2839cfe0c
+		summarizeBy: none
+		sourceColumn: source
+
+	partition Evidence = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [evidence_id = text, captured_at_utc = text, evidence = text, value = text, status = text, source = text], {
+				        {"WP11_RUN", "2026-11-13", "WP-11 apply run (etl_run_id=11, SUCCESS, 35 s)", "43502710978", "RECORDED", "Phase2/PROGRESS.md"},
+				        {"READER_PROOF", "2026-11-13", "Reader-role proof recorded via H3-005 / WP-11 apply; per-member proof H-017 still open", "PASS", "RECORDED", "Phase2/PROGRESS.md"},
+				        {"DB_SIZE_MIB", "2026-11-18", "Database size after WP-P3-05 verify (MiB)", "71.78", "RECORDED", "Phase3/PROGRESS.md"},
+				        {"INDEX_VERDICT", "2026-11-18", "Index candidates measured; none applied; 992 KiB avoided", "3 NEUTRAL; 0 applied", "RECORDED", "Phase3/reports/Indexing_Report.pdf"},
+				        {"GOLD_RECONCILIATION", "2026-11-18T11:34:54Z", "Gold-view reconciliation (DQ3-A-001); apply recorded via H3-005", "3/3 PASS", "RECORDED", "Phase3/evidence/gold_views_20261118T113454Z.md"},
+				        {"CUM_REJECT_LEDGER", "2026-11-13", "Cumulative reject ledger across runs (418 prior + 160); not run 11 (L-006)", "578", "RECORDED", "Phase2/PROGRESS.md"},
+				        {"ANALYTICS_CAPTURE", "2026-11-18T11:01:37Z", "Analytics evidence capture", "analytics_run_20261118T110136Z", "RECORDED", "Phase3/evidence/analytics_run_20261118T110136Z.md"},
+				        {"ROBUSTNESS_RERUN", "open", "Second-apply idempotency proof (H-018) not yet recorded", "OPEN", "OPEN", "Phase2/PROGRESS.md"}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

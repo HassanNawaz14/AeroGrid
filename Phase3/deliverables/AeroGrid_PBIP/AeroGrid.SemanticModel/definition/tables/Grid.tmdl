@@ -1,0 +1,51 @@
+table Grid
+	lineageTag: f591b70d-4bf5-504b-83ce-8496b57c7a04
+
+	column grid_key
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 5f144440-fc0c-50e0-a277-6365e8c3fda9
+		summarizeBy: none
+		sourceColumn: grid_key
+
+	column grid_cell_id
+		dataType: string
+		lineageTag: a1b49d75-1b84-589c-bf31-1b2f7255df9d
+		summarizeBy: none
+		sourceColumn: grid_cell_id
+
+	column site_key
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: dd4bd0d0-8081-5df3-9549-f422b7452984
+		summarizeBy: none
+		sourceColumn: site_key
+
+	column lat_bin
+		dataType: double
+		formatString: 0.00
+		lineageTag: c26ef6f0-ff48-5014-96a9-872d6ad64b91
+		summarizeBy: none
+		sourceColumn: lat_bin
+
+	column lon_bin
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8ff48e96-df9b-520a-98e1-83ceaa1c6092
+		summarizeBy: none
+		sourceColumn: lon_bin
+
+	partition Grid = m
+		mode: import
+		source =
+				let
+				    Source = PgDb,
+				    Nav = Source{[Schema="project_dw",Item="dim_spatial_grid"]}[Data],
+				    Typed = Table.TransformColumnTypes(Nav, {{"grid_key", Int64.Type}, {"grid_cell_id", type text}, {"site_key", Int64.Type}, {"lat_bin", type number}, {"lon_bin", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

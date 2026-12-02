@@ -1,0 +1,70 @@
+table IndexEvidence
+	lineageTag: e94db9f0-a7de-5d56-83d0-a862d3f8e0fc
+
+	column candidate_id
+		dataType: string
+		lineageTag: 2703fdb2-46c8-5cdb-a685-3453e6414884
+		summarizeBy: none
+		sourceColumn: candidate_id
+
+	column query_id
+		dataType: string
+		lineageTag: 64f77aeb-3c08-5115-8357-808d78914710
+		summarizeBy: none
+		sourceColumn: query_id
+
+	column before_ms
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: c9294111-c5a5-5b3d-8bec-239ac0104c34
+		summarizeBy: none
+		sourceColumn: before_ms
+
+	column after_ms
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: f18d1585-fe5f-5e70-be1c-3fbab06c4409
+		summarizeBy: none
+		sourceColumn: after_ms
+
+	column cost_before
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 4787f351-0977-5668-b413-ed4a862d2ae2
+		summarizeBy: none
+		sourceColumn: cost_before
+
+	column cost_after
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: ee58eba8-da75-51dc-808a-a6ce06d3b385
+		summarizeBy: none
+		sourceColumn: cost_after
+
+	column index_kib
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: b75f56d5-24d1-5ab3-9485-9451b42f672d
+		summarizeBy: none
+		sourceColumn: index_kib
+
+	column verdict
+		dataType: string
+		lineageTag: 3a3cf5fd-5551-56bc-9a61-0cdbf7b96f75
+		summarizeBy: none
+		sourceColumn: verdict
+
+	partition IndexEvidence = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [candidate_id = text, query_id = text, before_ms = number, after_ms = number, cost_before = number, cost_after = number, index_kib = number, verdict = text], {
+				        {"IC-1", "OQ-P3-05-01", 28.927, 29.064, 5683.16, 5683.16, 488, "NEUTRAL"},
+				        {"IC-2", "OQ-P3-05-02", 32.055, 32.24, 11359.07, 11359.07, 488, "NEUTRAL"},
+				        {"IC-3", "OQ-P3-05-03", 33.101, 33.22, 9347.77, 9347.77, 16, "NEUTRAL"}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

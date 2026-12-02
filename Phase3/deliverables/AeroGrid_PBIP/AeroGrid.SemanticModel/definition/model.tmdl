@@ -1,0 +1,52 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["_Measures","KPI","Coverage","Monthly","MonthlySimple","Vehicle","Source","HourlyGrid","Occupancy","PeakHours","Corridor","Candidate","WeatherOps","EncounterDaily","EncounterTypes","Restriction","Site","Time","HourBand","Grid","DQ","Run","Manifest","RejectSummary","QuestionScorecard","Evidence","IndexEvidence","EtlCoverage","DqNotes","Actions","KpiDictionary","Traceability","Robustness","PgServer","PgDatabase","PgDb","fnToUtc"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table _Measures
+ref table KPI
+ref table Coverage
+ref table Monthly
+ref table MonthlySimple
+ref table Vehicle
+ref table Source
+ref table HourlyGrid
+ref table Occupancy
+ref table PeakHours
+ref table Corridor
+ref table Candidate
+ref table WeatherOps
+ref table EncounterDaily
+ref table EncounterTypes
+ref table Restriction
+ref table Site
+ref table Time
+ref table Date
+ref table Month
+ref table SourceDim
+ref table HourBand
+ref table Grid
+ref table DQ
+ref table Run
+ref table Manifest
+ref table RejectSummary
+ref table QuestionScorecard
+ref table Evidence
+ref table IndexEvidence
+ref table EtlCoverage
+ref table DqNotes
+ref table Actions
+ref table KpiDictionary
+ref table Traceability
+ref table Robustness
+

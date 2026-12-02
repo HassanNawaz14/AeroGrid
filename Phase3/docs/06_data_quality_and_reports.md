@@ -29,7 +29,7 @@ evidence reports.
 |---|---|---|
 | Indexing report (PDF) | Query, before plan + time/cost, index DDL, after plan + time/cost, conclusion; capacity note | WP-P3-05 |
 | Dashboard screenshots (PDF) | One page per dashboard page, capture date, data-as-of timestamp | WP-P3-06 |
-| Business insights report (PDF) | Decision narrative, each claim with its query citation and check ID, coverage labels, recommended actions | WP-P3-07 |
+| Business insights report (PDF) | Final evaluation document: decision narrative, each claim with its query citation and check ID, coverage labels, recommended actions | WP-P3-07 |
 
 Reports are generated from stored results and recorded queries, never from
 hard-coded claims. A number in a PDF must be reproducible by re-running its query.

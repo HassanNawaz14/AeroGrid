@@ -1,0 +1,21 @@
+table SourceDim
+	lineageTag: 73b5d466-d89f-5555-b725-31f3bb2a02d4
+
+	column source_system
+		lineageTag: 276bfbc3-e8e6-5b67-8032-9a3c809a48cb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [source_system]
+
+	column source_category
+		lineageTag: 288f99ee-97fa-5d88-a26a-d5cfe224844c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [source_category]
+
+	partition SourceDim = calculated
+		mode: import
+		source = SELECTCOLUMNS ( SUMMARIZE ( 'Source', 'Source'[source_system], 'Source'[source_category] ), "source_system", 'Source'[source_system], "source_category", 'Source'[source_category] )
+
+	annotation PBI_ResultType = Table
+

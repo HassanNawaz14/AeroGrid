@@ -1,0 +1,190 @@
+table KPI
+	lineageTag: 8c64f6ed-eba7-5e26-a4d9-4aebb832cbb0
+
+	column tracking_positions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: a66072f0-fb1f-5f32-aca0-4eab89127ca0
+		summarizeBy: none
+		sourceColumn: tracking_positions
+
+	column distinct_vehicles
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 0a782c74-80fc-5690-bd4b-d7b28746990a
+		summarizeBy: none
+		sourceColumn: distinct_vehicles
+
+	column avg_altitude_msl_ft
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 3c4c4fbc-b062-5166-a3ae-a0c6df36050a
+		summarizeBy: none
+		sourceColumn: avg_altitude_msl_ft
+
+	column avg_ground_speed_kts
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 31444fae-c4ba-5018-874e-ece262262bb8
+		summarizeBy: none
+		sourceColumn: avg_ground_speed_kts
+
+	column journeys_observed
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 8223fa3d-71c5-5754-851a-9b1b4c92ea74
+		summarizeBy: none
+		sourceColumn: journeys_observed
+
+	column avg_journey_duration_sec
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 37cf7418-98ae-54de-9ae8-bc13761d6d2a
+		summarizeBy: none
+		sourceColumn: avg_journey_duration_sec
+
+	column observed_journey_distance_nm
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 1c3f3deb-bc7b-58ec-bf5b-1bdf86e1abd5
+		summarizeBy: none
+		sourceColumn: observed_journey_distance_nm
+
+	column occupied_cell_hours
+		dataType: int64
+		formatString: #,##0
+		lineageTag: ffd4f703-8d3d-5da3-a6f3-c93d63763a2c
+		summarizeBy: none
+		sourceColumn: occupied_cell_hours
+
+	column observed_occupancy_minutes
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: eed3abcb-2bd2-5f0b-8efe-bb5ef8b6295d
+		summarizeBy: none
+		sourceColumn: observed_occupancy_minutes
+
+	column avg_active_vehicles_per_cell_hour
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 2027d467-e117-565d-a702-fc278ee977ca
+		summarizeBy: none
+		sourceColumn: avg_active_vehicles_per_cell_hour
+
+	column peak_active_vehicles_in_a_cell_hour
+		dataType: int64
+		formatString: #,##0
+		lineageTag: e1aed15f-0b09-51e1-b44d-8857c4a22e84
+		summarizeBy: none
+		sourceColumn: peak_active_vehicles_in_a_cell_hour
+
+	column detected_encounters
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 0fc21e3c-cde2-5fda-ad97-eee63e558d7f
+		summarizeBy: none
+		sourceColumn: detected_encounters
+
+	column first_event_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:mm:ss
+		lineageTag: 92a11ebf-75f8-555d-87b2-b0b7eb9351c0
+		summarizeBy: none
+		sourceColumn: first_event_ts
+
+	column last_event_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:mm:ss
+		lineageTag: c389a002-02aa-5116-b698-2b4f6c06ad16
+		summarizeBy: none
+		sourceColumn: last_event_ts
+
+	column data_as_of_utc
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:mm:ss
+		lineageTag: b3980684-32d8-5e86-b339-d1ff1e59c5ca
+		summarizeBy: none
+		sourceColumn: data_as_of_utc
+
+	column tracking_coverage
+		dataType: string
+		lineageTag: d91802d5-b557-56a0-bebb-1703416d5d11
+		summarizeBy: none
+		sourceColumn: tracking_coverage
+
+	column vehicle_coverage
+		dataType: string
+		lineageTag: bf3367c3-8ba6-560d-8237-975d48842583
+		summarizeBy: none
+		sourceColumn: vehicle_coverage
+
+	column journey_coverage
+		dataType: string
+		lineageTag: 48771341-1cd3-55af-987c-b875dc876795
+		summarizeBy: none
+		sourceColumn: journey_coverage
+
+	column occupancy_coverage
+		dataType: string
+		lineageTag: bd062cd5-79fc-51a6-aa41-205877415304
+		summarizeBy: none
+		sourceColumn: occupancy_coverage
+
+	column encounter_coverage
+		dataType: string
+		lineageTag: 1df92df8-16af-57a1-844b-d5cc209ca443
+		summarizeBy: none
+		sourceColumn: encounter_coverage
+
+	column altitude_measure_coverage
+		dataType: string
+		lineageTag: f9fba6d7-def5-5580-be5a-629c2e3f4efa
+		summarizeBy: none
+		sourceColumn: altitude_measure_coverage
+
+	column speed_measure_coverage
+		dataType: string
+		lineageTag: 4db7f09b-b5fe-54aa-b1b9-2fde77ef23f0
+		summarizeBy: none
+		sourceColumn: speed_measure_coverage
+
+	column unknown_site_positions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: a5f7c289-42e1-5ccd-a333-3c651614c6a8
+		summarizeBy: none
+		sourceColumn: unknown_site_positions
+
+	column unknown_vehicle_positions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: b25afc65-ec9f-5e9a-9986-00a12a413513
+		summarizeBy: none
+		sourceColumn: unknown_vehicle_positions
+
+	column unknown_grid_positions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: af96b250-3f09-531a-bb0a-a5bdf4e21ec1
+		summarizeBy: none
+		sourceColumn: unknown_grid_positions
+
+	column unknown_weather_positions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 74a92e18-109e-57d0-bfe9-87dc92d5933a
+		summarizeBy: none
+		sourceColumn: unknown_weather_positions
+
+	partition KPI = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase, [Query="WITH tracking AS ( SELECT COUNT(*)::bigint AS tracking_positions, COUNT(DISTINCT vehicle_key)::bigint AS distinct_vehicles, ROUND(AVG(altitude_msl_ft), 2) AS avg_altitude_msl_ft, ROUND(AVG(ground_speed_kts), 2) AS avg_ground_speed_kts, MIN(event_ts) AS first_event_ts, MAX(event_ts) AS last_event_ts, MAX(loaded_at) AS tracking_loaded_at, COUNT(*) FILTER (WHERE site_key <= 0)::bigint AS unknown_site_positions, COUNT(*) FILTER (WHERE vehicle_key <= 0)::bigint AS unknown_vehicle_positions, COUNT(*) FILTER (WHERE grid_key <= 0)::bigint AS unknown_grid_positions, COUNT(*) FILTER (WHERE weather_key <= 0)::bigint AS unknown_weather_positions FROM project_dw.fact_vehicle_tracking ), journeys AS ( SELECT COUNT(*)::bigint AS journeys_observed, ROUND(AVG(flight_duration_sec), 2) AS avg_journey_duration_sec, ROUND(SUM(total_distance_nm), 3) AS observed_journey_distance_nm, MAX(loaded_at) AS journeys_loaded_at FROM project_dw.fact_flight_journey WHERE site_key > 0 AND vehicle_key > 0 ), occupancy AS ( SELECT COUNT(*)::bigint AS occupied_cell_hours, ROUND(SUM(total_occupancy_minutes), 2) AS observed_occupancy_minutes, ROUND(AVG(active_vehicle_count), 2) AS avg_active_vehicles_per_cell_hour, MAX(active_vehicle_count) AS peak_active_vehicles_in_a_cell_hour, MAX(loaded_at) AS occupancy_loaded_at FROM project_dw.fact_airspace_occupancy WHERE site_key > 0 ), encounters AS ( SELECT COUNT(*)::bigint AS detected_encounters, MAX(loaded_at) AS encounters_loaded_at FROM project_dw.fact_close_encounter WHERE site_key > 0 ) SELECT t.tracking_positions, t.distinct_vehicles, t.avg_altitude_msl_ft, t.avg_ground_speed_kts, j.journeys_observed, j.avg_journey_duration_sec, j.observed_journey_distance_nm, o.occupied_cell_hours, o.observed_occupancy_minutes, o.avg_active_vehicles_per_cell_hour, o.peak_active_vehicles_in_a_cell_hour, e.detected_encounters, t.first_event_ts, t.last_event_ts, GREATEST( t.tracking_loaded_at, j.journeys_loaded_at, o.occupancy_loaded_at, e.encounters_loaded_at ) AS data_as_of_utc, CASE WHEN t.tracking_positions = 0 THEN 'ZERO - missing tracking coverage; not proof of no activity' ELSE 'OBSERVED' END AS tracking_coverage, CASE WHEN t.distinct_vehicles = 0 THEN 'ZERO - missing vehicle coverage; not proof of no activity' ELSE 'OBSERVED' END AS vehicle_coverage, CASE WHEN j.journeys_observed = 0 THEN 'ZERO - missing journey coverage; not proof of no flights' ELSE 'OBSERVED' END AS journey_coverage, CASE WHEN o.occupied_cell_hours = 0 THEN 'ZERO - missing occupancy coverage; not proof of no activity' ELSE 'OBSERVED (2D grid; 60 s sample cap, L-003)' END AS occupancy_coverage, CASE WHEN e.detected_encounters = 0 THEN 'ZERO - no detected episodes AND insufficient overlapping evidence (exact-timestamp pairing L-004; single loaded source L-008); not proof of no encounters' ELSE 'DETECTED' END AS encounter_coverage, CASE WHEN t.avg_altitude_msl_ft IS NULL THEN 'NO_VALID_ROWS' ELSE 'OBSERVED' END AS altitude_measure_coverage, CASE WHEN t.avg_ground_speed_kts IS NULL THEN 'NO_VALID_ROWS' ELSE 'OBSERVED' END AS speed_measure_coverage, t.unknown_site_positions, t.unknown_vehicle_positions, t.unknown_grid_positions, t.unknown_weather_positions FROM tracking t CROSS JOIN journeys j CROSS JOIN occupancy o CROSS JOIN encounters e"]),
+				    Utc = Table.TransformColumns(Source, {{"first_event_ts", fnToUtc, type datetime}, {"last_event_ts", fnToUtc, type datetime}, {"data_as_of_utc", fnToUtc, type datetime}}),
+				    Typed = Table.TransformColumnTypes(Utc, {{"tracking_positions", Int64.Type}, {"distinct_vehicles", Int64.Type}, {"avg_altitude_msl_ft", type number}, {"avg_ground_speed_kts", type number}, {"journeys_observed", Int64.Type}, {"avg_journey_duration_sec", type number}, {"observed_journey_distance_nm", type number}, {"occupied_cell_hours", Int64.Type}, {"observed_occupancy_minutes", type number}, {"avg_active_vehicles_per_cell_hour", type number}, {"peak_active_vehicles_in_a_cell_hour", Int64.Type}, {"detected_encounters", Int64.Type}, {"tracking_coverage", type text}, {"vehicle_coverage", type text}, {"journey_coverage", type text}, {"occupancy_coverage", type text}, {"encounter_coverage", type text}, {"altitude_measure_coverage", type text}, {"speed_measure_coverage", type text}, {"unknown_site_positions", Int64.Type}, {"unknown_vehicle_positions", Int64.Type}, {"unknown_grid_positions", Int64.Type}, {"unknown_weather_positions", Int64.Type}, {"first_event_ts", type datetime}, {"last_event_ts", type datetime}, {"data_as_of_utc", type datetime}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

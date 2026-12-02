@@ -1,0 +1,172 @@
+{
+  "captured_utc": "2026-12-01T19:44:19Z",
+  "commit": "5a42d6a0c7369eed61d64daae9d8d226d6b84431",
+  "deliverables": [
+    {
+      "file_count": 1,
+      "key": "indexing_report",
+      "kind": "deliverable",
+      "owner": "D",
+      "required": true,
+      "skip_reason": "",
+      "skipped": false,
+      "status": "PRESENT",
+      "title": "Indexing report (PDF)",
+      "wp": "WP-P3-05"
+    },
+    {
+      "file_count": 0,
+      "key": "dashboard_pbix",
+      "kind": "deliverable",
+      "owner": "E",
+      "required": true,
+      "skip_reason": "",
+      "skipped": false,
+      "status": "MISSING",
+      "title": "Power BI dashboard (PBIX)",
+      "wp": "WP-P3-06"
+    },
+    {
+      "file_count": 0,
+      "key": "dashboard_screenshots",
+      "kind": "deliverable",
+      "owner": "E",
+      "required": true,
+      "skip_reason": "",
+      "skipped": false,
+      "status": "MISSING",
+      "title": "Dashboard screenshots (PDF)",
+      "wp": "WP-P3-06"
+    },
+    {
+      "file_count": 1,
+      "key": "business_insights",
+      "kind": "deliverable",
+      "owner": "E",
+      "required": true,
+      "skip_reason": "",
+      "skipped": false,
+      "status": "PRESENT",
+      "title": "Business insights report (PDF)",
+      "wp": "WP-P3-07"
+    },
+    {
+      "file_count": 0,
+      "key": "final_presentation",
+      "kind": "deliverable",
+      "owner": "E",
+      "required": false,
+      "skip_reason": "D3-020: final presentation skipped; the business insights report is the final evaluation document",
+      "skipped": true,
+      "status": "SKIPPED",
+      "title": "Final presentation (PPTX)",
+      "wp": "WP-P3-08"
+    },
+    {
+      "file_count": 0,
+      "key": "release_notes",
+      "kind": "deliverable",
+      "owner": "A",
+      "required": true,
+      "skip_reason": "",
+      "skipped": false,
+      "status": "MISSING",
+      "title": "Release notes",
+      "wp": "WP-P3-09"
+    },
+    {
+      "file_count": 1,
+      "key": "evidence_analytics",
+      "kind": "evidence",
+      "owner": "E",
+      "required": false,
+      "skip_reason": "",
+      "skipped": false,
+      "status": "PRESENT",
+      "title": "Analytics run evidence",
+      "wp": "WP-P3-02/03"
+    },
+    {
+      "file_count": 1,
+      "key": "evidence_gold_views",
+      "kind": "evidence",
+      "owner": "E",
+      "required": false,
+      "skip_reason": "",
+      "skipped": false,
+      "status": "PRESENT",
+      "title": "Gold-view evidence",
+      "wp": "WP-P3-04"
+    },
+    {
+      "file_count": 0,
+      "key": "evidence_indexes",
+      "kind": "evidence",
+      "owner": "D",
+      "required": false,
+      "skip_reason": "",
+      "skipped": false,
+      "status": "MISSING",
+      "title": "Index measurement evidence",
+      "wp": "WP-P3-05"
+    }
+  ],
+  "environment": "local",
+  "files": [
+    {
+      "bytes": 6599,
+      "key": "indexing_report",
+      "mib": 0.006,
+      "path": "Phase3/reports/Indexing_Report.pdf",
+      "route": "bundle",
+      "secret_scan": "PASS",
+      "sha256": "19a9a6f9bdb6200a2db4d2fdf927cea9f7d7279fa6deaf8d9817a516a2a0d119",
+      "tracked_by_git": true,
+      "wp": "WP-P3-05"
+    },
+    {
+      "bytes": 153893,
+      "key": "business_insights",
+      "mib": 0.147,
+      "path": "Phase3/reports/Business_Insights_Report.pdf",
+      "route": "bundle",
+      "secret_scan": "PASS",
+      "sha256": "a4e4a8960685a9cbfeb61ce15997f6d432dea9e5692655fa8cde6caa59fb7e15",
+      "tracked_by_git": true,
+      "wp": "WP-P3-07"
+    },
+    {
+      "bytes": 56675,
+      "key": "evidence_analytics",
+      "mib": 0.054,
+      "path": "Phase3/evidence/analytics_run_20261118T110136Z.md",
+      "route": "bundle",
+      "secret_scan": "PASS",
+      "sha256": "ae32e09f5be12dd50ddbcda2f9609c95deab6d5e47a92fde3069a29e1b9fc012",
+      "tracked_by_git": true,
+      "wp": "WP-P3-02/03"
+    },
+    {
+      "bytes": 1466,
+      "key": "evidence_gold_views",
+      "mib": 0.001,
+      "path": "Phase3/evidence/gold_views_20261118T113454Z.md",
+      "route": "bundle",
+      "secret_scan": "PASS",
+      "sha256": "79c2199f8c00e1d150ddbb169c7b5a17de03ff7a184c82a7a65ed8212c970296",
+      "tracked_by_git": true,
+      "wp": "WP-P3-04"
+    }
+  ],
+  "limit_bytes": 10485760,
+  "missing_required": [
+    "dashboard_pbix",
+    "dashboard_screenshots",
+    "release_notes"
+  ],
+  "mode": "dry-run",
+  "result": "PASS_WITH_PENDING",
+  "rule": "D3-008",
+  "strict": false,
+  "violations": []
+}

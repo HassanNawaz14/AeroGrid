@@ -1,0 +1,72 @@
+table PeakHours
+	lineageTag: e4dd37bd-2693-53fe-9dc7-bf8e95717f26
+
+	column site_key
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 5f7d4e1e-071e-5f98-89dd-e3ca37442c08
+		summarizeBy: none
+		sourceColumn: site_key
+
+	column site_code
+		dataType: string
+		lineageTag: 4196b416-0440-537c-b933-b301fca5b976
+		summarizeBy: none
+		sourceColumn: site_code
+
+	column hour_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:mm:ss
+		lineageTag: 228cb9cc-1d58-5667-9317-100cfccf2d44
+		summarizeBy: none
+		sourceColumn: hour_ts
+
+	column tracking_positions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: a96d476a-8111-5caf-a7dd-83726b743a91
+		summarizeBy: none
+		sourceColumn: tracking_positions
+
+	column observed_vehicles
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 992e8ad0-30e7-5671-bfcb-c9c776abf462
+		summarizeBy: none
+		sourceColumn: observed_vehicles
+
+	column tartan_aircraft
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 0dec2725-6e64-57b1-9818-02250e920ef3
+		summarizeBy: none
+		sourceColumn: tartan_aircraft
+
+	column explicit_uas_sources
+		dataType: int64
+		formatString: #,##0
+		lineageTag: dcc20fcc-5208-5932-8e18-8baa973fcfd9
+		summarizeBy: none
+		sourceColumn: explicit_uas_sources
+
+	column other_source_vehicles
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 1106838c-7fb4-5fd6-87f4-6503df1bcd8a
+		summarizeBy: none
+		sourceColumn: other_source_vehicles
+
+	partition PeakHours = m
+		mode: import
+		source =
+				let
+				    Source = PgDb,
+				    Nav = Source{[Schema="project_reporting",Item="vw_peak_site_hours"]}[Data],
+				    Utc = Table.TransformColumns(Nav, {{"hour_ts", fnToUtc, type datetime}}),
+				    Typed = Table.TransformColumnTypes(Utc, {{"site_key", Int64.Type}, {"site_code", type text}, {"tracking_positions", Int64.Type}, {"observed_vehicles", Int64.Type}, {"tartan_aircraft", Int64.Type}, {"explicit_uas_sources", Int64.Type}, {"other_source_vehicles", Int64.Type}, {"hour_ts", type datetime}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

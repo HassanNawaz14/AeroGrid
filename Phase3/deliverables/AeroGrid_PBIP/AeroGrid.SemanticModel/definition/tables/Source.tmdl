@@ -1,0 +1,165 @@
+table Source
+	lineageTag: c3883789-f2ee-5b9c-a4bf-5a05b9db22d7
+
+	column source_system
+		dataType: string
+		lineageTag: 27035366-7196-58ee-a541-ba487c9e0a55
+		summarizeBy: none
+		sourceColumn: source_system
+
+	column source_category
+		dataType: string
+		lineageTag: 2bf0caf5-da00-5998-8281-d7c9d45cd84b
+		summarizeBy: none
+		sourceColumn: source_category
+
+	column tracking_positions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 1f3450b8-9979-5def-b309-609478803253
+		summarizeBy: none
+		sourceColumn: tracking_positions
+
+	column distinct_vehicles
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 3a539608-aae9-5777-bf31-5d1ef34a3382
+		summarizeBy: none
+		sourceColumn: distinct_vehicles
+
+	column sites_covered
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 9e3ac543-327e-5a53-b57b-f9e1037ad96d
+		summarizeBy: none
+		sourceColumn: sites_covered
+
+	column first_event_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:mm:ss
+		lineageTag: 536b9fa1-6372-5956-aec3-9edf977a0a35
+		summarizeBy: none
+		sourceColumn: first_event_ts
+
+	column last_event_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:mm:ss
+		lineageTag: a1ecfd1b-b3e7-59ae-9879-d9a0187904d4
+		summarizeBy: none
+		sourceColumn: last_event_ts
+
+	column avg_altitude_msl_ft
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 9240e5e6-6d9b-5525-a98f-a092336569ab
+		summarizeBy: none
+		sourceColumn: avg_altitude_msl_ft
+
+	column avg_ground_speed_kts
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: cab8a375-5dda-5da5-bf19-5a908775f463
+		summarizeBy: none
+		sourceColumn: avg_ground_speed_kts
+
+	column journeys_observed
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4a5678a5-3050-5e8d-994d-0cf508c55359
+		summarizeBy: none
+		sourceColumn: journeys_observed
+
+	column observed_journey_distance_nm
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 9dd6b678-9334-599c-9688-67f2b3552fe1
+		summarizeBy: none
+		sourceColumn: observed_journey_distance_nm
+
+	column avg_journey_duration_sec
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 11303635-1a1c-5fd1-8866-dedad1f70c92
+		summarizeBy: none
+		sourceColumn: avg_journey_duration_sec
+
+	column observed_months
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f9601f7a-eec9-5033-bacc-1db9d31db858
+		summarizeBy: none
+		sourceColumn: observed_months
+
+	column first_month_utc
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 39abf2aa-40e8-54c3-ab3c-f945ab1511ca
+		summarizeBy: none
+		sourceColumn: first_month_utc
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column first_month_tracking_positions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: b029447f-bdf3-573d-9c39-8ed526197222
+		summarizeBy: none
+		sourceColumn: first_month_tracking_positions
+
+	column last_month_utc
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 28db5ec4-ff2e-5040-8397-8617db4ef018
+		summarizeBy: none
+		sourceColumn: last_month_utc
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_month_tracking_positions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f4293760-7201-52d1-9708-2dc812250d89
+		summarizeBy: none
+		sourceColumn: last_month_tracking_positions
+
+	column peak_month_utc
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 258ca1aa-a0c3-5591-acca-5b104e73e81a
+		summarizeBy: none
+		sourceColumn: peak_month_utc
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column peak_month_tracking_positions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: b03d520e-a90e-51e8-a37f-289688598c92
+		summarizeBy: none
+		sourceColumn: peak_month_tracking_positions
+
+	column tracking_coverage
+		dataType: string
+		lineageTag: 36624a06-b939-56ab-a533-3f2a017c2a9f
+		summarizeBy: none
+		sourceColumn: tracking_coverage
+
+	column journey_coverage
+		dataType: string
+		lineageTag: bc020e99-a258-5bcd-b1e6-b66b2bb34b50
+		summarizeBy: none
+		sourceColumn: journey_coverage
+
+	partition Source = m
+		mode: import
+		source =
+				let
+				    Source = PgDb,
+				    Nav = Source{[Schema="project_reporting",Item="vw_source_performance"]}[Data],
+				    Utc = Table.TransformColumns(Nav, {{"first_event_ts", fnToUtc, type datetime}, {"last_event_ts", fnToUtc, type datetime}}),
+				    Typed = Table.TransformColumnTypes(Utc, {{"source_system", type text}, {"source_category", type text}, {"tracking_positions", Int64.Type}, {"distinct_vehicles", Int64.Type}, {"sites_covered", Int64.Type}, {"avg_altitude_msl_ft", type number}, {"avg_ground_speed_kts", type number}, {"journeys_observed", Int64.Type}, {"observed_journey_distance_nm", type number}, {"avg_journey_duration_sec", type number}, {"observed_months", Int64.Type}, {"first_month_utc", type date}, {"first_month_tracking_positions", Int64.Type}, {"last_month_utc", type date}, {"last_month_tracking_positions", Int64.Type}, {"peak_month_utc", type date}, {"peak_month_tracking_positions", Int64.Type}, {"tracking_coverage", type text}, {"journey_coverage", type text}, {"first_event_ts", type datetime}, {"last_event_ts", type datetime}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

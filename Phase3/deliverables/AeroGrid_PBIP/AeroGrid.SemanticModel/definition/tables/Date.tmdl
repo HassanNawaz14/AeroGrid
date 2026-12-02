@@ -1,0 +1,64 @@
+table Date
+	lineageTag: cb59f8b5-ba77-54f5-9349-ea14119de45b
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 19296558-ba90-5753-9cfa-d9e19f63332b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Year
+		formatString: 0
+		lineageTag: f144d701-6a98-580d-ba02-66c6ac27f918
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+	column Quarter
+		lineageTag: 3aafb8cb-d66e-5d5e-8944-9013169e1105
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+	column Month
+		formatString: 0
+		lineageTag: f703cde3-8d3a-539a-8261-e1034e3a6a9f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+	column MonthName
+		lineageTag: ef4bf35a-0963-5276-9798-fac837ad8f52
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthName]
+
+	column Day
+		formatString: 0
+		lineageTag: d9f47451-6776-5283-8650-f603947a6869
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day]
+
+	column DayOfWeek
+		formatString: 0
+		lineageTag: 06afde3e-923a-586f-9b43-9546a44982fb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DayOfWeek]
+
+	column IsWeekend
+		lineageTag: 2e262030-15a9-51ec-b49b-15f3138158ec
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [IsWeekend]
+
+	partition Date = calculated
+		mode: import
+		source = ADDCOLUMNS ( CALENDAR ( MIN ( 'Time'[date_utc] ), MAX ( 'Time'[date_utc] ) ), "Year", YEAR ( [Date] ), "Quarter", "Q" & QUARTER ( [Date] ), "Month", MONTH ( [Date] ), "MonthName", FORMAT ( [Date], "mmmm" ), "Day", DAY ( [Date] ), "DayOfWeek", WEEKDAY ( [Date], 2 ), "IsWeekend", WEEKDAY ( [Date], 2 ) > 5 )
+
+	annotation PBI_ResultType = Table
+

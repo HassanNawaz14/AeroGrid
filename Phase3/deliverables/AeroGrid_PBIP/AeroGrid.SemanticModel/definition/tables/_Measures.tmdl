@@ -1,0 +1,549 @@
+table _Measures
+	lineageTag: bef3098f-380e-5aeb-9bd9-bb051636f10e
+
+	measure 'Observed Positions (KPI)' = MAX ( 'KPI'[tracking_positions] )
+		formatString: #,##0
+		displayFolder: 1 Executive KPI
+		lineageTag: 0e44ee5f-ab70-5247-9b8a-3b040276494e
+
+	measure 'Observed Vehicles (KPI)' = MAX ( 'KPI'[distinct_vehicles] )
+		formatString: #,##0
+		displayFolder: 1 Executive KPI
+		lineageTag: b39d2879-7872-5e8b-94c4-93fc5086828d
+
+	measure 'Observed Journeys (KPI)' = MAX ( 'KPI'[journeys_observed] )
+		formatString: #,##0
+		displayFolder: 1 Executive KPI
+		lineageTag: 5ce83313-a4be-539b-98ff-c188ffe42531
+
+	measure 'Occupied Cell-Hours (KPI)' = MAX ( 'KPI'[occupied_cell_hours] )
+		formatString: #,##0
+		displayFolder: 1 Executive KPI
+		lineageTag: 111570b4-72f2-5f9d-9408-2b538a8a13cb
+
+	measure 'Observed Occupancy Minutes (KPI)' = MAX ( 'KPI'[observed_occupancy_minutes] )
+		formatString: #,##0.00 "min"
+		displayFolder: 1 Executive KPI
+		lineageTag: e0daaed6-4e78-5839-b111-612276bc0069
+
+	measure 'Detected Encounters (KPI)' = COALESCE ( MAX ( 'KPI'[detected_encounters] ), 0 )
+		formatString: #,##0
+		displayFolder: 1 Executive KPI
+		lineageTag: 95630fa2-51c9-5bab-9234-b7046d289188
+
+	measure 'Average Journey Duration (KPI)' = MAX ( 'KPI'[avg_journey_duration_sec] )
+		formatString: #,##0.00 "s"
+		displayFolder: 1 Executive KPI
+		lineageTag: 578418aa-f156-58cf-887b-c3d2634917fa
+
+	measure 'Observed Journey Distance (KPI)' = MAX ( 'KPI'[observed_journey_distance_nm] )
+		formatString: #,##0.000 "nm"
+		displayFolder: 1 Executive KPI
+		lineageTag: 17b7fbdd-2aa6-5c47-80d3-1a732fbac14a
+
+	measure 'Data As Of' = MAX ( 'KPI'[data_as_of_utc] )
+		formatString: yyyy-mm-dd hh:mm "UTC"
+		displayFolder: 1 Executive KPI
+		lineageTag: eb6ac343-bde3-51ec-8fd4-0d6ae12ea596
+
+	measure 'Data As Of Label' = "Data as of " & FORMAT ( [Data As Of], "yyyy-mm-dd hh:mm" ) & " UTC"
+		displayFolder: 1 Executive KPI
+		lineageTag: ef7babd9-db39-5f40-887a-457dd3da01d2
+
+	measure 'First Event' = MAX ( 'KPI'[first_event_ts] )
+		formatString: yyyy-mm-dd hh:mm "UTC"
+		displayFolder: 1 Executive KPI
+		lineageTag: fd8fe3ec-c4e2-5233-8703-15c79ce6eee3
+
+	measure 'Last Event' = MAX ( 'KPI'[last_event_ts] )
+		formatString: yyyy-mm-dd hh:mm "UTC"
+		displayFolder: 1 Executive KPI
+		lineageTag: 241ca46c-5148-5710-a14e-975c79ae1836
+
+	measure 'Observed Positions (Site)' = COALESCE ( SUM ( 'Monthly'[tracking_positions] ), 0 )
+		formatString: #,##0
+		displayFolder: 2 Traffic
+		lineageTag: daa5a20a-7262-5b6b-9376-924532504e7a
+
+	measure 'Observed Vehicles (Site-Month)' = COALESCE ( SUM ( 'Monthly'[distinct_vehicles] ), 0 )
+		formatString: #,##0
+		displayFolder: 2 Traffic
+		lineageTag: 04bdab44-dce3-51f3-9589-bb7c5cddf56b
+
+	measure 'Observed Positions (Source)' = COALESCE ( SUM ( 'Source'[tracking_positions] ), 0 )
+		formatString: #,##0
+		displayFolder: 2 Traffic
+		lineageTag: e7ba3394-2baa-5182-bc6b-26f16280caf5
+
+	measure 'Observed Journeys (Source)' = COALESCE ( SUM ( 'Source'[journeys_observed] ), 0 )
+		formatString: #,##0
+		displayFolder: 2 Traffic
+		lineageTag: ac75bf9d-ed9b-567e-a71c-cc054c81223b
+
+	measure 'Observed Vehicles (Source)' = COALESCE ( SUM ( 'Source'[distinct_vehicles] ), 0 )
+		formatString: #,##0
+		displayFolder: 2 Traffic
+		lineageTag: 0e286e9e-2cc8-5a9e-97e3-16d18fc8260e
+
+	measure 'Sites Covered (Source)' = COALESCE ( SUM ( 'Source'[sites_covered] ), 0 )
+		formatString: #,##0
+		displayFolder: 2 Traffic
+		lineageTag: f7283272-1b93-5577-960e-92a467fed1b6
+
+	measure 'Observed Months (Source)' = COALESCE ( SUM ( 'Source'[observed_months] ), 0 )
+		formatString: #,##0
+		displayFolder: 2 Traffic
+		lineageTag: db3138c7-39dc-5b05-8691-dfb26f3ca9aa
+
+	measure 'Observed Positions (Vehicle)' = COALESCE ( SUM ( 'Vehicle'[tracking_positions] ), 0 )
+		formatString: #,##0
+		displayFolder: 2 Traffic
+		lineageTag: 0cc6234d-da11-57d2-bad7-bc33ec7febc0
+
+	measure 'Observed Journeys (Vehicle)' = COALESCE ( SUM ( 'Vehicle'[journeys_observed] ), 0 )
+		formatString: #,##0
+		displayFolder: 2 Traffic
+		lineageTag: 829c9af3-c8b9-5787-8043-deb53abf7052
+
+	measure 'Observed Occupancy Minutes' = COALESCE ( SUM ( 'Occupancy'[total_occupancy_minutes] ), 0 )
+		formatString: #,##0.00 "min"
+		displayFolder: 2 Traffic
+		lineageTag: a39f4281-6adf-5ebc-b6c6-1d558b937e01
+
+	measure 'Occupied Cell-Hours' = COUNTROWS ( 'Occupancy' )
+		formatString: #,##0
+		displayFolder: 2 Traffic
+		lineageTag: d3d7dcd0-4ea4-59e3-ae94-1a2f08c4a571
+
+	measure 'Average Active Vehicles per Cell-Hour' = DIVIDE ( SUM ( 'Occupancy'[active_vehicle_count] ), COUNTROWS ( 'Occupancy' ) )
+		formatString: #,##0.00
+		displayFolder: 2 Traffic
+		lineageTag: f35911ea-0557-5247-a79c-4a56329583d8
+
+	measure 'Peak Active Vehicles' = MAX ( 'Occupancy'[active_vehicle_count] )
+		formatString: #,##0
+		displayFolder: 2 Traffic
+		lineageTag: 356d0a48-fcd0-5416-890e-fb65b8c06204
+
+	measure 'Hourly Positions' = SUM ( 'HourlyGrid'[tracking_positions] )
+		formatString: #,##0
+		displayFolder: 2 Traffic
+		lineageTag: e5f6976b-2228-53c8-b1f5-9a8e6273d133
+
+	measure 'Average Altitude (Weighted)' = DIVIDE ( SUMX ( 'HourlyGrid', 'HourlyGrid'[avg_altitude_msl_ft] * 'HourlyGrid'[tracking_positions] ), SUMX ( 'HourlyGrid', 'HourlyGrid'[tracking_positions] ) )
+		formatString: #,##0 "ft MSL"
+		displayFolder: 2 Traffic
+		lineageTag: a80406f9-5a02-5557-8486-d906ea50f88e
+
+	measure 'Average Speed (Weighted)' = DIVIDE ( SUMX ( 'HourlyGrid', 'HourlyGrid'[avg_speed_kts] * 'HourlyGrid'[tracking_positions] ), SUMX ( 'HourlyGrid', 'HourlyGrid'[tracking_positions] ) )
+		formatString: #,##0.0 "kts"
+		displayFolder: 2 Traffic
+		lineageTag: 844be50f-3227-5554-a30b-46eac0381b74
+
+	measure 'Observed Hours' = DISTINCTCOUNT ( 'HourlyGrid'[time_key] )
+		formatString: #,##0
+		displayFolder: 2 Traffic
+		lineageTag: df90a7a0-6579-51fe-8a5b-0767931044ba
+
+	measure 'Observed Hours Label' = [Observed Hours] & " / 24"
+		displayFolder: 2 Traffic
+		lineageTag: 8d5bd7ba-71d1-5569-a70c-6799e6ffca6c
+
+	measure 'Active Days' = COUNTROWS ( FILTER ( VALUES ( 'Time'[date_utc] ), CALCULATE ( SUM ( 'HourlyGrid'[tracking_positions] ) ) > 0 ) )
+		formatString: #,##0
+		displayFolder: 2 Traffic
+		lineageTag: 4728933f-0e8e-563c-b3a3-a0d03847f282
+
+	measure 'Sites with Tracking' = COUNTROWS ( FILTER ( VALUES ( 'Site'[site_code] ), [Observed Positions (Site)] > 0 ) )
+		formatString: #,##0
+		displayFolder: 2 Traffic
+		lineageTag: 34d1c0be-eef7-5fc2-b035-d085711f36bd
+
+	measure 'Sites Label' = [Sites with Tracking] & " / " & COUNTROWS ( ALL ( 'Site'[site_code] ) )
+		displayFolder: 2 Traffic
+		lineageTag: 52ff4db1-0bbb-57d9-82a8-6e1f5c682156
+
+	measure 'Sources with Facts' = COUNTROWS ( FILTER ( VALUES ( 'SourceDim'[source_system] ), [Observed Positions (Source)] > 0 ) )
+		formatString: #,##0
+		displayFolder: 2 Traffic
+		lineageTag: 15c00916-0964-57e3-84d0-6645971f9f85
+
+	measure 'Sources Label' = [Sources with Facts] & " / " & COUNTROWS ( ALL ( 'SourceDim'[source_system] ) )
+		displayFolder: 2 Traffic
+		lineageTag: 1fc30cdc-1d7b-5bc8-92eb-fda19e4318e4
+
+	measure 'Site Coverage Status' = IF ( [Observed Positions (Site)] > 0, "OBSERVED", "NO TRACKING COVERAGE - not proof of no activity" )
+		displayFolder: 2 Traffic
+		lineageTag: 9793efd2-e974-58d2-9602-9f31a39f1514
+
+	measure 'Source Coverage Status' = IF ( [Observed Positions (Source)] > 0, "OBSERVED", "NO TRACKING COVERAGE - not proof of inactivity" )
+		displayFolder: 2 Traffic
+		lineageTag: 2bf17398-80ba-5f6f-b019-3c649db32788
+
+	measure 'Coverage Note' = IF ( ( ISFILTERED ( 'Site'[site_code] ) && [Observed Positions (Site)] = 0 ) || ( ISFILTERED ( 'SourceDim'[source_system] ) && [Observed Positions (Source)] = 0 ), "NO TRACKING COVERAGE for this selection; not proof of no activity.", "Zero or blank = missing coverage, never zero activity." )
+		displayFolder: 2 Traffic
+		lineageTag: fd1f9c35-9002-51f9-92e4-c58f0239d619
+
+	measure 'MoM Growth' = IF ( SELECTEDVALUE ( 'Monthly'[mom_growth_status] ) = "COMPUTED", MAX ( 'Monthly'[mom_growth_pct] ) / 100, BLANK () )
+		formatString: 0.0%
+		displayFolder: 3 Growth
+		lineageTag: 339bf04f-862b-55a2-8697-287abb1f4a8e
+
+	measure 'MoM Growth Label' =
+			SWITCH ( SELECTEDVALUE ( 'Monthly'[mom_growth_status], "NO OBSERVED MONTH" ),
+			    "COMPUTED", FORMAT ( [MoM Growth], "0.0%" ),
+			    "NO_PRIOR_MONTH", "N/A - no prior month",
+			    "NO_ADJACENT_PRIOR_MONTH", "N/A - no adjacent prior month",
+			    "PRIOR_MONTH_ZERO", "N/A - prior month zero",
+			    "NO OBSERVED MONTH" )
+		displayFolder: 3 Growth
+		lineageTag: a233cdb4-97ea-54da-968c-24cfea62eb47
+
+	measure 'Peak Hour UTC' =
+			VAR _H = ADDCOLUMNS ( VALUES ( 'PeakHours'[hour_ts] ), "@pos", CALCULATE ( SUM ( 'PeakHours'[tracking_positions] ) ), "@veh", CALCULATE ( SUM ( 'PeakHours'[observed_vehicles] ) ) )
+			VAR _Top = TOPN ( 1, _H, [@pos], DESC )
+			RETURN
+			    MAXX ( _Top, FORMAT ( 'PeakHours'[hour_ts], "HH:00" ) )
+		displayFolder: 4 Peak
+		lineageTag: f0509d6f-8279-5a3c-ba4e-bbd09ed14441
+
+	measure 'Peak Hour Positions' =
+			VAR _H = ADDCOLUMNS ( VALUES ( 'PeakHours'[hour_ts] ), "@pos", CALCULATE ( SUM ( 'PeakHours'[tracking_positions] ) ), "@veh", CALCULATE ( SUM ( 'PeakHours'[observed_vehicles] ) ) )
+			VAR _Top = TOPN ( 1, _H, [@pos], DESC )
+			RETURN
+			    MAXX ( _Top, [@pos] )
+		formatString: #,##0
+		displayFolder: 4 Peak
+		lineageTag: 9e246bbd-9d4b-5798-804a-73c75fd6cd42
+
+	measure 'Peak Hour Vehicles' =
+			VAR _H = ADDCOLUMNS ( VALUES ( 'PeakHours'[hour_ts] ), "@pos", CALCULATE ( SUM ( 'PeakHours'[tracking_positions] ) ), "@veh", CALCULATE ( SUM ( 'PeakHours'[observed_vehicles] ) ) )
+			VAR _Top = TOPN ( 1, _H, [@pos], DESC )
+			RETURN
+			    MAXX ( _Top, [@veh] )
+		formatString: #,##0
+		displayFolder: 4 Peak
+		lineageTag: 2916d78f-f641-55fd-9d32-19a488752285
+
+	measure 'Peak Annotation' = "Peak " & [Peak Hour UTC] & " UTC · " & FORMAT ( [Peak Hour Positions], "#,##0" ) & " positions · " & [Peak Hour Vehicles] & " vehicles"
+		displayFolder: 4 Peak
+		lineageTag: 9de41f3a-374d-5ad6-a883-2fd0e3eec27c
+
+	measure 'Average Altitude (KPI)' = MAX ( 'KPI'[avg_altitude_msl_ft] )
+		formatString: #,##0 "ft MSL"
+		displayFolder: 1 Executive KPI
+		lineageTag: 65981e87-d938-5546-bde1-b707e3bb065f
+
+	measure 'Average Speed (KPI)' = MAX ( 'KPI'[avg_ground_speed_kts] )
+		formatString: #,##0.0 "kts"
+		displayFolder: 1 Executive KPI
+		lineageTag: 69e9d4ce-a0b5-55c8-b3b6-4048352ecc68
+
+	measure 'Unknown Weather Label' = FORMAT ( [Unknown Weather Share], "0%" ) & " unknown"
+		displayFolder: 4 Peak
+		lineageTag: 19dc1cac-2670-551a-8da0-47a074ea78d3
+
+	measure 'Unknown Weather Share' = DIVIDE ( SUMX ( FILTER ( 'WeatherOps', 'WeatherOps'[weather_unknown] = TRUE ), 'WeatherOps'[tracking_positions] ), SUM ( 'WeatherOps'[tracking_positions] ) )
+		formatString: 0.0%
+		displayFolder: 5 Coverage zeros
+		lineageTag: 10371073-b736-567b-9f56-efe0b4ac8077
+
+	measure 'Weather Linked Positions' = COALESCE ( SUMX ( FILTER ( 'WeatherOps', NOT 'WeatherOps'[weather_unknown] ), 'WeatherOps'[tracking_positions] ), 0 )
+		formatString: #,##0
+		displayFolder: 5 Coverage zeros
+		lineageTag: ac8e3327-b43e-5ec6-aa9b-279d4d7f0e8f
+
+	measure 'Unknown Weather Positions (KPI)' = MAX ( 'KPI'[unknown_weather_positions] )
+		formatString: #,##0
+		displayFolder: 5 Coverage zeros
+		lineageTag: 9ee69ac3-be9a-548b-958e-169f6287c868
+
+	measure 'Encounter Count' = COALESCE ( SUM ( 'EncounterDaily'[detected_encounters] ), 0 )
+		formatString: #,##0
+		displayFolder: 5 Coverage zeros
+		lineageTag: 61e9cc9d-a2d0-5f45-9e07-e542da06c7d9
+
+	measure 'Encounter Evidence Label' = "ZERO - no detected episodes AND insufficient overlapping evidence (L-004, L-008); not proof of no encounters"
+		displayFolder: 5 Coverage zeros
+		lineageTag: 90b2e537-ed6d-512f-bda9-f3ab7b283a88
+
+	measure 'Restriction Count' = COUNTROWS ( 'Restriction' )
+		formatString: #,##0
+		displayFolder: 5 Coverage zeros
+		lineageTag: 1853e1fc-279b-5bff-b3bb-ce997c15ccc6
+
+	measure 'UAS Fact Positions' = CALCULATE ( [Observed Positions (Source)], 'SourceDim'[source_category] = "UAS" )
+		formatString: #,##0
+		displayFolder: 5 Coverage zeros
+		lineageTag: cc53d85c-cab5-51e9-8b56-45a45fb21475
+
+	measure 'Ground State Unknown (DQ-C-008)' = COALESCE ( LOOKUPVALUE ( 'DQ'[observed_value], 'DQ'[check_id], "DQ-C-008" ), "not captured" )
+		displayFolder: 5 Coverage zeros
+		lineageTag: f825c1dc-9b93-5f6e-b185-06d283afca7c
+
+	measure 'Altitude Bands in Grid' = 0
+		formatString: #,##0
+		displayFolder: 5 Coverage zeros
+		lineageTag: ab181100-ca36-5f18-a04b-cb5987f144de
+
+	measure 'Top 10 Vehicle Share' =
+			VAR _Total = SUM ( 'Vehicle'[tracking_positions] )
+			VAR _Top = SUMX ( TOPN ( 10, 'Vehicle', 'Vehicle'[tracking_positions], DESC ), 'Vehicle'[tracking_positions] )
+			RETURN
+			    DIVIDE ( _Top, _Total )
+		formatString: 0.0%
+		displayFolder: 6 Vehicles
+		lineageTag: ffe53775-435d-59b5-9d61-4cc4d13e2535
+
+	measure 'Top 20 Vehicle Share' =
+			VAR _Total = SUM ( 'Vehicle'[tracking_positions] )
+			VAR _Top = SUMX ( TOPN ( 20, 'Vehicle', 'Vehicle'[tracking_positions], DESC ), 'Vehicle'[tracking_positions] )
+			RETURN
+			    DIVIDE ( _Top, _Total )
+		formatString: 0.0%
+		displayFolder: 6 Vehicles
+		lineageTag: f8b9977f-959d-5010-9a63-6fe426794065
+
+	measure 'Top Shares Label' = FORMAT ( [Top 10 Vehicle Share], "0.0%" ) & " / " & FORMAT ( [Top 20 Vehicle Share], "0.0%" )
+		displayFolder: 6 Vehicles
+		lineageTag: ce046d94-b2aa-5921-a957-125f7631ebea
+
+	measure 'Vehicle Rank' = RANKX ( ALLSELECTED ( 'Vehicle'[vehicle_key] ), [Observed Positions (Vehicle)], , DESC, DENSE )
+		formatString: 0
+		displayFolder: 6 Vehicles
+		lineageTag: 1b43e8fb-7836-56fd-9cd5-8ac1a96fb81a
+
+	measure 'Cumulative Vehicle Positions' =
+			VAR _Rank = [Vehicle Rank]
+			RETURN
+			    SUMX ( FILTER ( ALLSELECTED ( 'Vehicle' ), [Vehicle Rank] <= _Rank ), [Observed Positions (Vehicle)] )
+		formatString: #,##0
+		displayFolder: 6 Vehicles
+		lineageTag: c630bcb3-f455-50de-9bdb-0c1754ab88ee
+
+	measure 'Cumulative Vehicle Share' = DIVIDE ( [Cumulative Vehicle Positions], CALCULATE ( [Observed Positions (Vehicle)], REMOVEFILTERS ( 'Vehicle' ) ) )
+		formatString: 0.0%
+		displayFolder: 6 Vehicles
+		lineageTag: bfb998df-8b6a-5769-985b-1b77455013d2
+
+	measure 'Pareto Positions' = IF ( [Vehicle Rank] <= 20, [Observed Positions (Vehicle)] )
+		formatString: #,##0
+		displayFolder: 6 Vehicles
+		lineageTag: a32e6b4f-c33d-54fa-af95-36f00bfcf079
+
+	measure 'Pareto Cumulative Share' = IF ( [Vehicle Rank] <= 20, [Cumulative Vehicle Share] )
+		formatString: 0.0%
+		displayFolder: 6 Vehicles
+		lineageTag: e500d3d4-43a3-59d3-9f33-1c4ebe15a4f7
+
+	measure 'Vehicle Avg Speed' = AVERAGE ( 'Vehicle'[avg_ground_speed_kts] )
+		formatString: #,##0.0 "kts"
+		displayFolder: 6 Vehicles
+		lineageTag: 7c51026f-40fb-5987-a038-5278ac9ced81
+
+	measure 'Vehicle Avg Altitude' = AVERAGE ( 'Vehicle'[avg_altitude_msl_ft] )
+		formatString: #,##0 "ft MSL"
+		displayFolder: 6 Vehicles
+		lineageTag: 41ff3acf-9e38-51b1-9fef-0974700999ae
+
+	measure 'Corridor Occupancy Minutes' = COALESCE ( SUM ( 'Corridor'[observed_occupancy_minutes] ), 0 )
+		formatString: #,##0.00 "min"
+		displayFolder: 7 Grid
+		lineageTag: 7680ad49-ed40-5a67-98f8-d47e7edaf8f5
+
+	measure 'Corridor Rank' = RANKX ( ALLSELECTED ( 'Corridor'[grid_cell_id] ), [Corridor Occupancy Minutes], , DESC, SKIP )
+		formatString: 0
+		displayFolder: 7 Grid
+		lineageTag: 68d5cf2f-12b0-54d0-bbb6-193fa01ca126
+
+	measure 'Corridor Top15 Minutes' = IF ( [Corridor Rank] <= 15, [Corridor Occupancy Minutes] )
+		formatString: #,##0.00 "min"
+		displayFolder: 7 Grid
+		lineageTag: d36a8f17-5bbc-5916-826e-884597a8350b
+
+	measure 'Corridor Bar Color' = IF ( MAX ( 'Corridor'[peak_hourly_active_vehicles] ) >= 4, "#F2A900", "#2E86C1" )
+		displayFolder: 7 Grid
+		lineageTag: 09650ba2-681e-511c-9385-9744f14a1ce3
+
+	measure 'Hour Bar Color' = IF ( [Hourly Positions] = MAXX ( ALLSELECTED ( 'Time'[hour_utc] ), [Hourly Positions] ), "#F2A900", "#2E86C1" )
+		displayFolder: 7 Grid
+		lineageTag: e300d393-73eb-528a-aed2-9d2d254340bb
+
+	measure 'Heat Color' =
+			VAR v = [Hourly Positions]
+			VAR mx = MAXX ( CROSSJOIN ( ALLSELECTED ( 'Date'[Date] ), ALLSELECTED ( 'Time'[hour_utc] ) ), [Hourly Positions] )
+			VAR r = DIVIDE ( v, mx )
+			RETURN
+			    IF ( ISBLANK ( v ), "#F5F7FA", SWITCH ( TRUE (), r >= 0.66, "#0B4F7A", r >= 0.33, "#2E86C1", "#EAF4FB" ) )
+		displayFolder: 7 Grid
+		lineageTag: 030a4ad4-7e33-5482-a9ab-81d175cd0942
+
+	measure 'Heat Font Color' =
+			VAR v = [Hourly Positions]
+			VAR mx = MAXX ( CROSSJOIN ( ALLSELECTED ( 'Date'[Date] ), ALLSELECTED ( 'Time'[hour_utc] ) ), [Hourly Positions] )
+			VAR r = DIVIDE ( v, mx )
+			RETURN
+			    IF ( ISBLANK ( v ), "#8EA9C1", IF ( r >= 0.33, "#FFFFFF", "#0B1F33" ) )
+		displayFolder: 7 Grid
+		lineageTag: dcbe51fa-3c18-56b0-87ed-da61846639c0
+
+	measure 'Candidate Cells' = COUNTROWS ( 'Candidate' )
+		formatString: #,##0
+		displayFolder: 7 Grid
+		lineageTag: 3c2a3de2-0544-5e8e-8c16-74fe21f990dc
+
+	measure 'Latest Run ID' = MAX ( 'Run'[etl_run_id] )
+		formatString: 0
+		displayFolder: 8 ETL & trust
+		lineageTag: 90a85ddf-2281-5b28-b01e-9fdc611c4264
+
+	measure 'Latest Run Status' = SELECTEDVALUE ( 'Run'[status], "N/A" )
+		displayFolder: 8 ETL & trust
+		lineageTag: f2d6b35d-2684-5c1b-b769-298f3c44d27e
+
+	measure 'Rows Read' = SUM ( 'Run'[rows_read] )
+		formatString: #,##0
+		displayFolder: 8 ETL & trust
+		lineageTag: c141d5a8-edd7-56ba-a8b3-4befce5bcb6f
+
+	measure 'Rows Accepted' = SUM ( 'Run'[rows_accepted] )
+		formatString: #,##0
+		displayFolder: 8 ETL & trust
+		lineageTag: 330541ee-13ed-5ee5-9b11-e148156648c1
+
+	measure 'Rows Rejected' = SUM ( 'Run'[rows_rejected] )
+		formatString: #,##0
+		displayFolder: 8 ETL & trust
+		lineageTag: dbd63198-70ae-549d-b013-3763d1fd88da
+
+	measure 'Rows Duplicate' = SUM ( 'Run'[rows_duplicate] )
+		formatString: #,##0
+		displayFolder: 8 ETL & trust
+		lineageTag: 01173bfb-6db2-5296-930d-902011fe1b53
+
+	measure 'Reject Rate' = DIVIDE ( [Rows Rejected], [Rows Read] )
+		formatString: 0.00%
+		displayFolder: 8 ETL & trust
+		lineageTag: e566e071-2c65-5de1-818d-81f8e42d92e4
+
+	measure 'Run Duration (s)' = SUMX ( 'Run', DATEDIFF ( 'Run'[started_at], 'Run'[finished_at], SECOND ) )
+		formatString: #,##0 "s"
+		displayFolder: 8 ETL & trust
+		lineageTag: bd3d3e81-3483-5fba-a886-52c11559513f
+
+	measure 'Run Rejects' = CALCULATE ( SUM ( 'RejectSummary'[reject_count] ), 'RejectSummary'[is_latest_run] = TRUE () )
+		formatString: #,##0
+		displayFolder: 8 ETL & trust
+		lineageTag: 9f2f46d8-1dbb-5fe4-9a10-bdafe8867e41
+
+	measure 'Cumulative Rejects (all runs)' = SUM ( 'RejectSummary'[reject_count] )
+		formatString: #,##0
+		displayFolder: 8 ETL & trust
+		lineageTag: af2b8376-e72a-51ca-8c78-34d307f875fd
+
+	measure 'DQ Pass' = CALCULATE ( COUNTROWS ( 'DQ' ), 'DQ'[status] = "PASS" )
+		formatString: #,##0
+		displayFolder: 8 ETL & trust
+		lineageTag: 40926cdf-38f6-56da-a3a6-2b00393a37eb
+
+	measure 'DQ Warn' = CALCULATE ( COUNTROWS ( 'DQ' ), 'DQ'[status] = "WARN" )
+		formatString: #,##0
+		displayFolder: 8 ETL & trust
+		lineageTag: 039805bb-dd6e-53a7-aa95-3b09873ca4b3
+
+	measure 'DQ Fail' = CALCULATE ( COUNTROWS ( 'DQ' ), 'DQ'[status] = "FAIL" )
+		formatString: #,##0
+		displayFolder: 8 ETL & trust
+		lineageTag: 987dd77b-cea9-53b8-a1ec-875a8458a187
+
+	measure 'DQ Total' = COUNTROWS ( 'DQ' )
+		formatString: #,##0
+		displayFolder: 8 ETL & trust
+		lineageTag: 03d305a4-4a3d-59a9-a0d2-e90888da3247
+
+	measure 'DQ Label' = [DQ Pass] & " / " & [DQ Warn] & " / " & [DQ Fail]
+		displayFolder: 8 ETL & trust
+		lineageTag: d6665815-3fda-5aec-8205-5fef67b319e4
+
+	measure 'DQ Checks' = COALESCE ( [DQ Total], 0 )
+		formatString: #,##0
+		displayFolder: 8 ETL & trust
+		lineageTag: 503e0266-6ffc-5371-becc-d6799718a386
+
+	measure 'Manifest Count' = COUNTROWS ( 'Manifest' )
+		formatString: #,##0
+		displayFolder: 8 ETL & trust
+		lineageTag: f7593315-4134-5c3c-be49-1b55f77a79a4
+
+	measure 'Database Size MiB' =
+			VAR _Value = LOOKUPVALUE ( 'Evidence'[value], 'Evidence'[evidence_id], "DB_SIZE_MIB" )
+			RETURN
+			    IF ( ISBLANK ( _Value ), BLANK (), VALUE ( _Value ) )
+		formatString: #,##0.00 "MiB"
+		displayFolder: 8 ETL & trust
+		lineageTag: 9dda5f1e-e8d4-52bf-8553-555f46d898e1
+
+	measure 'Database Guard %' = DIVIDE ( [Database Size MiB], 700 )
+		formatString: 0.0%
+		displayFolder: 8 ETL & trust
+		lineageTag: c4407d55-606a-5e85-9d7a-b9b70422b09d
+
+	measure 'Reader Proof' = LOOKUPVALUE ( 'Evidence'[value], 'Evidence'[evidence_id], "READER_PROOF" )
+		displayFolder: 8 ETL & trust
+		lineageTag: 14de784a-02aa-56a6-83b1-aa95370b9311
+
+	measure 'Index Verdict' = LOOKUPVALUE ( 'Evidence'[value], 'Evidence'[evidence_id], "INDEX_VERDICT" )
+		displayFolder: 8 ETL & trust
+		lineageTag: d1691e5b-9763-5edb-9345-80eec5507685
+
+	measure 'Gold Reconciliation' = LOOKUPVALUE ( 'Evidence'[value], 'Evidence'[evidence_id], "GOLD_RECONCILIATION" )
+		displayFolder: 8 ETL & trust
+		lineageTag: c22f5899-4766-5eb6-8a3b-843b6d6cb65c
+
+	measure 'Cumulative Reject Ledger (recorded)' = VALUE ( LOOKUPVALUE ( 'Evidence'[value], 'Evidence'[evidence_id], "CUM_REJECT_LEDGER" ) )
+		formatString: #,##0
+		displayFolder: 8 ETL & trust
+		lineageTag: a9b90495-3b55-5e8a-88a1-44e40e33bb39
+
+	measure 'WP-11 Run Label' = LOOKUPVALUE ( 'Evidence'[value], 'Evidence'[evidence_id], "WP11_RUN" )
+		displayFolder: 8 ETL & trust
+		lineageTag: 83c5b83e-72be-5e00-9c36-8fa9965ae6b3
+
+	measure 'Questions Partial' = CALCULATE ( COUNTROWS ( 'QuestionScorecard' ), 'QuestionScorecard'[status] = "PARTIAL" )
+		formatString: #,##0
+		displayFolder: 9 Scorecard
+		lineageTag: 059cca4a-9ab2-5cc3-95dc-2b865a001e85
+
+	measure 'Questions Screening Only' = CALCULATE ( COUNTROWS ( 'QuestionScorecard' ), 'QuestionScorecard'[status] = "SCREENING ONLY" )
+		formatString: #,##0
+		displayFolder: 9 Scorecard
+		lineageTag: a2f176b9-66e8-51e2-aa59-6c4eb7c24814
+
+	measure 'Questions Not Answerable' = CALCULATE ( COUNTROWS ( 'QuestionScorecard' ), 'QuestionScorecard'[status] = "NOT ANSWERABLE" )
+		formatString: #,##0
+		displayFolder: 9 Scorecard
+		lineageTag: 67cbde73-8377-56a0-a494-1862a53d0307
+
+	measure 'Scorecard Summary' = [Questions Partial] & " partial · " & [Questions Screening Only] & " screening-only · " & [Questions Not Answerable] & " not answerable"
+		displayFolder: 9 Scorecard
+		lineageTag: 43c8de0c-5a12-5130-8ad2-348b9c8b5f63
+
+	column Hidden
+		dataType: string
+		isHidden
+		lineageTag: 610cdb5c-bcba-578b-b4f4-da6650d9a3ae
+		summarizeBy: none
+		sourceColumn: Hidden
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Hidden = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
