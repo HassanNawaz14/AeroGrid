@@ -31,9 +31,12 @@ PAGE_BYTES = 8 * 1024 * 1024
 FILE_BYTES = 96 * 1024 * 1024
 MAX_PAGES = 20
 PAGE_SIZE = 250
-ATTEMPTS = 5
+ATTEMPTS = 8
 RETRYABLE_HTTP = frozenset({408, 429, 500, 502, 503, 504})
 
+def _retry_pause(attempt: int) -> None:
+    base = min(2 ** attempt, 60)
+    time.sleep(base + (attempt * 0.5))
 
 @dataclass(frozen=True)
 class FetchedFile:
@@ -48,7 +51,8 @@ class FetchedFile:
 
 
 def _retry_pause(attempt: int) -> None:
-    time.sleep(min(2 ** attempt, 30))
+    base = min(2 ** attempt, 60)
+    time.sleep(base + (attempt * 0.5))
 
 
 def _get(url: str, limit: int) -> bytes:
