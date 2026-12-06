@@ -80,6 +80,12 @@ def test_hourly_banded_cte_keeps_event_ts_for_min_max() -> None:
     assert "MAX(b.event_ts)" in hourly
 
 
+def test_grid_occupancy_status_uses_dwell_alias() -> None:
+    sql = _sql()
+    assert "a.observed_seconds" not in sql
+    assert "COALESCE(w.observed_seconds, 0) > 0" in sql
+
+
 def test_grid_view_has_dwell_and_rankings() -> None:
     sql = _sql()
     assert "observed_seconds" in sql
