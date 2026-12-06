@@ -29,6 +29,7 @@
 CREATE OR REPLACE VIEW project_reporting.vw_altitude_band_hourly AS
 WITH banded AS (
     SELECT
+        f.event_ts,
         (f.event_ts AT TIME ZONE 'UTC')::date AS date_utc,
         EXTRACT(HOUR FROM f.event_ts AT TIME ZONE 'UTC')::smallint AS hour_utc,
         EXTRACT(ISODOW FROM f.event_ts AT TIME ZONE 'UTC')::smallint AS day_of_week_iso,
