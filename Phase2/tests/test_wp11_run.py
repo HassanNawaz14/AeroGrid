@@ -547,8 +547,106 @@ def test_run_validate_end_to_end_without_database(tmp_path):
 
 
 def test_every_fetched_system_has_a_recorded_license():
-    systems = {"IEM", "AWC", "Nightjar", "Nominal-DJI", "FAA-Airspace"}
+    systems = {"IEM", "AWC", "Nightjar", "Nominal-DJI", "FAA-Airspace", "TARTAN"}
     assert systems <= set(SOURCE_LICENSES)
+
+
+def test_fetch_tartan_url_format_and_date_iteration(monkeypatch):
+    """Test that TARTAN fetch constructs correct Swift URLs and iterates dates."""
+    captured_urls = []
+
+    def fake_get(url, limit):
+        captured_urls.append(url)
+        # Return a minimal valid CSV
+        return b"ID,Time,Date,Lat,Lon,Altitude,Speed,Heading,Age,Range,Bearing,Tail,AltisGNSS\n123456,[1,2,3],[2022,1,1],40.7,-79.9,1000,100,90,1,10,45,N123,True\n"
+
+    monkeypatch.setattr(fetch_module, "_get", fake_get)
+    monkeypatch.setattr(fetch_module, "_retry_pause", lambda attempt: None)
+
+    from etl.config import TARTAN_SWIFT_ROOT, TARTAN_KBTP_RAW_PREFIX
+    from datetime import date, timedelta
+    from pathlib import Path
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        dest = Path(tmp)
+        start = date(2022, 1, 1)
+        end = date(2022, 1, 3)
+        files = fetch_module.fetch_tartan_kbtp_2022(start, end, dest)
+
+        assert len(files) == 3
+        assert files[0].system == "TARTAN"
+        assert files[0].source == "tartan"
+        assert "2022-01-01" in files[0].path.name
+        assert "2022-01-02" in files[1].path.name
+        assert "2022-01-03" in files[2].path.name
+
+    # Verify URL format: uses Swift root + kbtp/raw/2022/MM/DD.csv
+    for url in captured_urls:
+        assert url.startswith(TARTAN_SWIFT_ROOT)
+        assert "kbtp/raw/2022/" in url
+
+
+def test_fetch_sources_includes_tartan_when_requested(monkeypatch):
+    """Test that fetch_sources calls fetch_tartan_kbtp_2022 when 'tartan' in sources."""
+    tartan_called = []
+
+    def fake_tartan(start, end, dest):
+        tartan_called.append((start, end))
+        return [FetchedFile("tartan", "TARTAN", dest / "t.csv", "url")]
+
+    def fake_iem(stations, start, end, dest):
+        return [FetchedFile("weather", "IEM", dest / "i.csv", "url")]
+
+    monkeypatch.setattr(fetch_module, "fetch_tartan_kbtp_2022", fake_tartan)
+    monkeypatch.setattr(fetch_module, "fetch_iem_metar", fake_iem)
+
+    files = fetch_module.fetch_sources(
+        ("tartan", "weather"),
+        date(2022, 1, 1),
+        date(2022, 1, 2),
+        Path("."),
+        stations=("KBTP",),
+    )
+
+    assert len(tartan_called) == 1
+    assert tartan_called[0] == (date(2022, 1, 1), date(2022, 1, 2))
+    assert any(f.system == "TARTAN" for f in files)
+    assert any(f.system == "IEM" for f in files)
+
+
+def test_apply_files_loads_tartan_rows(tmp_path, monkeypatch):
+    """Test that apply_files dispatches to load_tartan for TARTAN system."""
+    monkeypatch.setattr("etl.run.BATCH_SIZE", 1)
+
+    # Create a minimal valid TARTAN CSV (matching the real format)
+    path = tmp_path / "tartan.csv"
+    path.write_text(
+        "ID,Time,Date,Lat,Lon,Altitude,Speed,Heading,Age,Range,Bearing,Tail,AltisGNSS\n"
+        "123456,\"[1, 2, 3.0]\",\"[2022, 1, 1]\",40.777,-79.950,1000.0,100.0,90.0,1.0,10.0,45.0,N123,True\n"
+        "123457,\"[1, 2, 4.0]\",\"[2022, 1, 1]\",40.777,-79.950,2000.0,120.0,95.0,2.0,12.0,50.0,N124,True\n",
+        encoding="utf-8",
+    )
+
+    cursor = FakeCursor(fetchone_values=[(101,)], key_index=3)
+    conn = FakeConn(cursor)
+
+    loads, totals, manifests, _archived = apply_files(
+        conn,
+        [FetchedFile("tartan", "TARTAN", path, "https://example/tartan")],
+        etl_run_id=1,
+        fetched_at=datetime.now(timezone.utc),
+    )
+
+    assert manifests == 1
+    assert totals.rows_read == 2
+    # Rows are processed (accepted or rejected) - dispatch to load_tartan works
+    assert totals.rows_read == totals.rows_accepted + totals.rows_rejected
+    assert loads["tartan:tartan.csv"]["rows_read"] == 2
+    assert any(
+        "INSERT INTO project_staging.stg_adsb_position" in sql
+        for sql, _ in cursor.executed
+    )
 
 
 def test_check_licenses_rejects_an_unrecorded_system(tmp_path):
