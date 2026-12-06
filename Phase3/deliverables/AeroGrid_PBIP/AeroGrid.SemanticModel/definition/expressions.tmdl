@@ -1,0 +1,26 @@
+expression PgServer = "ep-blue-sound-bev1hc3g-pooler.c-9.us-east-2.aws.neon.tech" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f9845153-e347-5e20-958c-935e207118dc
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression PgDatabase = "neondb" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: de741679-14ef-593e-bf52-94fa358ef570
+
+	annotation PBI_ResultType = Text
+
+expression PgDb = PostgreSQL.Database(PgServer, PgDatabase)
+	lineageTag: 36d307a8-275f-5dd9-a952-9e4e8b41ff8f
+
+	annotation PBI_ResultType = Table
+
+expression fnToUtc =
+		(x as any) as any =>
+			if x is null then null
+			else if Value.Is(x, type datetimezone) then DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(x, 0))
+			else x
+	lineageTag: d7ce92bb-b875-5437-94c1-1010df112aae
+
+	annotation PBI_ResultType = Function
+

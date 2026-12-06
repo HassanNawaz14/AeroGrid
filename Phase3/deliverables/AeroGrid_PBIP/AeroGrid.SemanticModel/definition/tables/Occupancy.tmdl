@@ -1,0 +1,114 @@
+table Occupancy
+	lineageTag: 6694ad38-82bc-5095-beb9-fe4162f16f12
+
+	column occupancy_id
+		dataType: int64
+		formatString: #,##0
+		lineageTag: c1c0f919-d84a-5e6a-bc1f-de08c777b356
+		summarizeBy: none
+		sourceColumn: occupancy_id
+
+	column hour_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:mm:ss
+		lineageTag: e0cddb64-bccd-5077-b810-5909ca2a43d3
+		summarizeBy: none
+		sourceColumn: hour_ts
+
+	column site_code
+		dataType: string
+		lineageTag: 7e41fa65-d4a3-5556-bdc0-af2d7cc6325b
+		summarizeBy: none
+		sourceColumn: site_code
+
+	column site_key
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 161c45ad-d7d8-5655-80fa-feff137f8d25
+		summarizeBy: none
+		sourceColumn: site_key
+
+	column time_key
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: b5198205-0912-5c05-a1dc-f61a41629b59
+		summarizeBy: none
+		sourceColumn: time_key
+
+	column grid_cell_id
+		dataType: string
+		lineageTag: 924fe064-dfdc-5227-8d99-945ab9686a8c
+		summarizeBy: none
+		sourceColumn: grid_cell_id
+
+	column grid_key
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 2d564400-3b16-5941-96dd-2a4191509e33
+		summarizeBy: none
+		sourceColumn: grid_key
+
+	column grid_center_lat
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 09ef6899-cfaa-5947-affa-156312597732
+		summarizeBy: none
+		sourceColumn: grid_center_lat
+
+	column grid_center_lon
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 4196c479-2aab-5ed7-a300-0ede0268dce8
+		summarizeBy: none
+		sourceColumn: grid_center_lon
+
+	column algorithm_version
+		dataType: string
+		lineageTag: 80891348-9862-5867-9c43-171f35565fc0
+		summarizeBy: none
+		sourceColumn: algorithm_version
+
+	column active_vehicle_count
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 1ee9d17a-0a7d-5ea7-91a2-c71f737d2468
+		summarizeBy: none
+		sourceColumn: active_vehicle_count
+
+	column supporting_tracking_count
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 1d2d4675-27f8-59eb-8496-3d15661d1548
+		summarizeBy: none
+		sourceColumn: supporting_tracking_count
+
+	column total_occupancy_minutes
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 31692274-9306-5475-bb26-65ba6db9b685
+		summarizeBy: none
+		sourceColumn: total_occupancy_minutes
+
+	column avg_traffic_speed_kts
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 59870db2-5b6c-5468-8ccc-c448dc42e147
+		summarizeBy: none
+		sourceColumn: avg_traffic_speed_kts
+
+	partition Occupancy = m
+		mode: import
+		source =
+				let
+				    Source = PgDb,
+				    Nav = Source{[Schema="project_reporting",Item="vw_occupied_grid_hours"]}[Data],
+				    Utc = Table.TransformColumns(Nav, {{"hour_ts", fnToUtc, type datetime}}),
+				    Typed = Table.TransformColumnTypes(Utc, {{"occupancy_id", Int64.Type}, {"site_code", type text}, {"site_key", Int64.Type}, {"time_key", Int64.Type}, {"grid_cell_id", type text}, {"grid_key", Int64.Type}, {"grid_center_lat", type number}, {"grid_center_lon", type number}, {"algorithm_version", type text}, {"active_vehicle_count", Int64.Type}, {"supporting_tracking_count", Int64.Type}, {"total_occupancy_minutes", type number}, {"avg_traffic_speed_kts", type number}, {"hour_ts", type datetime}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,61 @@
+table KpiDictionary
+	lineageTag: 113f60de-cc8c-5b1f-bcc2-29fbe9fbd57e
+
+	column kpi
+		dataType: string
+		lineageTag: 44210caa-71ef-5b5a-9360-65037e62398b
+		summarizeBy: none
+		sourceColumn: kpi
+
+	column definition
+		dataType: string
+		lineageTag: 703072f9-0fa3-5be4-9965-574629a15379
+		summarizeBy: none
+		sourceColumn: definition
+
+	column source
+		dataType: string
+		lineageTag: 35707780-5797-5cd5-b12c-268cb4d6c36e
+		summarizeBy: none
+		sourceColumn: source
+
+	column zero_semantics
+		dataType: string
+		lineageTag: d3f1183c-1902-50ce-82db-9c586e5e5ee3
+		summarizeBy: none
+		sourceColumn: zero_semantics
+
+	column dq_link
+		dataType: string
+		lineageTag: 323b705d-b094-54e8-ac2e-7abd1905011b
+		summarizeBy: none
+		sourceColumn: dq_link
+
+	partition KpiDictionary = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [kpi = text, definition = text, source = text, zero_semantics = text, dq_link = text], {
+				        {"Observed tracking positions", "Count of tracking rows in scope", "fact_vehicle_tracking via views", "0 = missing coverage; label required", "DQ3-A-003"},
+				        {"Distinct vehicles observed", "Distinct vehicle_key in scope", "fact_vehicle_tracking", "0 = missing coverage; source-scoped", "L3-003"},
+				        {"Journeys observed", "Count of journey rows", "fact_flight_journey", "0 = missing coverage; not “no flights”", "DQ3-A-003"},
+				        {"Occupied cell-hours", "Count of occupancy rows", "fact_airspace_occupancy", "0 = missing coverage; 2D/60 s cap", "L-003"},
+				        {"Occupancy minutes", "Sum of total_occupancy_minutes", "occupancy", "Observed vehicle-minutes, not capacity", "L-003"},
+				        {"Average active vehicles / cell-hour", "Sum active / count cell-hours", "occupancy", "Observed, not capacity", "L-003"},
+				        {"Peak active vehicles", "Max active_vehicle_count", "occupancy", "Observed peak, not capacity", "L-003"},
+				        {"Average altitude", "Position-weighted average of avg_altitude_msl_ft", "tracking/hourly view", "Null when no valid rows", "DQ-A-004"},
+				        {"Average speed", "Position-weighted average of avg_ground_speed_kts", "tracking/hourly view", "Null when no valid rows", "DQ-A-005"},
+				        {"Month-over-month growth", "(current − prior) / prior", "vw_monthly_traffic_growth", "Null when no prior/adjacent/zero; never ±∞", "DQ3-A-001"},
+				        {"Detected encounters", "Count of encounter rows", "fact_close_encounter", "0 = no detected episodes AND insufficient overlapping evidence", "L-004, L-008"},
+				        {"Restriction activations", "Count of activation rows", "fact_restriction_activation", "0 = no snapshot coverage", "L-005"},
+				        {"Unknown-weather share", "Unknown weather positions / total positions", "vw_weather_operations", "100% = no linkage", "DQ-C-003"},
+				        {"Top-10 vehicle share", "Sum top 10 vehicle positions / total", "vw_vehicle_analysis", "Descriptive concentration only", "L3-003"},
+				        {"DQ pass/warn/fail", "Count of DQ rows by status", "dq_result", "0 FAIL does not mean perfect data", "DQ3-A-002"},
+				        {"Reader proof", "Recorded read-only check", "WP-11 run / H3-005", "Recorded evidence, not live", "H-017 caveat"},
+				        {"Index verdict", "Measured before/after verdict", "WP-P3-05", "NEUTRAL means no claimed speed-up", "DQ3-A-006"}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

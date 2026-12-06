@@ -1,0 +1,87 @@
+table HourlyGrid
+	lineageTag: 2626a6db-b59f-538e-afde-bd806644930b
+
+	column hour_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:mm:ss
+		lineageTag: 35c13ffa-789d-51af-b3e8-764b9b37dc02
+		summarizeBy: none
+		sourceColumn: hour_ts
+
+	column time_key
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: d2541b4b-9eb2-5fc9-814b-f8bb71a23bc2
+		summarizeBy: none
+		sourceColumn: time_key
+
+	column site_key
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 1881eac1-df89-5384-aea0-58839be70d26
+		summarizeBy: none
+		sourceColumn: site_key
+
+	column site_code
+		dataType: string
+		lineageTag: aa2c0c3c-ffa0-5589-9035-573e62553a5f
+		summarizeBy: none
+		sourceColumn: site_code
+
+	column grid_key
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 026b1e4f-e7b5-503a-b42d-918d062694b4
+		summarizeBy: none
+		sourceColumn: grid_key
+
+	column grid_cell_id
+		dataType: string
+		lineageTag: a7360ec5-fe72-5887-935a-611d6ce4a1ae
+		summarizeBy: none
+		sourceColumn: grid_cell_id
+
+	column tracking_positions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 69c65c35-003e-5323-a432-357cfb238129
+		summarizeBy: none
+		sourceColumn: tracking_positions
+
+	column distinct_vehicles
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 79bce522-f3f7-5b54-a2a7-218abf470f24
+		summarizeBy: none
+		sourceColumn: distinct_vehicles
+
+	column avg_altitude_msl_ft
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 7d168488-6430-5c39-a177-73fc695bb9a5
+		summarizeBy: none
+		sourceColumn: avg_altitude_msl_ft
+
+	column avg_speed_kts
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: d1a31a60-e074-5452-94b4-8af87bc080e9
+		summarizeBy: none
+		sourceColumn: avg_speed_kts
+
+	partition HourlyGrid = m
+		mode: import
+		source =
+				let
+				    Source = PgDb,
+				    Nav = Source{[Schema="project_reporting",Item="vw_traffic_density_hour_grid"]}[Data],
+				    Utc = Table.TransformColumns(Nav, {{"hour_ts", fnToUtc, type datetime}}),
+				    Typed = Table.TransformColumnTypes(Utc, {{"time_key", Int64.Type}, {"site_key", Int64.Type}, {"site_code", type text}, {"grid_key", Int64.Type}, {"grid_cell_id", type text}, {"tracking_positions", Int64.Type}, {"distinct_vehicles", Int64.Type}, {"avg_altitude_msl_ft", type number}, {"avg_speed_kts", type number}, {"hour_ts", type datetime}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

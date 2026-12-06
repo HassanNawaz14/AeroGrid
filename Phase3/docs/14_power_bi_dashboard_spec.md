@@ -6,7 +6,7 @@
 **Owner:** Member E (`HassanNawaz14`)  
 **Reviewers:** Member A, Member D  
 **Gate:** P3-G4  
-**Companion artifacts:** `.pbix`, dashboard screenshots PDF, business insights report (WP-P3-07), final presentation (WP-P3-08)  
+**Companion artifacts:** `.pbix`, dashboard screenshots PDF, business insights report (WP-P3-07). The final presentation (WP-P3-08) is skipped per `D3-020`.
 **Canonical contracts:** [`AGENTS.md`](../../AGENTS.md), [`Phase3/AGENTS.md`](../AGENTS.md), [`Phase3/PROGRESS.md`](../PROGRESS.md), [`Phase3/DECISIONS.md`](../DECISIONS.md), [`Phase3/docs/04_data_model.md`](04_data_model.md), [`Phase3/docs/06_data_quality_and_reports.md`](06_data_quality_and_reports.md), [`Phase3/docs/13_accepted_data_limitations.md`](13_accepted_data_limitations.md)
 
 > **Read this first.** AeroGrid has a small, real, single-site, single-source, single-month sample. The dashboard must make the pipeline and its coverage limits visible. It must never turn missing coverage into a zero-activity claim, a safety claim, a capacity claim, or a forecast.
@@ -139,8 +139,8 @@ This is the authoritative status table for the dashboard. It must appear in full
 
 | ID | Business question | Status | What the data can say | What is missing | Evidence / limitation |
 |---|---|---|---|---|---|
-| Q1 | Altitude layer and grid crowding | `ANSWERED (observed sample)` | Altitude-band x 2D grid x UTC hour/day/night crowding is measured at KBTP; peak band and peak hour are shown | One site, two calendar days, 20 observed hours; bands are derived from MSL, not a physical 3D grid | `D3-020`; `DQ3-A-007`; `vw_altitude_band_hourly` |
-| Q2 | Longest-occupied sky zones | `ANSWERED (observed sample)` | Band-cells are ranked by 60-second-capped observed occupancy minutes and observed cell-hours | One site, two days; derived reporting layer; lower-bound dwell, not certified capacity | `D3-020`, `L-003`; `DQ3-A-007`; `vw_altitude_band_grid` |
+| Q1 | Altitude layer and grid crowding | `ANSWERED (observed sample)` | Altitude-band x 2D grid x UTC hour/day/night crowding is measured at KBTP; peak band and peak hour are shown | One site, two calendar days, 20 observed hours; bands are derived from MSL, not a physical 3D grid | `D3-021`; `DQ3-A-007`; `vw_altitude_band_hourly` |
+| Q2 | Longest-occupied sky zones | `ANSWERED (observed sample)` | Band-cells are ranked by 60-second-capped observed occupancy minutes and observed cell-hours | One site, two days; derived reporting layer; lower-bound dwell, not certified capacity | `D3-021`, `L-003`; `DQ3-A-007`; `vw_altitude_band_grid` |
 | Q3 | Traffic volume and height trends | `PARTIAL` | One month, average altitude 29,924.13 ft MSL | No adjacent prior month; growth is `NO_PRIOR_MONTH` | `L3-002`; `vw_monthly_traffic_growth`; `QW-P3-02-01` |
 | Q4 | Peak times and manned/UAS mix | `PARTIAL` | Peak 17:00 UTC; 66.7% of positions 15:00–23:59 UTC; day-of-week and weekend labels are now available | UAS has no facts; mix cannot be measured | `L-008`; `QW-P3-02-06`; `vw_source_performance`; `vw_altitude_band_hourly` |
 | Q5 | Close-encounter frequency and hotspots | `NOT ANSWERABLE` | 0 detected episodes; exact-timestamp pairing; single loaded source | No reliable encounter evidence; do not trend zero | `L-004`, `L-008`; `fact_close_encounter` = 0 |
@@ -148,7 +148,7 @@ This is the authoritative status table for the dashboard. It must appear in full
 | Q7 | Impact of flight restrictions | `NOT ANSWERABLE` | 0 restriction activation facts | No historical restriction snapshot for the study window | `L-005`; `fact_restriction_activation` = 0 |
 | Q8 | Weather correlation | `NOT ANSWERABLE` | 27,479 tracking positions have unknown weather keys | No weather linkage on facts | `L-001`; `DQ-C-003`; `vw_weather_operations` |
 | Q9 | Corridor capacity stress-test | `NOT ANSWERABLE` | Observed band-cell occupancy only; no scenario model | No what-if model, no synthetic scenarios, no capacity evidence | `L-003`, `L-007`; `D3-009` |
-| Q10 | Candidate drone corridors | `PARTIAL` | Low-observed-traffic altitude-band cells are ranked for screening | Encounters are 2D-cell evidence, not altitude-attributed; not connected routes, not approved, no safety clearance | `D3-020`, `L-007`; `vw_altitude_band_candidates` |
+| Q10 | Candidate drone corridors | `PARTIAL` | Low-observed-traffic altitude-band cells are ranked for screening | Encounters are 2D-cell evidence, not altitude-attributed; not connected routes, not approved, no safety clearance | `D3-021`, `L-007`; `vw_altitude_band_candidates` |
 
 **Summary:** 2 answered for the observed sample (Q1, Q2), 3 partial (Q3, Q4, Q10), 5 not answerable (Q5–Q9). No question is answered beyond the observed KBTP sample.
 
@@ -294,7 +294,7 @@ Use these report-table names. The source object is the traceability link.
 | `PeakHours` | `project_reporting.vw_peak_site_hours` | Site-hour | `site_key`, `hour_ts` | Peak hour, source counts | Report source counts, not operator mix |
 | `Corridor` | `project_reporting.vw_corridor_capacity_inputs` | Site-cell | `site_key`, `grid_key` | Top occupied cells, screening | Not capacity, not a corridor |
 | `Candidate` | `project_reporting.vw_candidate_corridor_cells` | Site-cell | `site_key`, `grid_key` | Q10 screening table | Screening only (`L-007`) |
-| `AltitudeHourly` | `project_reporting.vw_altitude_band_hourly` | Date-hour-site-source-cell-band | `date_utc`, `hour_utc`, `site_key`, `grid_key`, `altitude_band_order` | Q1 hour x band heatmap, day/night and day-of-week | Bands derived from MSL; UTC labels; one site (`D3-020`) |
+| `AltitudeHourly` | `project_reporting.vw_altitude_band_hourly` | Date-hour-site-source-cell-band | `date_utc`, `hour_utc`, `site_key`, `grid_key`, `altitude_band_order` | Q1 hour x band heatmap, day/night and day-of-week | Bands derived from MSL; UTC labels; one site (`D3-021`) |
 | `AltitudeGrid` | `project_reporting.vw_altitude_band_grid` | Site-source-cell-band | `site_key`, `grid_key`, `altitude_band_order` | Q2 band-cell occupancy ranking | 60 s cap; lower-bound dwell (`L-003`) |
 | `AltitudeCandidate` | `project_reporting.vw_altitude_band_candidates` | Site-source-cell-band | `site_key`, `grid_key`, `altitude_band_order` | Q10 altitude-band screening table | Encounters 2D-only, not altitude-attributed; screening only (`L-007`) |
 | `WeatherOps` | `project_reporting.vw_weather_operations` | Site-weather key | `site_key`, `weather_key` | Weather coverage card | All current keys unknown (`L-001`) |
@@ -1384,7 +1384,7 @@ Rows: 10. Use 9 pt body, 9 pt header, 30 px row height. Status pills colored. Th
 | P1 | Backfill/link weather keys to tracking | Q8 is blocked by 27,479 unknown weather keys | B/C | Unknown-weather share falls below 100% with a documented linkage |
 | P1 | Capture real restriction snapshots for the study window | Q7 has 0 activation facts and no historical snapshot | B | Restriction facts >0 with timestamps; `L-005` updated |
 | P1 | Deploy an improved encounter algorithm (±20 s or documented) | Q5/Q6 are not answerable with exact-timestamp pairing | D/E | Encounter facts with `algorithm_version`; `L-004` updated |
-| P2 | Evaluate a physical 3D grid | The altitude-band views (`D3-020`) answer Q1/Q2 for the observed sample; a physical 3D grid and multi-site data are still needed for a production answer | C | Decision + new grid/fact evidence |
+| P2 | Evaluate a physical 3D grid | The altitude-band views (`D3-021`) answer Q1/Q2 for the observed sample; a physical 3D grid and multi-site data are still needed for a production answer | C | Decision + new grid/fact evidence |
 | P2 | Evaluate operator identity source | Q6 needs real operator data, not inferred segments | B | Real operator dimension; `L3-003` updated |
 | P2 | Revisit indexes/materialization after data growth | Current indexes are neutral; no speed-up claim | D | New `EXPLAIN ANALYZE` evidence per `D3-010` |
 
@@ -1719,13 +1719,13 @@ The table covers every data-bearing visual and evidence card. Headers, navigatio
 | `P06-V02` | 6 | KPI dictionary (Section 7.1) | `DQ3-A-002` | this spec |
 | `P06-V03` | 6 | this traceability table | `DQ3-A-002` | this spec |
 | `P06-V04` | 6 | attribution/refresh docs | `DQ3-A-002` | docs |
-| `P07-STATUS` | 7 | Question scorecard Q1/Q2 | `D3-020`, `DQ3-A-007` | altitude-view evidence |
+| `P07-STATUS` | 7 | Question scorecard Q1/Q2 | `D3-021`, `DQ3-A-007` | altitude-view evidence |
 | `P07-V01` | 7 | `vw_altitude_band_hourly` | `DQ3-A-007` | altitude-view evidence |
 | `P07-V02` | 7 | `vw_altitude_band_grid` | `DQ3-A-007` | altitude-view evidence |
 | `P07-V03` | 7 | `vw_altitude_band_grid` | `DQ3-A-007` | altitude-view evidence |
 | `P07-V04` | 7 | `vw_altitude_band_hourly` | `DQ3-A-007` | altitude-view evidence |
 | `P07-V05` | 7 | `vw_altitude_band_candidates` | `DQ3-A-007`, `L-007` | altitude-view evidence |
-| `P07-V06` | 7 | `D3-020`; this spec | `DQ3-A-002` | docs |
+| `P07-V06` | 7 | `D3-021`; this spec | `DQ3-A-002` | docs |
 
 This table must be complete before review; add any data visual added after this spec.
 
@@ -1753,7 +1753,7 @@ This table must be complete before review; add any data visual added after this 
 
 ## 16. Page 07 — Altitude-Band Analysis (Supporting)
 
-**Purpose:** show the `D3-020` altitude-band extension that answers Q1 and Q2 for
+**Purpose:** show the `D3-021` altitude-band extension that answers Q1 and Q2 for
 the observed sample and gives Q10 an altitude-band screening table. This page is
 `SUPPORTING`; it does not replace the three core pages and does not claim a
 physical 3D grid or a certified corridor.
@@ -1837,7 +1837,7 @@ Static card:
 - Bands: `BELOW 0`, `0–2999`, `3000–5999`, `6000–9999`, `10000–17999`,
   `18000–24999`, `25000–34999`, `35000+` ft MSL, plus `UNKNOWN`.
 - Bands are a reporting-layer derivation from `altitude_msl_ft`; the physical grid
-  is still 2D (`D3-020`).
+  is still 2D (`D3-021`).
 - Occupancy is a lower-bound observation estimate using the same 60-second cap as
   the Phase 2 occupancy fact.
 - Coverage: KBTP, two calendar days, 20 observed hours; one site.

@@ -8,11 +8,12 @@ everything about the warehouse build itself.
 
 ### Human reviewer
 
-1. [Phase 3 README](../README.md) — scope and current status.
-2. [Scope and objectives](01_phase3_scope_and_objectives.md) — what Phase 3 is.
-3. [Architecture and platform](02_architecture_and_platform.md) — target architecture.
-4. [Team division](08_team_work_division.md) — who owns what (BI has one owner).
-5. [Progress board](../PROGRESS.md) — gates, blockers, human actions.
+1. [Evaluation guide](../EVALUATION_GUIDE.md) — quick Q&A reference with evidence links.
+2. [Phase 3 README](../README.md) — scope and current status.
+3. [Scope and objectives](01_phase3_scope_and_objectives.md) — what Phase 3 is.
+4. [Architecture and platform](02_architecture_and_platform.md) — target architecture.
+5. [Team division](08_team_work_division.md) — who owns what (BI has one owner).
+6. [Progress board](../PROGRESS.md) — gates, blockers, human actions.
 
 ### Coding agent
 
@@ -27,6 +28,7 @@ everything about the warehouse build itself.
 
 | Subject | Canonical document | Secondary reference |
 |---|---|---|
+| Evaluation quick reference | [../EVALUATION_GUIDE.md](../EVALUATION_GUIDE.md) | Canonical docs win on conflict |
 | Phase 3 status, gates, human actions | [../PROGRESS.md](../PROGRESS.md) | [../README.md](../README.md) |
 | Material decisions | [../DECISIONS.md](../DECISIONS.md) | Decision rows cite their documents |
 | Work packages, dependencies, gates | [../dev_plan/](../dev_plan/README.md) | [../dev_plan/02_dependencies_and_gates.md](../dev_plan/02_dependencies_and_gates.md) |

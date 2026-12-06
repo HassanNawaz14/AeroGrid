@@ -47,7 +47,7 @@ def test_altitude_views_keep_coverage_labels_and_no_zero_claims() -> None:
     assert "SCREENING_ONLY - observed band-cell, not an approved corridor" in sql
     assert "UNKNOWN_ALTITUDE - not low altitude and not a measured layer" in sql
     assert "D3-009" in sql
-    assert "D3-020" in sql
+    assert "D3-021" in sql
     assert "L-007" in sql
     assert "INTERVAL '60 seconds'" in sql
     assert "project_staging" not in sql

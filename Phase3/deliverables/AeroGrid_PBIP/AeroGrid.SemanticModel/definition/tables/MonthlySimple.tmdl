@@ -1,0 +1,66 @@
+table MonthlySimple
+	lineageTag: 3b00e1bc-9728-53d9-af94-162a5449e712
+
+	column month_utc
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 034bbe7c-2bb1-5f56-9f46-b009ec32f6a8
+		summarizeBy: none
+		sourceColumn: month_utc
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column site_key
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 6665dd3a-a51b-5d89-bce5-7c473df83cf7
+		summarizeBy: none
+		sourceColumn: site_key
+
+	column site_code
+		dataType: string
+		lineageTag: 9a560276-2c83-5e0f-a2ad-2df7159b61c9
+		summarizeBy: none
+		sourceColumn: site_code
+
+	column tracking_positions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 0dada2c2-8222-570c-8fb9-c1da0f39abdf
+		summarizeBy: none
+		sourceColumn: tracking_positions
+
+	column observed_vehicles
+		dataType: int64
+		formatString: #,##0
+		lineageTag: c3419a6a-fd60-5773-a98d-9217a7905602
+		summarizeBy: none
+		sourceColumn: observed_vehicles
+
+	column avg_altitude_msl_ft
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: cfc9e81d-6726-5941-8a2e-46624eda1c91
+		summarizeBy: none
+		sourceColumn: avg_altitude_msl_ft
+
+	column avg_ground_speed_kts
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: ee601400-dca0-56b1-8069-1aa931164296
+		summarizeBy: none
+		sourceColumn: avg_ground_speed_kts
+
+	partition MonthlySimple = m
+		mode: import
+		source =
+				let
+				    Source = PgDb,
+				    Nav = Source{[Schema="project_reporting",Item="vw_monthly_traffic"]}[Data],
+				    Typed = Table.TransformColumnTypes(Nav, {{"month_utc", type date}, {"site_key", Int64.Type}, {"site_code", type text}, {"tracking_positions", Int64.Type}, {"observed_vehicles", Int64.Type}, {"avg_altitude_msl_ft", type number}, {"avg_ground_speed_kts", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

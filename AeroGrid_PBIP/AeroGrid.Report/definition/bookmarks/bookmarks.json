@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "BM_ShowCoverageNotes_P01"
+    },
+    {
+      "name": "BM_HideCoverageNotes_P01"
+    },
+    {
+      "name": "BM_2A_Traffic"
+    },
+    {
+      "name": "BM_2B_Fleet"
+    },
+    {
+      "name": "BM_ShowCoverageNotes_P02"
+    },
+    {
+      "name": "BM_HideCoverageNotes_P02"
+    },
+    {
+      "name": "BM_ShowEvidence_P03"
+    },
+    {
+      "name": "BM_HideEvidence_P03"
+    },
+    {
+      "name": "BM_ShowCoverageNotes_P04"
+    },
+    {
+      "name": "BM_HideCoverageNotes_P04"
+    },
+    {
+      "name": "BM_Reset"
+    }
+  ]
+}

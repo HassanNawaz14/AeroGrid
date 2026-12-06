@@ -2,7 +2,7 @@
 
 `Phase3/sql/views/01_gold_views.sql` creates the three read-only reporting views
 for the Power BI layer. `Phase3/sql/views/02_altitude_band_views.sql` creates the
-three read-only altitude-band views added by decision `D3-020`. Both files are
+three read-only altitude-band views added by decision `D3-021`. Both files are
 idempotent and do not write, drop, or replace any Phase 2 base table.
 
 ## Views
@@ -41,7 +41,7 @@ All views list columns explicitly. No `SELECT *` is used.
   month and their position counts, and the peak observed month. It does not invent
   a new source growth percentage KPI.
 
-### Altitude-band rules (`D3-020`)
+### Altitude-band rules (`D3-021`)
 
 - The altitude band is derived in the reporting view from the measured
   `fact_vehicle_tracking.altitude_msl_ft`. It is **not** a physical 3D grid, does

@@ -1,0 +1,43 @@
+table EtlCoverage
+	lineageTag: e42ad125-9b04-542c-84f7-e59a09db837a
+
+	column source
+		dataType: string
+		lineageTag: 32205993-5391-5f3f-903d-806a4a7f19b0
+		summarizeBy: none
+		sourceColumn: source
+
+	column staged_accepted
+		dataType: string
+		lineageTag: 89d9604c-66fa-58e1-88e2-6c7eccd185dd
+		summarizeBy: none
+		sourceColumn: staged_accepted
+
+	column fact_coverage
+		dataType: string
+		lineageTag: 14bf9792-014e-5a84-9fdd-8db83cff5fc4
+		summarizeBy: none
+		sourceColumn: fact_coverage
+
+	column status
+		dataType: string
+		lineageTag: bc8adef3-bcda-504a-9a64-492e45c32058
+		summarizeBy: none
+		sourceColumn: status
+
+	partition EtlCoverage = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [source = text, staged_accepted = text, fact_coverage = text, status = text], {
+				        {"Tartan ADS-B", "27,479", "27,479 tracking", "OBSERVED"},
+				        {"UAS (Nightjar + nominal DJI)", "22,602", "0 tracking, 0 journeys", "STAGED, NOT LOADED"},
+				        {"METAR weather", "400", "0 linked tracking keys", "STAGED, NOT LINKED"},
+				        {"FAA airspace", "252", "0 restriction activations", "STAGED, NOT EVALUATED"},
+				        {"OpenSky", "0", "0", "NOT LOADED (D-013)"}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

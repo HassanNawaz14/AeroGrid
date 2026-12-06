@@ -1,0 +1,30 @@
+table Month
+	lineageTag: 2627fb62-dc66-5d2b-8661-0c6663465cd6
+
+	column MonthStart
+		formatString: yyyy-mm-dd
+		lineageTag: 07a2b958-c3e8-5040-88e8-b97a19681b6c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthStart]
+
+	column MonthLabel
+		lineageTag: c147a6e0-32dd-59a1-968a-a00719ac584b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthLabel]
+		sortByColumn: MonthStart
+
+	column MonthYear
+		lineageTag: 301ea387-132d-59fe-bc4e-9dcbecc9f761
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthYear]
+		sortByColumn: MonthStart
+
+	partition Month = calculated
+		mode: import
+		source = SELECTCOLUMNS ( DISTINCT ( 'Monthly'[month_utc] ), "MonthStart", [month_utc], "MonthLabel", FORMAT ( [month_utc], "yyyy-mm" ), "MonthYear", FORMAT ( [month_utc], "mmm yyyy" ) )
+
+	annotation PBI_ResultType = Table
+

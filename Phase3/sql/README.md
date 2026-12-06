@@ -52,7 +52,7 @@ grains, coverage labels, apply gate, and evidence rules are documented in
 
 `views/02_altitude_band_views.sql` creates `vw_altitude_band_hourly`,
 `vw_altitude_band_grid`, and `vw_altitude_band_candidates` in `project_reporting`
-(`D3-020`). They derive altitude bands from the measured
+(`D3-021`). They derive altitude bands from the measured
 `fact_vehicle_tracking.altitude_msl_ft` without changing the physical 2D grid or
 any Phase 2 fact grain. Their apply gate is
 `.github/workflows/wp-p3-altitude-views.yml` with `APPROVE_WP3_ALTITUDE_VIEWS`;

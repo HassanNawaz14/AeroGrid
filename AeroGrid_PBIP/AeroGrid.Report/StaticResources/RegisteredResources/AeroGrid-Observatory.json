@@ -1,0 +1,107 @@
+{
+  "name": "AeroGrid Dark Purple",
+  "dataColors": [
+    "#8B5CF6",
+    "#2DD4BF",
+    "#FBBF24",
+    "#FB7185",
+    "#38BDF8",
+    "#E879F9",
+    "#A3E635",
+    "#C4B5FD",
+    "#34D399",
+    "#F97316"
+  ],
+  "background": "#1B1540",
+  "foreground": "#F3EEFF",
+  "tableAccent": "#3B2A8F",
+  "textClasses": {
+    "callout": {
+      "fontSize": 32,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#FFFFFF"
+    },
+    "title": {
+      "fontSize": 20,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#FFFFFF"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F3EEFF"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#B8AAE8"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#0F0B24"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#0F0B24"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#1B1540"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#3A2E78"
+              }
+            },
+            "radius": 8
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false,
+            "color": {
+              "solid": {
+                "color": "#2A1366"
+              }
+            },
+            "position": "BottomRight",
+            "preset": "BottomRight",
+            "transparency": 85
+          }
+        ]
+      }
+    }
+  }
+}

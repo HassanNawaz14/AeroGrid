@@ -5,6 +5,10 @@
 **Date:** 2026-11-21  
 **Status:** RECORDED EVIDENCE — Compliant with Phase 3 Review Protocol
 
+> **Addendum 2026-12-01 (`D3-020`):** WP-P3-08 (final presentation) is skipped and
+> has no artifact. Section 4's WP-P3-08/PPTX checklist item is historical; the
+> active review scope is WP-P3-07 and the 13-page business insights report only.
+
 ---
 
 ## 1. Governance Context

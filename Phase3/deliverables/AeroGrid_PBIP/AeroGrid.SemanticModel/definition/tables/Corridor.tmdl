@@ -1,0 +1,99 @@
+table Corridor
+	lineageTag: 334641f0-fccf-5ea8-993b-7e47cdd0f63f
+
+	column site_key
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 325139cc-c73f-5612-9ee5-838f210ff774
+		summarizeBy: none
+		sourceColumn: site_key
+
+	column site_code
+		dataType: string
+		lineageTag: fdde434e-abcd-5514-b842-792181c4153d
+		summarizeBy: none
+		sourceColumn: site_code
+
+	column grid_key
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 1e36f6bf-d010-5d5c-854e-4778118043b4
+		summarizeBy: none
+		sourceColumn: grid_key
+
+	column grid_cell_id
+		dataType: string
+		lineageTag: 41091220-50b7-560f-8c0a-0a642c6aa3d8
+		summarizeBy: none
+		sourceColumn: grid_cell_id
+
+	column grid_center_lat
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 4c54c95a-bd43-568e-a7ef-4851f82a9458
+		summarizeBy: none
+		sourceColumn: grid_center_lat
+
+	column grid_center_lon
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 22a99713-a872-5125-b417-8d64f7769274
+		summarizeBy: none
+		sourceColumn: grid_center_lon
+
+	column observed_cell_hours
+		dataType: int64
+		formatString: #,##0
+		lineageTag: dff92aa2-f844-5d00-b354-dcf85102af70
+		summarizeBy: none
+		sourceColumn: observed_cell_hours
+
+	column supporting_tracking_positions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 5bd46810-54b0-52b5-8519-ac3c375762db
+		summarizeBy: none
+		sourceColumn: supporting_tracking_positions
+
+	column avg_hourly_active_vehicles
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 4554b100-50de-5360-993f-689e5c4ed8ac
+		summarizeBy: none
+		sourceColumn: avg_hourly_active_vehicles
+
+	column peak_hourly_active_vehicles
+		dataType: int64
+		formatString: #,##0
+		lineageTag: c04d0773-3573-5efc-82dc-4a95ca4d4ab1
+		summarizeBy: none
+		sourceColumn: peak_hourly_active_vehicles
+
+	column observed_occupancy_minutes
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 05e6069e-620b-5cbd-a761-28f7344b0aab
+		summarizeBy: none
+		sourceColumn: observed_occupancy_minutes
+
+	column detected_encounters
+		dataType: int64
+		formatString: #,##0
+		lineageTag: fdcfb8e2-a51d-58f4-9dd2-e0cae77c289a
+		summarizeBy: none
+		sourceColumn: detected_encounters
+
+	partition Corridor = m
+		mode: import
+		source =
+				let
+				    Source = PgDb,
+				    Nav = Source{[Schema="project_reporting",Item="vw_corridor_capacity_inputs"]}[Data],
+				    Typed = Table.TransformColumnTypes(Nav, {{"site_key", Int64.Type}, {"site_code", type text}, {"grid_key", Int64.Type}, {"grid_cell_id", type text}, {"grid_center_lat", type number}, {"grid_center_lon", type number}, {"observed_cell_hours", Int64.Type}, {"supporting_tracking_positions", Int64.Type}, {"avg_hourly_active_vehicles", type number}, {"peak_hourly_active_vehicles", Int64.Type}, {"observed_occupancy_minutes", type number}, {"detected_encounters", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

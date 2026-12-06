@@ -1,0 +1,74 @@
+table QuestionScorecard
+	lineageTag: 604cbabc-ef31-58f3-a8fa-57c05ce8efd3
+
+	column question_id
+		dataType: string
+		lineageTag: 7c8a5ab0-ff45-5814-ad87-c52f4c4ca74b
+		summarizeBy: none
+		sourceColumn: question_id
+		sortByColumn: question_order
+
+	column question_order
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 88eee4b1-983c-528c-b5df-bbb1e3c791e0
+		summarizeBy: none
+		sourceColumn: question_order
+
+	column question_short
+		dataType: string
+		lineageTag: 4ebe9574-247e-54bb-a877-2885bba3de66
+		summarizeBy: none
+		sourceColumn: question_short
+
+	column status
+		dataType: string
+		lineageTag: 251b51bd-5de9-5554-a5bb-77e607abc07c
+		summarizeBy: none
+		sourceColumn: status
+
+	column what_we_can_say
+		dataType: string
+		lineageTag: c95f35ae-0bb5-5e57-a5a2-4df5034802e7
+		summarizeBy: none
+		sourceColumn: what_we_can_say
+
+	column what_is_missing
+		dataType: string
+		lineageTag: dca4af47-bd0c-5089-abfb-90bb1d310039
+		summarizeBy: none
+		sourceColumn: what_is_missing
+
+	column evidence
+		dataType: string
+		lineageTag: 93c9f230-df1d-5fba-91e7-ae7913d440e4
+		summarizeBy: none
+		sourceColumn: evidence
+
+	column limitation
+		dataType: string
+		lineageTag: fe1ac3e4-6499-5031-8b18-e4f7eb77ab58
+		summarizeBy: none
+		sourceColumn: limitation
+
+	partition QuestionScorecard = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [question_id = text, question_order = Int64.Type, question_short = text, status = text, what_we_can_say = text, what_is_missing = text, evidence = text, limitation = text], {
+				        {"Q1", 1, "Altitude layer and grid crowding", "PARTIAL", "3,658 real 2D grid cells; 20 observed hours; KBTP only; peak 17:00 UTC", "No physical altitude-band dimension; one site", "QW-P3-02-06; vw_traffic_density_hour_grid", "L-003, L3-002"},
+				        {"Q2", 2, "Longest-occupied sky zones", "PARTIAL", "Top 2D cells by observed cell-hours / occupancy minutes", "2D only; 60-second occupancy cap; no vertical zones", "vw_corridor_capacity_inputs; vw_occupied_grid_hours", "L-003"},
+				        {"Q3", 3, "Traffic volume and height trends", "PARTIAL", "One month, average altitude 29,924.13 ft MSL", "No adjacent prior month; growth is NO_PRIOR_MONTH", "vw_monthly_traffic_growth; QW-P3-02-01", "L3-002"},
+				        {"Q4", 4, "Peak times and manned/UAS mix", "PARTIAL", "Peak 17:00 UTC; 66.7% of positions 15:00–23:59 UTC", "UAS has no facts; mix cannot be measured", "QW-P3-02-06; vw_source_performance", "L-008"},
+				        {"Q5", 5, "Close-encounter frequency and hotspots", "NOT ANSWERABLE", "0 detected episodes; exact-timestamp pairing; single loaded source", "No reliable encounter evidence; do not trend zero", "fact_close_encounter = 0", "L-004, L-008"},
+				        {"Q6", 6, "Risk-prone vehicle categories", "NOT ANSWERABLE", "No encounters; vehicle type is UNSPECIFIED for TARTAN", "No encounter facts; no operator identity", "vw_encounter_vehicle_types = empty", "L-004, L3-003"},
+				        {"Q7", 7, "Impact of flight restrictions", "NOT ANSWERABLE", "0 restriction activation facts", "No historical restriction snapshot for the study window", "fact_restriction_activation = 0", "L-005"},
+				        {"Q8", 8, "Weather correlation", "NOT ANSWERABLE", "27,479 tracking positions have unknown weather keys", "No weather linkage on facts", "DQ-C-003; vw_weather_operations", "L-001"},
+				        {"Q9", 9, "Corridor capacity stress-test", "NOT ANSWERABLE", "Observed 2D occupancy only; 86.40 vehicle-minutes", "No what-if model, no synthetic scenarios, no capacity evidence", "D3-009", "L-003, L-007"},
+				        {"Q10", 10, "Candidate drone corridors", "SCREENING ONLY", "Low-observed-traffic 2D cells can be ranked", "Not connected routes, not approved, no safety clearance", "vw_candidate_corridor_cells", "L-007"}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

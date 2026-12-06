@@ -1,0 +1,52 @@
+table Actions
+	lineageTag: 37079265-a7fa-523c-a00c-ecfbdecd784d
+
+	column priority
+		dataType: string
+		lineageTag: 6eeef47d-52f6-5ec9-8fcb-4fd8f0973fe6
+		summarizeBy: none
+		sourceColumn: priority
+
+	column action
+		dataType: string
+		lineageTag: a43f993d-e0bd-5eda-ba9c-3908a62efbd1
+		summarizeBy: none
+		sourceColumn: action
+
+	column why
+		dataType: string
+		lineageTag: 4c33b206-c789-56a9-83a4-923166ac26bd
+		summarizeBy: none
+		sourceColumn: why
+
+	column owner
+		dataType: string
+		lineageTag: 9108c0cc-926e-53c0-a389-8f99e05365b4
+		summarizeBy: none
+		sourceColumn: owner
+
+	column acceptance_evidence
+		dataType: string
+		lineageTag: 8e61590b-2f15-5742-8e46-ee2d0d1da83e
+		summarizeBy: none
+		sourceColumn: acceptance_evidence
+
+	partition Actions = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [priority = text, action = text, why = text, owner = text, acceptance_evidence = text], {
+				        {"P0", "Load a second month and at least one additional site with tracking", "Q3 growth and Q1/Q2 multi-site comparison are impossible now", "B/A", "vw_monthly_traffic_growth has ≥2 adjacent months; site count >1"},
+				        {"P0", "Load UAS facts from the staged 22,602 accepted rows with approved mapping", "Q4 mix and Q6 become measurable only with UAS facts", "B/E", "UAS source has tracking/journey facts; L-008 updated"},
+				        {"P1", "Backfill/link weather keys to tracking", "Q8 is blocked by 27,479 unknown weather keys", "B/C", "Unknown-weather share falls below 100% with a documented linkage"},
+				        {"P1", "Capture real restriction snapshots for the study window", "Q7 has 0 activation facts and no historical snapshot", "B", "Restriction facts >0 with timestamps; L-005 updated"},
+				        {"P1", "Deploy an improved encounter algorithm (±20 s or documented)", "Q5/Q6 are not answerable with exact-timestamp pairing", "D/E", "Encounter facts with algorithm_version; L-004 updated"},
+				        {"P2", "Evaluate altitude-band grid / 3D model", "Q1/Q2 need vertical structure", "C", "Decision + new grid/fact evidence"},
+				        {"P2", "Evaluate operator identity source", "Q6 needs real operator data, not inferred segments", "B", "Real operator dimension; L3-003 updated"},
+				        {"P2", "Revisit indexes/materialization after data growth", "Current indexes are neutral; no speed-up claim", "D", "New EXPLAIN ANALYZE evidence per D3-010"}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

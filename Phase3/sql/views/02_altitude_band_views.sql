@@ -7,7 +7,7 @@
 -- never zero activity (D3-009).
 -- The altitude band is a reporting-layer derivation from the measured
 -- altitude_msl_ft column. It is not a physical 3D grid cell and does not change
--- dim_spatial_grid or any Phase 2 fact grain (D3-020).
+-- dim_spatial_grid or any Phase 2 fact grain (D3-021).
 -- Reproduce with the stored queries under Phase3/sql/analytical/ and re-run the
 -- Phase 3 altitude-view evidence workflow.
 -- Check linkage: DQ3-A-001 (row/measure reconciliation), DQ3-A-002 (query

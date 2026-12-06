@@ -350,7 +350,7 @@ def write_evidence(
         "- Scope: `project_reporting.vw_altitude_band_hourly`, "
         "`vw_altitude_band_grid`, `vw_altitude_band_candidates`",
         "- Band source: measured `fact_vehicle_tracking.altitude_msl_ft`; "
-        "reporting-layer derivation, not a physical 3D grid (`D3-020`).",
+        "reporting-layer derivation, not a physical 3D grid (`D3-021`).",
     ]
     if label:
         lines.append(f"- Run label: {label}")
