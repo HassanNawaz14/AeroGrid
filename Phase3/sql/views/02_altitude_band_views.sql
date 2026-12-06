@@ -317,7 +317,7 @@ SELECT
     CASE
         WHEN a.positions_missing_altitude = a.tracking_positions
             THEN 'UNKNOWN_ALTITUDE - not low altitude and not a measured layer'
-        WHEN a.observed_seconds > 0
+        WHEN COALESCE(w.observed_seconds, 0) > 0
             THEN 'OBSERVED_DWELL'
         ELSE 'OBSERVED_NO_ADJACENT_SAMPLE_WITHIN_60_SEC'
     END AS occupancy_evidence_status,
