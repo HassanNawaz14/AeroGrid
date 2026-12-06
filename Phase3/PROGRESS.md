@@ -22,7 +22,12 @@ packaging + artifacts, Member A) is `DONE` as of 2026-11-21: artifact layout,
 the `D3-008` packaging script and manual workflow, and the release-notes template are
 in place; workflow run [44871649279](https://github.com/HassanNawaz14/AeroGrid/actions/runs/44871649279) passed on `main`
 (`01a5ccb`); D and E reviews and Member A's review of WP-P3-06 are recorded; `H3-008`
-is closed. The final `--strict` run and release notes remain (`H3-009`).
+is closed. The final `--strict` run and release notes remain (`H3-009`). On
+2026-12-06 the requester-admin authorized the maximum honest question coverage on
+the existing warehouse; the `D3-020` altitude-band reporting extension was added on
+branch `phase3/wp-p3-06-altitude-band-views` and awaits one protected apply
+(`H3-012`). Q1/Q2 are now answered for the observed sample in the spec; they are not
+yet live in the PBIX until the apply and Desktop build are recorded.
 
 ## Gate status
 
@@ -45,7 +50,7 @@ is closed. The final `--strict` run and release notes remain (`H3-009`).
 | WP-P3-03 | OLAP queries (ROLLUP / CUBE) | E | DONE (PR #35, `761475b`; same paired evidence, `DQ3-A-004` PASS) |
 | WP-P3-04 | Phase 3 reporting views | E | DONE (Applied and verified via H3-005) |
 | WP-P3-05 | Query optimization + indexing report | D | DONE (Reviewed) |
-| WP-P3-06 | Power BI dashboard | E | IN_PROGRESS (spec approved 2026-11-20; PBIX and screenshots not yet on disk; A review complete 2026-11-21, D review pending) |
+| WP-P3-06 | Power BI dashboard | E | IN_PROGRESS (spec approved 2026-11-20; D3-020 altitude-band extension added 2026-12-06; protected apply H3-012 pending; PBIX and screenshots not yet on disk; A review complete 2026-11-21, D review pending) |
 | WP-P3-07 | Business insights report | E | PENDING (dashboard evidence required) |
 | WP-P3-08 | Final presentation | E | PENDING (dashboard evidence required) |
 | WP-P3-09 | CI packaging + artifacts | A | DONE (2026-11-21; run 44871649279 green on `main`, `01a5ccb`; D and E reviews recorded) |
@@ -169,6 +174,41 @@ is closed. The final `--strict` run and release notes remain (`H3-009`).
 - All pages created: executive overview, detailed analysis, decision page
 - Review: A (platform) complete 2026-11-21, recorded by Member A; D (performance) pending
 - WP-P3-06 is `IN_PROGRESS`; WP-P3-07/08 are `PENDING` pending dashboard evidence
+
+## WP-P3-06 altitude-band extension handoff (2026-12-06)
+
+- Branch: `phase3/wp-p3-06-altitude-band-views` (not `main`). Gate: P3-G4.
+  Decision `D3-020` records the reporting-layer choice: measured
+  `altitude_msl_ft` bands, not a physical 3D grid; no Phase 2 fact-grain, source,
+  or cadence change.
+- Files added: `Phase3/sql/views/02_altitude_band_views.sql`,
+  `Phase3/scripts/verify_altitude_views.py`,
+  `.github/workflows/wp-p3-altitude-views.yml`,
+  `Phase3/tests/test_altitude_views.py`,
+  `Phase3/docs/15_altitude_band_dashboard_build.md`.
+- Files updated: `Phase3/sql/views/README.md`, `Phase3/sql/README.md`,
+  `.github/workflows/README.md`, `Phase3/docs/14_power_bi_dashboard_spec.md`,
+  `Phase3/tests/test_gold_views.py`, `Phase3/DECISIONS.md`, this board.
+- Views: `vw_altitude_band_hourly` (date/hour/day-part x site x source x 2D cell x
+  band), `vw_altitude_band_grid` (band-cell observed hours, vehicles, dwell with the
+  60-second adjacent-sample cap, traffic rank/quartile), `vw_altitude_band_candidates`
+  (Q10 screening; 2D encounter evidence labelled as not altitude-attributed).
+- Bands: `BELOW 0`, `0-2999`, `3000-5999`, `6000-9999`, `10000-17999`,
+  `18000-24999`, `25000-34999`, `35000+` ft MSL, plus `UNKNOWN`; empty never means
+  low altitude.
+- Checks: `python -m pytest -q Phase3/tests` -> 125 passed; targeted altitude/gold
+  tests -> 23 passed; `pglast` static guard parsed 3 `ViewStmt`; `git diff --check`
+  clean. SQL semantics are not locally executed (no local Postgres); the first real
+  execution is the protected CI `verify` against Neon.
+- Apply sequence: human dispatches `wp-p3-altitude-views` `verify` on this branch;
+  review `Phase3/evidence/altitude_views_<UTC>.md` for `DQ3-A-007: PASS` and
+  `Reader access: PASS`; merge; then dispatch `apply` on `main` with `APPROVE_WP3_ALTITUDE_VIEWS`.
+  Agents do not dispatch Actions or read secrets.
+- Spec effect (honest): Q1 and Q2 move to `ANSWERED (observed sample)`; Q4 and Q10
+  move to `PARTIAL`; Q3, Q5-Q9 stay `NOT ANSWERABLE`/`PARTIAL` as before. This is
+  not a 10/10 result and does not change the data.
+- Status: `READY_FOR_REVIEW` (apply `H3-012` pending; then the Power BI Desktop build
+  in `docs/15`).
 
 ## WP-P3-09 handoff (2026-11-21, Member A)
 
@@ -316,6 +356,7 @@ Stable IDs; agents never simulate these actions.
 | H3-008 | Dispatch the WP-P3-09 packaging workflow (non-strict) after the PR merges | Manual workflows cannot run until the file exists on `main`; the run proves "workflows green on main" and gives the run ID for the review record | Actions -> **WP-P3-09 package Phase 3 artifacts** -> Run workflow -> branch `main`, `strict` off. Pass: tests green, `result` is `PASS` or `PASS_WITH_PENDING`, bundle artifact uploaded, no secret hits | CLOSED 2026-11-21 (run [44871649279](https://github.com/HassanNawaz14/AeroGrid/actions/runs/44871649279) green on `main`, `01a5ccb`; bundle artifact uploaded) |
 | H3-009 | Run the final packaging with `strict` on, then write `Phase3/RELEASE_NOTES.md` from the template | Proves every deliverable is present and routed under `D3-008` before the human closes P3-G5 | After P3-G4: dispatch with `strict` on; copy sizes and SHA-256 values from the manifest into the release notes; commit the notes | BLOCKED_ON_HUMAN (waits for WP-P3-06/07/08 files) |
 | H3-011 | Dispatch one WP-11 apply run | Proves `L-010` closure with real archived bytes; agents cannot dispatch Actions or read secrets | Actions -> **WP-11 ingestion** -> Run workflow -> `mode=apply`, `confirm=APPROVE_WP11_APPLY` on the merged `main`. Pass: job green; the `wp11-raw-archive-verification` artifact says `Result: PASS`; new manifest rows have `object_key` | CLOSED 2026-11-21 (run [44943715029](https://github.com/HassanNawaz14/AeroGrid/actions/runs/44943715029) green; artifact `Result: PASS`; manifest id 19 archived with content-addressed `object_key`) |
+| H3-012 | Dispatch the altitude-band view `verify`, then the protected `apply` on `main` | Applying views is a shared-warehouse write; the workflow needs the `warehouse` environment and `APPROVE_WP3_ALTITUDE_VIEWS`. Agents cannot dispatch Actions or read secrets | (1) Actions -> **WP-P3 altitude-band views** -> Run workflow -> branch `phase3/wp-p3-06-altitude-band-views` -> `mode=verify`, no token. (2) Review `Phase3/evidence/altitude_views_<UTC>.md` for `DQ3-A-007: PASS` and `Reader access: PASS`. (3) After merge, dispatch `mode=apply` on `main` with `confirm=APPROVE_WP3_ALTITUDE_VIEWS`. Pass: three views present; totals equal the fact tracking count; `UNKNOWN` equals the null-altitude count; reader can select all three | OPEN (waits for review and merge) |
 
 | H3-010 | Dispatch the WP-P3-H3 SCD2 evaluation workflow and commit its evidence file | The probes read the shared warehouse; the workflow needs the `warehouse` environment and `READONLY_DATABASE_URL`, which agents cannot use | Actions -> **WP-P3-H3 SCD2 evaluation evidence (read-only)** -> Run workflow on `main`. Pass: tests green, role `aerogrid_reader`, verdict present. Download the artifact, commit `Phase3/evidence/scd2_evaluation_<UTC>.md`, record the verdict in `D3-017` | CLOSED 2026-11-22 (workflow run 2026-11-21T20:03Z; evidence `Phase3/evidence/scd2_evaluation_20261121T200340Z.md`; verdict `DEFER_SCD2`) |
 

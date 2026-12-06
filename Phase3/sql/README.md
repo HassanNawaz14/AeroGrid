@@ -1,16 +1,18 @@
 # Phase 3 SQL layers
 
 Read-only analytical and OLAP queries for WP-P3-02 and WP-P3-03, the
-WP-P3-04 gold-view DDL, and the WP-P3-05 optimization assets. The analytical and
+WP-P3-04 gold-view DDL, the WP-P3-06 altitude-band view DDL, and the WP-P3-05
+optimization assets. The analytical and
 OLAP layers read only `project_dw`; they create no objects and write no rows. The
-`views/` layer creates three `project_reporting` views and writes no base-table
+`views/` layer creates six `project_reporting` views and writes no base-table
 rows. The `optimization/` layer exercises the access paths of the
 dashboard-critical view queries for `EXPLAIN ANALYZE` measurement; `indexes/` holds
 idempotent candidate index DDL that
 is only persisted by the protected WP-P3-05 apply workflow. All analytical/OLAP and
 optimization files are single `SELECT`/`WITH` statements checked by
-`Phase3/scripts/run_readonly_analytics.py`; the view files are checked by
-`Phase3/scripts/verify_gold_views.py` and the index files by
+`Phase3/scripts/run_readonly_analytics.py`; the gold-view file is checked by
+`Phase3/scripts/verify_gold_views.py`, the altitude-band file by
+`Phase3/scripts/verify_altitude_views.py`, and the index files by
 `Phase3/scripts/measure_indexes.py`.
 
 ## Layout
@@ -19,7 +21,7 @@ optimization files are single `SELECT`/`WITH` statements checked by
 |---|---|---|
 | `analytical/` | WP-P3-02 Analytical SQL layer | P3-G2 |
 | `olap/` | WP-P3-03 OLAP queries (ROLLUP / CUBE) | P3-G2 |
-| `views/` | WP-P3-04 Phase 3 reporting views | P3-G3 |
+| `views/` | WP-P3-04 Phase 3 reporting views plus WP-P3-06 altitude-band views | P3-G3 |
 | `optimization/` | WP-P3-05 dashboard-critical queries for EXPLAIN ANALYZE | P3-G3 |
 | `indexes/` | WP-P3-05 idempotent candidate index DDL | P3-G3 |
 
@@ -47,6 +49,14 @@ optimization files are single `SELECT`/`WITH` statements checked by
 `vw_vehicle_analysis`, and `vw_source_performance` in `project_reporting`. Their
 grains, coverage labels, apply gate, and evidence rules are documented in
 [views/README.md](views/README.md).
+
+`views/02_altitude_band_views.sql` creates `vw_altitude_band_hourly`,
+`vw_altitude_band_grid`, and `vw_altitude_band_candidates` in `project_reporting`
+(`D3-020`). They derive altitude bands from the measured
+`fact_vehicle_tracking.altitude_msl_ft` without changing the physical 2D grid or
+any Phase 2 fact grain. Their apply gate is
+`.github/workflows/wp-p3-altitude-views.yml` with `APPROVE_WP3_ALTITUDE_VIEWS`;
+the evidence check is `DQ3-A-007`.
 
 ## Index optimization assets (WP-P3-05)
 

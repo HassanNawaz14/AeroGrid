@@ -16,7 +16,8 @@ def _sql() -> str:
 
 def test_expected_gold_views_exist_and_are_ordered() -> None:
     assert sorted(path.name for path in VIEWS_ROOT.glob("*.sql")) == [
-        "01_gold_views.sql"
+        "01_gold_views.sql",
+        "02_altitude_band_views.sql",
     ]
     assert gold.VIEW_NAMES == (
         "vw_monthly_traffic_growth",
