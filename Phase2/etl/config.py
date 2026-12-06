@@ -60,6 +60,12 @@ DJI_ROOT = (
     "https://huggingface.co/datasets/nominal-io/dji-drone-telemetry/resolve/main"
 )
 
+TARTAN_SWIFT_ROOT = (
+    "https://airlab-cloud.andrew.cmu.edu:8080/swift/v1/"
+    "AUTH_ac8533a83cff4d48bc8c608ad222d330/tartanaviation-adsb"
+)
+TARTAN_KBTP_RAW_PREFIX = "kbtp/raw/2022"
+
 SOURCE_LICENSES = {
     "IEM": (
         "Public domain (Iowa Environmental Mesonet); NWS ASOS/AWOS observations",
@@ -80,6 +86,10 @@ SOURCE_LICENSES = {
     "FAA-Airspace": (
         "U.S. government open data",
         "FAA UAS Data Delivery System ArcGIS services",
+    ),
+    "TARTAN": (
+        "CC BY 4.0",
+        "TartanAviation, Carnegie Mellon University AirLab",
     ),
 }
 

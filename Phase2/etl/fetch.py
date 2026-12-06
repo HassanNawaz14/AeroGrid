@@ -319,6 +319,50 @@ def fetch_faa_airspace(
     return files
 
 
+def fetch_tartan_kbtp_2022(
+    start: date,
+    end: date,
+    dest: Path,
+) -> list[FetchedFile]:
+    """Fetch daily TARTAN KBTP raw CSVs from Swift for date range."""
+    from etl.config import TARTAN_SWIFT_ROOT, TARTAN_KBTP_RAW_PREFIX
+    from urllib.parse import quote
+    from datetime import timedelta
+
+    files = []
+    current = start
+    while current <= end:
+        # Swift path: kbtp/raw/2022/MM/DD.csv
+        month_str = f"{current.month:02d}"
+        day_str = f"{current.day:02d}"
+        swift_path = f"{TARTAN_KBTP_RAW_PREFIX}/{month_str}/{day_str}.csv"
+        url = f"{TARTAN_SWIFT_ROOT}/{quote(swift_path, safe='/')}"
+
+        try:
+            blob = _get(url, FILE_BYTES)
+            if blob.lstrip().startswith(b"<"):
+                # HTML error page - no data for this day
+                current += timedelta(days=1)
+                continue
+
+            fname = f"tartan_kbtp_{current.isoformat()}.csv"
+            path = _write(dest, fname, blob)
+            files.append(FetchedFile(
+                source="tartan",
+                system="TARTAN",
+                path=path,
+                url=url,
+            ))
+        except RuntimeError as e:
+            # 404 = no data for this day, skip silently
+            if "404" not in str(e):
+                raise
+
+        current += timedelta(days=1)
+
+    return files
+
+
 def fetch_sources(
     sources: tuple[str, ...],
     start: date,
@@ -344,6 +388,8 @@ def fetch_sources(
         files.extend(fetch_dji(dest))
     if "airspace" in sources:
         files.extend(fetch_faa_airspace(dest))
+    if "tartan" in sources:
+        files.extend(fetch_tartan_kbtp_2022(start, end, dest))
     return files
 
 
@@ -364,6 +410,7 @@ __all__ = [
     "fetch_iem_metar",
     "fetch_nightjar",
     "fetch_sources",
+    "fetch_tartan_kbtp_2022",
     "iem_metar_url",
     "recent_window",
 ]

@@ -39,6 +39,7 @@ from etl.loaders import (
     load_iem,
     load_nightjar,
     load_nominal,
+    load_tartan,
 )
 from etl.raw_archive import ArchiveConfig, RawArchive
 from etl.sources.dji_nominal import normalize_nominal_row
@@ -306,6 +307,14 @@ def apply_files(
                 kind="airspace",
                 service_name=f.service_name,
                 feature_type=f.feature_type,
+                etl_run_id=etl_run_id,
+                source_manifest_id=manifest_id,
+                batch_size=BATCH_SIZE,
+            )
+        elif f.system == "TARTAN":
+            counts = load_tartan(
+                conn,
+                f.path,
                 etl_run_id=etl_run_id,
                 source_manifest_id=manifest_id,
                 batch_size=BATCH_SIZE,
