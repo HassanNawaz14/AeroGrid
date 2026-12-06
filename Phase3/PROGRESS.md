@@ -229,16 +229,18 @@ yet live in the PBIX until the apply and Desktop build are recorded.
 - Bands: `BELOW 0`, `0-2999`, `3000-5999`, `6000-9999`, `10000-17999`,
   `18000-24999`, `25000-34999`, `35000+` ft MSL, plus `UNKNOWN`; empty never means
   low altitude.
-- Checks: `python -m pytest -q Phase3/tests` -> 128 passed; `Phase2/tests` +
-  `Phase3/tests` -> 264 passed; `pglast` static guard parsed 3 `ViewStmt`;
+- Checks: `python -m pytest -q Phase3/tests` -> 129 passed; `Phase2/tests` +
+  `Phase3/tests` -> 265 passed; `pglast` static guard parsed 3 `ViewStmt`;
   `compileall` and `git diff --check` clean. SQL semantics are not locally executed
   (no local Postgres); the first real execution is the protected CI `verify`
   against Neon.
-- CI history: `verify` run 47655355854 on `0c6b29b` failed `DQ3-A-007` with
-  `UndefinedColumn: column b.event_ts does not exist` because the hourly `banded`
-  CTE did not keep `f.event_ts`. Fixed in `05b4d78` by selecting `f.event_ts` (and
-  added a regression test). Rerun `verify` before merge; the fix has not yet been
-  executed against Neon.
+- CI history: `verify` run 47655355854 on `0c6b29b` failed `DQ3-A-007`
+  (`UndefinedColumn: b.event_ts`; the hourly `banded` CTE did not keep
+  `f.event_ts`), fixed in `05b4d78`. A second `verify` run failed with
+  `UndefinedColumn: a.observed_seconds` (the grid occupancy CASE used the
+  aggregated alias instead of the dwell alias `w.observed_seconds`), fixed here
+  with a regression test. The fixes are not yet confirmed against Neon; rerun
+  `verify` before merge.
 - Apply sequence: human dispatches `wp-p3-altitude-views` `verify` on this branch;
   review `Phase3/evidence/altitude_views_<UTC>.md` for `DQ3-A-007: PASS` and
   `Reader access: PASS`; merge; then dispatch `apply` on `main` with `APPROVE_WP3_ALTITUDE_VIEWS`.
