@@ -139,18 +139,18 @@ This is the authoritative status table for the dashboard. It must appear in full
 
 | ID | Business question | Status | What the data can say | What is missing | Evidence / limitation |
 |---|---|---|---|---|---|
-| Q1 | Altitude layer and grid crowding | `PARTIAL` | 3,658 real 2D grid cells; 20 observed hours; KBTP only; peak 17:00 UTC | No physical altitude-band dimension; one site | `L-003`, `L3-002`; `QW-P3-02-06`; `vw_traffic_density_hour_grid` |
-| Q2 | Longest-occupied sky zones | `PARTIAL` | Top 2D cells by observed cell-hours / occupancy minutes | 2D only; 60-second occupancy cap; no vertical zones | `L-003`; `vw_corridor_capacity_inputs`; `vw_occupied_grid_hours` |
+| Q1 | Altitude layer and grid crowding | `ANSWERED (observed sample)` | Altitude-band x 2D grid x UTC hour/day/night crowding is measured at KBTP; peak band and peak hour are shown | One site, two calendar days, 20 observed hours; bands are derived from MSL, not a physical 3D grid | `D3-021`; `DQ3-A-007`; `vw_altitude_band_hourly` |
+| Q2 | Longest-occupied sky zones | `ANSWERED (observed sample)` | Band-cells are ranked by 60-second-capped observed occupancy minutes and observed cell-hours | One site, two days; derived reporting layer; lower-bound dwell, not certified capacity | `D3-021`, `L-003`; `DQ3-A-007`; `vw_altitude_band_grid` |
 | Q3 | Traffic volume and height trends | `PARTIAL` | One month, average altitude 29,924.13 ft MSL | No adjacent prior month; growth is `NO_PRIOR_MONTH` | `L3-002`; `vw_monthly_traffic_growth`; `QW-P3-02-01` |
-| Q4 | Peak times and manned/UAS mix | `PARTIAL` | Peak 17:00 UTC; 66.7% of positions 15:00–23:59 UTC | UAS has no facts; mix cannot be measured | `L-008`; `QW-P3-02-06`; `vw_source_performance` |
+| Q4 | Peak times and manned/UAS mix | `PARTIAL` | Peak 17:00 UTC; 66.7% of positions 15:00–23:59 UTC; day-of-week and weekend labels are now available | UAS has no facts; mix cannot be measured | `L-008`; `QW-P3-02-06`; `vw_source_performance`; `vw_altitude_band_hourly` |
 | Q5 | Close-encounter frequency and hotspots | `NOT ANSWERABLE` | 0 detected episodes; exact-timestamp pairing; single loaded source | No reliable encounter evidence; do not trend zero | `L-004`, `L-008`; `fact_close_encounter` = 0 |
 | Q6 | Risk-prone vehicle categories | `NOT ANSWERABLE` | No encounters; vehicle type is `UNSPECIFIED` for TARTAN | No encounter facts; no operator identity | `L-004`, `L3-003`; `vw_encounter_vehicle_types` = empty |
 | Q7 | Impact of flight restrictions | `NOT ANSWERABLE` | 0 restriction activation facts | No historical restriction snapshot for the study window | `L-005`; `fact_restriction_activation` = 0 |
 | Q8 | Weather correlation | `NOT ANSWERABLE` | 27,479 tracking positions have unknown weather keys | No weather linkage on facts | `L-001`; `DQ-C-003`; `vw_weather_operations` |
-| Q9 | Corridor capacity stress-test | `NOT ANSWERABLE` | Observed 2D occupancy only; 86.40 vehicle-minutes | No what-if model, no synthetic scenarios, no capacity evidence | `L-003`, `L-007`; `D3-009` |
-| Q10 | Candidate drone corridors | `SCREENING ONLY` | Low-observed-traffic 2D cells can be ranked | Not connected routes, not approved, no safety clearance | `L-007`; `vw_candidate_corridor_cells` |
+| Q9 | Corridor capacity stress-test | `NOT ANSWERABLE` | Observed band-cell occupancy only; no scenario model | No what-if model, no synthetic scenarios, no capacity evidence | `L-003`, `L-007`; `D3-009` |
+| Q10 | Candidate drone corridors | `PARTIAL` | Low-observed-traffic altitude-band cells are ranked for screening | Encounters are 2D-cell evidence, not altitude-attributed; not connected routes, not approved, no safety clearance | `D3-021`, `L-007`; `vw_altitude_band_candidates` |
 
-**Summary:** 4 partial, 1 screening-only, 5 not answerable. No question is fully answered by the current sample.
+**Summary:** 2 answered for the observed sample (Q1, Q2), 3 partial (Q3, Q4, Q10), 5 not answerable (Q5–Q9). No question is answered beyond the observed KBTP sample.
 
 ---
 
@@ -167,8 +167,9 @@ This is the authoritative status table for the dashboard. It must appear in full
 | 04 | Coverage & Question Scorecard | Supporting | Full Q1–Q10 status, zero-coverage semantics, limitations |
 | 05 | ETL & Data Trust | Supporting | Pipeline health, DQ, rejects, reconciliation, capacity, optimization |
 | 06 | Method & Evidence | Supporting | Architecture, KPI dictionary, traceability, refresh, attribution |
+| 07 | Altitude-Band Analysis | Supporting | Q1/Q2 altitude-band crowding and dwell, Q10 band-cell screening, method and caveats |
 
-**Core-page rule:** Pages 01, 02, and 03 satisfy the three-page brief. Pages 00, 04, 05, and 06 are supporting evidence pages and must be labeled `SUPPORTING`, not counted as additional core pages. Page 02 uses two bookmark states (2A/2B) so it remains one core page.
+**Core-page rule:** Pages 01, 02, and 03 satisfy the three-page brief. Pages 00, 04, 05, 06, and 07 are supporting evidence pages and must be labeled `SUPPORTING`, not counted as additional core pages. Page 02 uses two bookmark states (2A/2B) so it remains one core page.
 
 ### 5.2 Canvas and grid
 
@@ -293,6 +294,9 @@ Use these report-table names. The source object is the traceability link.
 | `PeakHours` | `project_reporting.vw_peak_site_hours` | Site-hour | `site_key`, `hour_ts` | Peak hour, source counts | Report source counts, not operator mix |
 | `Corridor` | `project_reporting.vw_corridor_capacity_inputs` | Site-cell | `site_key`, `grid_key` | Top occupied cells, screening | Not capacity, not a corridor |
 | `Candidate` | `project_reporting.vw_candidate_corridor_cells` | Site-cell | `site_key`, `grid_key` | Q10 screening table | Screening only (`L-007`) |
+| `AltitudeHourly` | `project_reporting.vw_altitude_band_hourly` | Date-hour-site-source-cell-band | `date_utc`, `hour_utc`, `site_key`, `grid_key`, `altitude_band_order` | Q1 hour x band heatmap, day/night and day-of-week | Bands derived from MSL; UTC labels; one site (`D3-021`) |
+| `AltitudeGrid` | `project_reporting.vw_altitude_band_grid` | Site-source-cell-band | `site_key`, `grid_key`, `altitude_band_order` | Q2 band-cell occupancy ranking | 60 s cap; lower-bound dwell (`L-003`) |
+| `AltitudeCandidate` | `project_reporting.vw_altitude_band_candidates` | Site-source-cell-band | `site_key`, `grid_key`, `altitude_band_order` | Q10 altitude-band screening table | Encounters 2D-only, not altitude-attributed; screening only (`L-007`) |
 | `WeatherOps` | `project_reporting.vw_weather_operations` | Site-weather key | `site_key`, `weather_key` | Weather coverage card | All current keys unknown (`L-001`) |
 | `EncounterDaily` | `project_reporting.vw_daily_encounter_hotspots` | Day-site-cell | `encounter_day_utc`, `site_key`, `grid_key` | Q5 zero card | Empty; not proof of no encounters |
 | `EncounterTypes` | `project_reporting.vw_encounter_vehicle_types` | Encounter | `encounter_id` | Q6 reference | Empty |
@@ -332,6 +336,12 @@ Use these report-table names. The source object is the traceability link.
 | `Corridor[grid_key]` | `Grid[grid_key]` | Many-to-one | Single | Yes |
 | `Candidate[site_key]` | `Site[site_key]` | Many-to-one | Single | Yes |
 | `Candidate[grid_key]` | `Grid[grid_key]` | Many-to-one | Single | Yes |
+| `AltitudeHourly[site_key]` | `Site[site_key]` | Many-to-one | Single | Yes |
+| `AltitudeHourly[grid_key]` | `Grid[grid_key]` | Many-to-one | Single | Yes |
+| `AltitudeGrid[site_key]` | `Site[site_key]` | Many-to-one | Single | Yes |
+| `AltitudeGrid[grid_key]` | `Grid[grid_key]` | Many-to-one | Single | Yes |
+| `AltitudeCandidate[site_key]` | `Site[site_key]` | Many-to-one | Single | Yes |
+| `AltitudeCandidate[grid_key]` | `Grid[grid_key]` | Many-to-one | Single | Yes |
 | `WeatherOps[site_key]` | `Site[site_key]` | Many-to-one | Single | Yes |
 | `Vehicle[source_system]` | `SourceDim[source_system]` | Many-to-one | Single | Yes |
 | `Source[source_system]` | `SourceDim[source_system]` | Many-to-one | Single | Yes |
@@ -1358,7 +1368,7 @@ Add a small card or footer:
 |---|---|
 | ID | Q1–Q10 |
 | Question | Short label |
-| Status | `PARTIAL`, `SCREENING ONLY`, `NOT ANSWERABLE` |
+| Status | `ANSWERED (observed sample)`, `PARTIAL`, `SCREENING ONLY`, `NOT ANSWERABLE` |
 | What we can say now | One sentence |
 | What is missing | One sentence |
 | Evidence | Query/check ID |
@@ -1374,7 +1384,7 @@ Rows: 10. Use 9 pt body, 9 pt header, 30 px row height. Status pills colored. Th
 | P1 | Backfill/link weather keys to tracking | Q8 is blocked by 27,479 unknown weather keys | B/C | Unknown-weather share falls below 100% with a documented linkage |
 | P1 | Capture real restriction snapshots for the study window | Q7 has 0 activation facts and no historical snapshot | B | Restriction facts >0 with timestamps; `L-005` updated |
 | P1 | Deploy an improved encounter algorithm (±20 s or documented) | Q5/Q6 are not answerable with exact-timestamp pairing | D/E | Encounter facts with `algorithm_version`; `L-004` updated |
-| P2 | Evaluate altitude-band grid / 3D model | Q1/Q2 need vertical structure | C | Decision + new grid/fact evidence |
+| P2 | Evaluate a physical 3D grid | The altitude-band views (`D3-021`) answer Q1/Q2 for the observed sample; a physical 3D grid and multi-site data are still needed for a production answer | C | Decision + new grid/fact evidence |
 | P2 | Evaluate operator identity source | Q6 needs real operator data, not inferred segments | B | Real operator dimension; `L3-003` updated |
 | P2 | Revisit indexes/materialization after data growth | Current indexes are neutral; no speed-up claim | D | New `EXPLAIN ANALYZE` evidence per `D3-010` |
 
@@ -1636,7 +1646,7 @@ Use a clean block diagram:
 Public sources
   -> project_staging (manifest, rejects, DQ, run log)
   -> project_dw (6 dimensions, 5 facts)
-  -> project_reporting (10 Phase 2 views + 3 Phase 3 gold views)
+  -> project_reporting (10 Phase 2 views + 3 Phase 3 gold views + 3 altitude-band views)
   -> analytical SQL + ROLLUP/CUBE
   -> Power BI semantic model (Import, reader role)
   -> 3 core pages + supporting evidence pages
@@ -1709,6 +1719,13 @@ The table covers every data-bearing visual and evidence card. Headers, navigatio
 | `P06-V02` | 6 | KPI dictionary (Section 7.1) | `DQ3-A-002` | this spec |
 | `P06-V03` | 6 | this traceability table | `DQ3-A-002` | this spec |
 | `P06-V04` | 6 | attribution/refresh docs | `DQ3-A-002` | docs |
+| `P07-STATUS` | 7 | Question scorecard Q1/Q2 | `D3-021`, `DQ3-A-007` | altitude-view evidence |
+| `P07-V01` | 7 | `vw_altitude_band_hourly` | `DQ3-A-007` | altitude-view evidence |
+| `P07-V02` | 7 | `vw_altitude_band_grid` | `DQ3-A-007` | altitude-view evidence |
+| `P07-V03` | 7 | `vw_altitude_band_grid` | `DQ3-A-007` | altitude-view evidence |
+| `P07-V04` | 7 | `vw_altitude_band_hourly` | `DQ3-A-007` | altitude-view evidence |
+| `P07-V05` | 7 | `vw_altitude_band_candidates` | `DQ3-A-007`, `L-007` | altitude-view evidence |
+| `P07-V06` | 7 | `D3-021`; this spec | `DQ3-A-002` | docs |
 
 This table must be complete before review; add any data visual added after this spec.
 
@@ -1734,7 +1751,126 @@ This table must be complete before review; add any data visual added after this 
 
 ---
 
-## 16. Tooltip pages
+## 16. Page 07 — Altitude-Band Analysis (Supporting)
+
+**Purpose:** show the `D3-021` altitude-band extension that answers Q1 and Q2 for
+the observed sample and gives Q10 an altitude-band screening table. This page is
+`SUPPORTING`; it does not replace the three core pages and does not claim a
+physical 3D grid or a certified corridor.
+
+### 16.1 Layout
+
+| Object | ID | Type | x | y | w | h |
+|---|---|---|---|---|---|---|
+| Header | `P07-HDR` | Shared header | 0 | 0 | 1600 | 84 |
+| Nav | `P07-NAV` | Shared nav | 0 | 84 | 1600 | 44 |
+| Q1/Q2 status strip | `P07-STATUS` | Text/card | 24 | 144 | 1552 | 48 |
+| Band x hour heatmap | `P07-V01` | Matrix | 24 | 204 | 1000 | 300 |
+| Band distribution | `P07-V02` | Bar/donut | 1036 | 204 | 540 | 300 |
+| Band-cell occupancy top 20 | `P07-V03` | Bar chart | 24 | 516 | 760 | 260 |
+| Day-of-week rhythm | `P07-V04` | Column chart | 796 | 516 | 780 | 260 |
+| Q10 screening table | `P07-V05` | Table | 24 | 788 | 1200 | 96 |
+| Method and caveats | `P07-V06` | Card | 1236 | 788 | 340 | 96 |
+| Footer | `P07-FOOT` | Text | 24 | 860 | 1552 | 24 |
+
+The exact coordinates are targets; keep the shared grid, gutters, and card style
+from Sections 5.2 and 8.
+
+### 16.2 Visual `P07-V01` — Altitude band x UTC hour
+
+- Source: `AltitudeHourly` (`vw_altitude_band_hourly`).
+- Rows: `altitude_band_name`; columns: `hour_utc`; values: sum of
+  `tracking_positions`.
+- Sort rows by `altitude_band_order`; sort columns by `hour_utc`.
+- Add `day_part_utc` as a slicer or a column header group (`DAY_UTC_CLOCK` /
+  `NIGHT_UTC_CLOCK`).
+- Tooltip: band, hour, positions, distinct vehicles, average altitude, average
+  speed, coverage status.
+- Required visual subtitle: “UTC-clock labels; bands are derived from measured
+  MSL altitude.”
+
+### 16.3 Visual `P07-V02` — Observed altitude-band distribution
+
+- Source: `AltitudeGrid` (`vw_altitude_band_grid`).
+- Axis: `altitude_band_name`; values: `Observed Positions` or
+  `Observed Occupancy Minutes`.
+- Keep the `UNKNOWN` bar visible if it exists; label it “altitude not measured,
+  not low altitude.”
+- Do not hide a zero/absent band as if the layer did not exist; an absent band is
+  missing coverage.
+
+### 16.4 Visual `P07-V03` — Longest-occupied band-cells
+
+- Source: `AltitudeGrid`; filter `traffic_rank_within_site <= 20` or use a Top N
+  filter on `observed_occupancy_minutes`.
+- Axis: `altitude_band_name` + `grid_cell_id`; values:
+  `Observed Occupancy Minutes`.
+- Tooltip: positions, distinct vehicles, observed hours, observed dates, dwell
+  status.
+- Required visual subtitle: “Lower-bound dwell; 60-second adjacent-sample cap;
+  not certified capacity.”
+
+### 16.5 Visual `P07-V04` — Day-of-week and weekend rhythm
+
+- Source: `AltitudeHourly`.
+- Axis: `day_of_week_name` (sorted by `day_of_week_iso`); values:
+  `Observed Positions`; legend or small multiples by `is_weekend_utc`.
+- Add a note that the observed sample covers two calendar days only.
+
+### 16.6 Visual `P07-V05` — Q10 altitude-band screening table
+
+- Source: `AltitudeCandidate` (`vw_altitude_band_candidates`).
+- Columns: `screening_rank_within_site`, `altitude_band_name`,
+  `grid_cell_id`, `tracking_positions`, `distinct_vehicles`, `observed_hours`,
+  `observed_occupancy_minutes`, `cell_detected_encounters`,
+  `encounter_evidence_status`, `screening_status`.
+- Sort by `screening_rank_within_site`.
+- Required labels: “Screening only; not a connected route, not approved, no
+  safety clearance”; “Encounters are 2D-cell evidence, not altitude-attributed”;
+  “Zero encounter facts is not proof of no encounters.”
+- Do not call a row a “corridor.”
+
+### 16.7 Visual `P07-V06` — Method and caveats
+
+Static card:
+
+- Bands: `BELOW 0`, `0–2999`, `3000–5999`, `6000–9999`, `10000–17999`,
+  `18000–24999`, `25000–34999`, `35000+` ft MSL, plus `UNKNOWN`.
+- Bands are a reporting-layer derivation from `altitude_msl_ft`; the physical grid
+  is still 2D (`D3-021`).
+- Occupancy is a lower-bound observation estimate using the same 60-second cap as
+  the Phase 2 occupancy fact.
+- Coverage: KBTP, two calendar days, 20 observed hours; one site.
+- UTC-clock labels are not local solar time.
+- Encounters remain 2D-cell evidence; Q10 is screening only (`L-007`).
+
+### 16.8 Measures for Page 07
+
+| Measure | DAX | Source |
+|---|---|---|
+| `Observed Positions` | `SUM(AltitudeHourly[tracking_positions])` | `AltitudeHourly` |
+| `Observed Band-Cells` | `COUNTROWS(AltitudeGrid)` | `AltitudeGrid` |
+| `Observed Occupancy Minutes` | `SUM(AltitudeGrid[observed_occupancy_minutes])` | `AltitudeGrid` |
+| `Unknown Altitude Positions` | `CALCULATE([Observed Positions], AltitudeHourly[altitude_band_name] = "UNKNOWN")` | `AltitudeHourly` |
+| `Unknown Altitude %` | `DIVIDE([Unknown Altitude Positions], [Observed Positions])` | `AltitudeHourly` |
+| `Observed Hours` | `SUM(AltitudeGrid[observed_hours])` | `AltitudeGrid` |
+
+Do not add a capacity, safety, or forecast measure. Do not multiply positions or
+occupancy by a scenario factor.
+
+### 16.9 Interactions
+
+- `P07-V01` and `P07-V04` cross-filter each other and `P07-V02` by
+  `altitude_band_order` and `hour_utc`.
+- `P07-V03` and `P07-V05` cross-filter by `grid_cell_id` and
+  `altitude_band_order`.
+- Page 07 must not cross-filter the raw facts or the three core pages’ KPI cards
+  through an unintended many-to-many path. Use the shared `Site` and `Grid`
+  dimensions only.
+
+---
+
+## 17. Tooltip pages
 
 Custom tooltip pages are hidden from navigation. Use 320 × 240 px, white card, 8 px radius, 9 pt text.
 
@@ -1751,9 +1887,9 @@ Tooltips must not show connection strings, hostnames, usernames, or raw rows.
 
 ---
 
-## 17. Interactions and accessibility
+## 18. Interactions and accessibility
 
-### 17.1 Cross-filtering
+### 18.1 Cross-filtering
 
 - Page 1 site matrix -> monthly/hourly charts filtered by site.
 - Page 1 hourly chart -> site matrix filtered by hour.
@@ -1765,7 +1901,7 @@ Tooltips must not show connection strings, hostnames, usernames, or raw rows.
 
 Use `Edit interactions` to disable interactions that would create a misleading zero. For example, selecting a UAS source with no facts should show a coverage message, not blank charts.
 
-### 17.2 Drill-through
+### 18.2 Drill-through
 
 | Drill-through page | From | Fields | Content |
 |---|---|---|---|
@@ -1777,7 +1913,7 @@ Use `Edit interactions` to disable interactions that would create a misleading z
 
 Drill-through pages are supporting, not core. Keep the header and a `Back` button.
 
-### 17.3 Accessibility
+### 18.3 Accessibility
 
 - Alt text for every visual. Example for `P01-V02`: “Column chart of observed tracking positions by UTC hour; 20 of 24 hours observed; peak at 17:00 UTC with 3,169 positions; hours 04:00–07:59 have no observed rows and are not zero.”
 - Alt text for `P01-KPI-05`: “Zero detected encounters; this is not proof of zero encounters because the encounter method requires exact timestamps and only one source is loaded.”
@@ -1791,9 +1927,9 @@ Drill-through pages are supporting, not core. Keep the header and a `Back` butto
 
 ---
 
-## 18. Refresh, screenshots, and evidence
+## 19. Refresh, screenshots, and evidence
 
-### 18.1 Build sequence
+### 19.1 Build sequence
 
 1. Create the PBIX from a clean Power BI Desktop file.
 2. Connect with `aerogrid_reader`; import the tables in Section 6.2.
@@ -1808,7 +1944,7 @@ Drill-through pages are supporting, not core. Keep the header and a `Back` butto
 11. Export screenshots PDF, one page per dashboard page.
 12. Record the Desktop version, PBIX size, data-as-of, refresh time, and evidence paths.
 
-### 18.2 Screenshots PDF
+### 19.2 Screenshots PDF
 
 | Requirement | Detail |
 |---|---|
@@ -1820,7 +1956,7 @@ Drill-through pages are supporting, not core. Keep the header and a `Back` butto
 | Size | <10 MB (`D3-008`); otherwise GitHub Actions artifact |
 | Evidence | Each screenshot cites its page ID and source query in the insights report |
 
-### 18.3 Evidence record
+### 19.3 Evidence record
 
 Add a short record to the insights report and `Phase3/PROGRESS.md`:
 
@@ -1842,9 +1978,9 @@ Do not mark WP-P3-06 `DONE` until reviewers A/D approve and the evidence is reco
 
 ---
 
-## 19. Acceptance checklist
+## 20. Acceptance checklist
 
-### 19.1 WP-P3-06 acceptance
+### 20.1 WP-P3-06 acceptance
 
 - [ ] Three core pages exist: Executive, Detailed, Decision.
 - [ ] Supporting pages are labeled `SUPPORTING`.
@@ -1860,7 +1996,7 @@ Do not mark WP-P3-06 `DONE` until reviewers A/D approve and the evidence is reco
 - [ ] No synthetic data, forecast, what-if, or unapproved KPI.
 - [ ] Reviewers A/D approve.
 
-### 19.2 Functional test cases
+### 20.2 Functional test cases
 
 | ID | Test | Expected |
 |---|---|---|
@@ -1882,7 +2018,7 @@ Do not mark WP-P3-06 `DONE` until reviewers A/D approve and the evidence is reco
 
 ---
 
-## 20. Risks and mitigations
+## 21. Risks and mitigations
 
 | Risk | Impact | Mitigation |
 |---|---|---|
@@ -1901,9 +2037,9 @@ Do not mark WP-P3-06 `DONE` until reviewers A/D approve and the evidence is reco
 
 ---
 
-## 21. Decisions and open items
+## 22. Decisions and open items
 
-### 21.1 Approved decisions
+### 22.1 Approved decisions
 
 | ID | Decision | Why | Status |
 |---|---|---|---|
@@ -1913,7 +2049,7 @@ Do not mark WP-P3-06 `DONE` until reviewers A/D approve and the evidence is reco
 
 `D3-012`–`D3-014` are approved for build. `D3-012` permits aggregated audit tables only; no raw payloads. The static evidence fallback remains available if reader access fails.
 
-### 21.2 Open items
+### 22.2 Open items
 
 | Item | Owner | Next step |
 |---|---|---|
@@ -1926,9 +2062,9 @@ Do not mark WP-P3-06 `DONE` until reviewers A/D approve and the evidence is reco
 
 ---
 
-## 22. Traceability and source map
+## 23. Traceability and source map
 
-### 22.1 Query IDs
+### 23.1 Query IDs
 
 | Query ID | File | Purpose |
 |---|---|---|
@@ -1943,7 +2079,7 @@ Do not mark WP-P3-06 `DONE` until reviewers A/D approve and the evidence is reco
 | `QW-P3-03-02` | `Phase3/sql/olap/02_cube_site_source_system.sql` | CUBE |
 | `QW-P3-03-03` | `Phase3/sql/olap/03_grand_total_reconciliation.sql` | Grand-total reconciliation |
 
-### 22.2 Views
+### 23.2 Views
 
 | View | Use |
 |---|---|
@@ -1959,8 +2095,11 @@ Do not mark WP-P3-06 `DONE` until reviewers A/D approve and the evidence is reco
 | `vw_daily_encounter_hotspots` | Q5 zero evidence |
 | `vw_encounter_vehicle_types` | Q6 zero evidence |
 | `vw_restriction_traffic_impact` | Q7 zero evidence |
+| `vw_altitude_band_hourly` | Q1 altitude-band x hour x cell crowding |
+| `vw_altitude_band_grid` | Q2 band-cell observed dwell |
+| `vw_altitude_band_candidates` | Q10 altitude-band screening |
 
-### 22.3 Evidence files
+### 23.3 Evidence files
 
 | Evidence | Path |
 |---|---|
@@ -1975,8 +2114,10 @@ Do not mark WP-P3-06 `DONE` until reviewers A/D approve and the evidence is reco
 | Phase 1 questions | `Phase1/Business_Questions.tex` |
 | Reporting views | `Phase2/sql/05_reporting/01_reporting_views.sql` |
 | Gold views | `Phase3/sql/views/01_gold_views.sql` |
+| Altitude-band views | `Phase3/sql/views/02_altitude_band_views.sql`; evidence `Phase3/evidence/altitude_views_<UTC>.md` after the protected apply |
+| Altitude-band build sheet | `Phase3/docs/15_altitude_band_dashboard_build.md` |
 
-### 22.4 Attribution
+### 23.4 Attribution
 
 - TartanAviation ADS-B — CC BY 4.0.
 - Nightjar / nominal-io DJI — CC BY 4.0 / MIT.
@@ -2055,6 +2196,9 @@ Use Section 4 as the canonical table. The dashboard table on Page 4 must include
 - [ ] Build Page 04 coverage/scorecard.
 - [ ] Build Page 05 ETL/data trust; add DQ/reject/index evidence.
 - [ ] Build Page 06 method/traceability.
+- [ ] After the altitude-view apply, load `AltitudeHourly`, `AltitudeGrid`, and `AltitudeCandidate`.
+- [ ] Build Page 07 altitude-band analysis; test the `UNKNOWN` band and the Q10 screening labels.
+- [ ] Update the Page 04 scorecard to the Section 4 statuses.
 - [ ] Add tooltip pages and drill-through pages.
 - [ ] Add alt text, tab order, and accessibility labels.
 - [ ] Refresh; check KPI values against evidence.
