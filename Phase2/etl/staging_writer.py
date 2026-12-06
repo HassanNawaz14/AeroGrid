@@ -75,6 +75,7 @@ def _record_reject(
 ) -> None:
     payload = _serialize_reject_payload(raw_payload)
     cleaned_sid = _clean_reject_text(source_record_id, _STG_REJECT_RECORD_ID_MAX_LEN)
+    cleaned_code = _clean_reject_text(reason_code, 64)
     cleaned_detail = _clean_reject_text(reason_detail)
     cur = conn.cursor()
     cur.execute(
@@ -83,7 +84,7 @@ def _record_reject(
             (etl_run_id, source_system, source_record_id, reason_code, reason_detail, raw_payload)
         VALUES (%s, %s, %s, %s, %s, %s)
         """,
-        (etl_run_id, source_system, cleaned_sid, reason_code, cleaned_detail, payload),
+        (etl_run_id, source_system, cleaned_sid, cleaned_code, cleaned_detail, payload),
     )
 
 
@@ -117,7 +118,7 @@ def _record_rejects_batch(
                     etl_run_id,
                     source_system,
                     _clean_reject_text(sid, _STG_REJECT_RECORD_ID_MAX_LEN),
-                    code,
+                    _clean_reject_text(code, 64),
                     _clean_reject_text(detail),
                     _serialize_reject_payload(raw_payload),
                 )
