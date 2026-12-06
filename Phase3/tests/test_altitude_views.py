@@ -70,6 +70,16 @@ def test_hourly_view_has_day_night_and_day_of_week() -> None:
     assert "is_weekend_utc" in sql
 
 
+def test_hourly_banded_cte_keeps_event_ts_for_min_max() -> None:
+    sql = _sql()
+    hourly = sql.split("vw_altitude_band_hourly", 1)[1].split(
+        "CREATE OR REPLACE VIEW", 1
+    )[0]
+    assert "f.event_ts," in hourly
+    assert "MIN(b.event_ts)" in hourly
+    assert "MAX(b.event_ts)" in hourly
+
+
 def test_grid_view_has_dwell_and_rankings() -> None:
     sql = _sql()
     assert "observed_seconds" in sql
